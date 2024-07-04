@@ -1,0 +1,60 @@
+
+.Categories_main {
+  padding: 5px;
+  background-color: #ffffff;
+  h1 {
+    margin-left: 20px;
+    font-size: 40px;
+    font-family: "Gill Sans", "Gill Sans MT", Calibri, "Trebuchet MS", sans-serif;
+    margin-bottom: 20px;
+  }
+}
+
+.UserProfiles_main {
+  padding: 10px;
+  background-color: #ffffff;
+  h1 {
+    margin-left: 10px;
+    font-size: 40px;
+    font-family: "Gill Sans", "Gill Sans MT", Calibri, "Trebuchet MS", sans-serif;
+    margin-bottom: 10px;
+  }
+}
+
+.category-cards {
+  margin: 10px auto; // Center the card horizontally
+  height: 250px !important;
+  display: flex !important;
+  align-items: center;
+  flex-direction: column !important;
+  justify-content: center !important;
+  padding: 10px;
+  width: 100%; // Ensure full width within the column
+  max-width: 280px; // Max width for larger screens
+  box-shadow: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px !important;
+  border-radius: 20px;
+  border: 1.084px solid rgba(51, 51, 51, 0.16);
+  background: #FFF;
+}
+
+// Adjustments for smaller screens
+@media (max-width: 576px) {
+  .category-cards {
+    max-width: 90%;
+    height: auto !important;
+  }
+}
+
+@media (min-width: 577px) and (max-width: 768px) {
+  .category-cards {
+    max-width: 90%;
+    height: auto !important;
+  }
+}
+
+@media (min-width: 769px) and (max-width: 992px) {
+  .category-cards {
+    max-width: 90%;
+    height: auto !important;
+  }
+}

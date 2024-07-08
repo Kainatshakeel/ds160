@@ -32,4 +32,14 @@ export const SiteMap = {
     ),
     description: "Shop-Page",
   },
+  HomePage: {
+    title: "Home-Page",
+    path: "/home",
+    element: (
+      <Layouts>
+        <LazyComponent path="home/HomePage/HomePage" />
+      </Layouts>
+    ),
+    description: "home-page",
+  },
 };

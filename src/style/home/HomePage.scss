@@ -1,0 +1,152 @@
+$primary-color: #1890ff;
+$feature-bg: #f0f2f5;
+$card-bg: #fff;
+$text-color: #333;
+$box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+
+.home-container {
+  padding: 20px;
+
+  .hero-section {
+    text-align: center;
+    padding: 50px 20px;
+    background-color: $feature-bg;
+    margin-bottom: 40px;
+    border-radius: 12px;
+    box-shadow: $box-shadow;
+
+    h1 {
+      font-size: 2.5em;
+      color: $text-color;
+      margin-bottom: 20px;
+    }
+
+    p {
+      font-size: 1.2em;
+      color: $text-color;
+      margin-bottom: 30px;
+    }
+
+    .ant-btn-primary {
+      background-color: $primary-color;
+      border: none;
+      font-size: 1.2em;
+      padding: 10px 30px;
+      border-radius: 8px;
+    }
+  }
+
+  .features-section {
+    margin-bottom: 40px;
+
+    .feature-card {
+      background-color: $card-bg;
+      text-align: center;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: $box-shadow;
+
+      .ant-card-meta-title {
+        font-size: 1.5em;
+        margin-bottom: 10px;
+      }
+
+      .ant-card-meta-description {
+        font-size: 1.1em;
+      }
+    }
+  }
+
+  .images-section {
+    .image-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+      background-color: $card-bg;
+      border-radius: 12px;
+      box-shadow: $box-shadow;
+
+      .ant-card-cover {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 200px;
+        overflow: hidden;
+        img {
+          max-width: 100%;
+          max-height: 100%;
+        }
+      }
+
+      .ant-card-meta-title {
+        text-align: center;
+        margin-top: 10px;
+        font-weight: bold;
+        color: $text-color;
+      }
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .home-container {
+    padding: 10px;
+  }
+
+  .hero-section {
+    padding: 30px 10px;
+  }
+
+  .features-section {
+    .feature-card {
+      padding: 15px;
+    }
+  }
+
+  .images-section {
+    .image-card {
+      .ant-card-cover {
+        height: 150px;
+      }
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .home-container {
+    padding: 5px;
+  }
+
+  .hero-section {
+    padding: 20px 5px;
+
+    h1 {
+      font-size: 2em;
+    }
+
+    p {
+      font-size: 1em;
+    }
+
+    .ant-btn-primary {
+      font-size: 1em;
+      padding: 8px 20px;
+    }
+  }
+
+  .features-section {
+    .feature-card {
+      padding: 10px;
+    }
+  }
+
+  .images-section {
+    .image-card {
+      .ant-card-cover {
+        height: 120px;
+      }
+    }
+  }
+}

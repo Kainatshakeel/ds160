@@ -1,5 +1,3 @@
-// src/style/home/header.scss
-
 $primary-color: #1890ff;
 $form-bg: #f0f2f5;
 $navbar-bg: #ffffff;
@@ -100,6 +98,16 @@ body {
       }
     }
 
+    .language-select {
+      margin: 0 10px;
+      .ant-select-selector {
+        height: 35px !important;
+        display: flex;
+        align-items: center;
+        border-radius: 4px !important;
+      }
+    }
+
     .login-btn {
       background-color: $btn-bg;
       color: $btn-color;
@@ -129,24 +137,21 @@ body {
     }
 
     .navbar-action {
-      display: none;
       .search-wrapper {
         display: flex;
         align-items: center;
 
         .search-input {
-          display: flex;
           flex: 1;
         }
       }
 
-      .login-btn,
-      .basket-text {
+      .language-select {
         display: none;
       }
 
-      .shopping-cart-btn {
-        display: block;
+      .login-btn {
+        display: none;
       }
     }
   }

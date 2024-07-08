@@ -1,0 +1,149 @@
+// src/style/form/form.scss
+
+$form-bg: #f0f2f5;
+$form-color: #333;
+$primary-color: #1890ff;
+$input-bg: #fff;
+$input-border: #d9d9d9;
+$input-focus-border: #40a9ff;
+$btn-bg: $primary-color;
+$btn-hover-bg: darken($primary-color, 10%);
+$btn-color: #fff;
+$btn-hover-color: #fff;
+$box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+
+.form-container {
+  max-width: 700px;
+  margin: 50px auto;
+  padding: 30px;
+  background: $form-bg;
+  border-radius: 12px;
+  box-shadow: $box-shadow;
+
+  .ant-steps {
+    margin-bottom: 20px;
+  }
+
+  h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: $primary-color;
+  }
+
+  .form-row {
+    display: flex;
+    gap: 20px;
+
+    .ant-form-item {
+      flex: 1;
+    }
+  }
+
+  .form-buttons {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+
+    .buttons-container {
+      display: flex;
+      gap: 10px;
+      width: 100%;
+      justify-content: flex-end;
+
+      .ant-btn {
+        height: 45px;
+        background: $btn-bg;
+        color: $btn-color;
+        border: none;
+        border-radius: 8px;
+        font-size: 16px;
+        font-weight: bold;
+        transition: background-color 0.3s, color 0.3s;
+
+        &:hover,
+        &:focus {
+          background: $btn-hover-bg;
+          color: $btn-hover-color;
+        }
+
+        @media (max-width: 768px) {
+          width: 100%;
+          margin-bottom: 10px;
+        }
+      }
+
+      .ant-btn:last-child {
+        width: auto;
+      }
+    }
+  }
+
+  .ant-form-item {
+    margin-bottom: 20px;
+
+    label {
+      color: $form-color;
+      font-weight: bold;
+    }
+  }
+
+  .ant-input,
+  .ant-select-selector,
+  .ant-picker {
+    width: 100%;
+    height: 40px;
+    background: $input-bg;
+    border: 1px solid $input-border;
+    border-radius: 8px;
+    transition: border-color 0.3s;
+
+    &:focus,
+    &:hover {
+      border-color: $input-focus-border;
+    }
+  }
+
+  .ant-btn-primary {
+    background: $btn-bg;
+    color: $btn-color;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    transition: background-color 0.3s, color 0.3s;
+
+    &:hover,
+    &:focus {
+      background: $btn-hover-bg;
+      color: $btn-hover-color;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .form-container {
+      padding: 20px;
+    }
+
+    .form-row {
+      flex-direction: column;
+    }
+
+    .ant-input,
+    .ant-select-selector,
+    .ant-btn-primary {
+      height: 40px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .form-container {
+      padding: 15px;
+    }
+
+    .ant-input,
+    .ant-select-selector,
+    .ant-btn-primary {
+      height: 35px;
+    }
+  }
+}

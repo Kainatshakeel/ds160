@@ -1,18 +1,24 @@
-// src/components/Headers.js
 import React, { useState, useEffect } from "react";
-import "../../style/home/header.scss";
-import { images } from "../../assets";
-import { Button, Drawer, Input, Menu } from "antd";
-import { MenuOutlined, SearchOutlined } from '@ant-design/icons';
+import { MenuOutlined, SearchOutlined, GlobalOutlined } from "@ant-design/icons";
+import { Button, Drawer, Input, Menu, Select } from "antd";
 import { useNavigate } from "react-router-dom";
+import "../../style/home/header.scss";
+import { useTranslation } from "react-i18next";
+import { dispatchlanguage } from "../../redux/reduxSlice/languageSlice";
+import i18next from "../../services/i18next";
+import { useDispatch, useSelector } from "react-redux";
 
 const { Item } = Menu;
+const { Option } = Select;
 
 export default function Headers() {
   const navigate = useNavigate();
   const [current, setCurrent] = useState("HOME");
   const [drawerVisible, setDrawerVisible] = useState(false);
   const [isMobile, setIsMobile] = useState(window.innerWidth <= 750);
+  const { t, i18n } = useTranslation();
+  const dispatch = useDispatch();
+  const language = useSelector((state) => state.lang.language);
 
   useEffect(() => {
     const handleResize = () => {
@@ -39,6 +45,11 @@ export default function Headers() {
     setDrawerVisible(false);
   };
 
+  const handleLanguageChange = (value) => {
+    dispatch(dispatchlanguage(value));
+    i18n.changeLanguage(value);
+  };
+
   return (
     <header className="main-navbar">
       <div className="container-navbar">
@@ -49,7 +60,9 @@ export default function Headers() {
             </div>
           )}
           <div className="navbar-brand">
-            <img  alt="Website Logo" className="logo" />
+            <img 
+            // src={images.logo}
+             alt="Website Logo" className="logo" />
           </div>
         </div>
         {!isMobile && (
@@ -60,11 +73,11 @@ export default function Headers() {
               mode="horizontal"
               className="nav-list"
             >
-              <Item key="HOME">Home</Item>
-              <Item key="ABOUT US">ABOUT US</Item>
-              <Item key="CONTACT">Contact</Item>
-              <Item key="BLOGS">Blogs</Item>
-              <Item key="FAQ">FAQ</Item>
+              <Item key="HOME" onClick={() => navigate("/home")}>{t('home')}</Item>
+              <Item key="ABOUT US">{t('aboutus')}</Item>
+              <Item key="CONTACT">{t('contact')}</Item>
+              <Item key="BLOGS">{t('blog')}</Item>
+              <Item key="FAQ">{t('faq')}</Item>
             </Menu>
           </div>
         )}
@@ -76,7 +89,19 @@ export default function Headers() {
               className="search-input"
             />
           </div>
-          <Button type="primary" className="login-btn">Proceed</Button>
+          <Select
+            className="language-select"
+            value={language}
+            style={{ width: 120 }}
+            suffixIcon={<GlobalOutlined />}
+            onChange={handleLanguageChange}
+          >
+            <Option value="en">English</Option>
+            <Option value="fr">French</Option>
+            <Option value="es">Spanish</Option>
+            <Option value="de">German</Option>
+          </Select>
+          <Button type="primary" className="login-btn" onClick={()=> navigate("/home")}>{t('Proceed')}</Button>
         </div>
       </div>
       {/* Drawer for responsive menu */}
@@ -94,11 +119,11 @@ export default function Headers() {
           mode="vertical"
           className="nav-list"
         >
-          <Item key="HOME">Home</Item>
-          <Item key="ABOUT US">ABOUT US</Item>
-          <Item key="CONTACT">Contact</Item>
-          <Item key="BLOGS">Blogs</Item>
-          <Item key="FAQ">FAQ</Item>
+          <Item key="HOME">{t('home')}</Item>
+          <Item key="ABOUT US">{t('aboutus')}</Item>
+          <Item key="CONTACT">{t('contact')}</Item>
+          <Item key="BLOGS">{t('blog')}</Item>
+          <Item key="FAQ">{t('faq')}</Item>
         </Menu>
       </Drawer>
     </header>

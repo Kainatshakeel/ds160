@@ -1,0 +1,203 @@
+$primary-color: #1890ff;
+$secondary-color: #6a4ce7;
+$background-color: #f0f2f5;
+$text-color: #333;
+$card-bg: #fff;
+$box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+
+.about-us-container {
+  padding: 20px;
+
+  .hero-section {
+    text-align: center;
+    padding: 50px 20px;
+    background-color: $background-color;
+    margin-bottom: 40px;
+    border-radius: 12px;
+    box-shadow: $box-shadow;
+
+    h1 {
+      font-size: 2.5em;
+      color: $primary-color;
+      margin-bottom: 20px;
+    }
+
+    p {
+      font-size: 1.2em;
+      color: $text-color;
+      margin-bottom: 30px;
+    }
+  }
+
+  .mission-section {
+    margin-bottom: 40px;
+
+    .mission-card {
+      background-color: $card-bg;
+      text-align: center;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: $box-shadow;
+
+      h2 {
+        font-size: 1.8em;
+        margin-bottom: 10px;
+      }
+
+      p {
+        font-size: 1.1em;
+        color: $text-color;
+      }
+    }
+  }
+
+  .team-section {
+    text-align: center;
+    margin-bottom: 40px;
+
+    h2 {
+      font-size: 2em;
+      color: $primary-color;
+      margin-bottom: 30px;
+    }
+
+    .team-card {
+      background-color: $card-bg;
+      border-radius: 12px;
+      box-shadow: $box-shadow;
+      height: 350px; // Increase the height of the team card
+
+      .ant-card-cover {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 70%; // Adjusted height for the cover image
+        overflow: hidden;
+
+        img {
+          max-width: 100%;
+          max-height: 100%;
+          object-fit: cover; // Maintain aspect ratio without stretching
+        }
+      }
+
+      .ant-card-meta-title {
+        font-size: 1.2em;
+        color: $secondary-color;
+        margin-top: 10px;
+      }
+
+      .ant-card-meta-description {
+        font-size: 1em;
+        color: $text-color;
+      }
+    }
+  }
+
+  .contact-section {
+    text-align: center;
+    padding: 50px 20px;
+    background-color: $background-color;
+    border-radius: 12px;
+    box-shadow: $box-shadow;
+
+    h2 {
+      font-size: 2em;
+      color: $primary-color;
+      margin-bottom: 20px;
+    }
+
+    p {
+      font-size: 1.2em;
+      color: $text-color;
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .about-us-container {
+    padding: 10px;
+  }
+
+  .hero-section {
+    padding: 30px 10px;
+
+    h1 {
+      font-size: 2em;
+    }
+
+    p {
+      font-size: 1em;
+    }
+  }
+
+  .mission-section {
+    .mission-card {
+      padding: 15px;
+    }
+  }
+
+  .team-section {
+    .team-card {
+      .ant-card-cover {
+        height: 200px; // Adjust height for smaller screens
+      }
+    }
+  }
+
+  .contact-section {
+    padding: 30px 10px;
+
+    h2 {
+      font-size: 1.5em;
+    }
+
+    p {
+      font-size: 1em;
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .about-us-container {
+    padding: 5px;
+  }
+
+  .hero-section {
+    padding: 20px 5px;
+
+    h1 {
+      font-size: 1.5em;
+    }
+
+    p {
+      font-size: 0.9em;
+    }
+  }
+
+  .mission-section {
+    .mission-card {
+      padding: 10px;
+    }
+  }
+
+  .team-section {
+    .team-card {
+      .ant-card-cover {
+        height: 150px; // Adjust height for the smallest screens
+      }
+    }
+  }
+
+  .contact-section {
+    padding: 20px 5px;
+
+    h2 {
+      font-size: 1.2em;
+    }
+
+    p {
+      font-size: 0.9em;
+    }
+  }
+}

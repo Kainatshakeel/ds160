@@ -1,5 +1,10 @@
 import React, { useState, useEffect } from "react";
-import { MenuOutlined, SearchOutlined, GlobalOutlined } from "@ant-design/icons";
+import {
+  MenuOutlined,
+  SearchOutlined,
+} from "@ant-design/icons";
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faLanguage } from '@fortawesome/free-solid-svg-icons';
 import { Button, Drawer, Input, Menu, Select } from "antd";
 import { useNavigate } from "react-router-dom";
 import "../../style/home/header.scss";
@@ -7,6 +12,7 @@ import { useTranslation } from "react-i18next";
 import { dispatchlanguage } from "../../redux/reduxSlice/languageSlice";
 import i18next from "../../services/i18next";
 import { useDispatch, useSelector } from "react-redux";
+import { images } from "../../assets";
 
 const { Item } = Menu;
 const { Option } = Select;
@@ -34,7 +40,11 @@ export default function Headers() {
   const handleClick = (e) => {
     setCurrent(e.key);
     setDrawerVisible(false);
-    navigate(`/${e.key.toLowerCase().replace(' ', '-')}`);
+    if (e.key === "HOME") {
+      navigate("/");
+    } else {
+      navigate(`/${e.key.toLowerCase().replace(" ", "-")}`);
+    }
   };
 
   const showDrawer = () => {
@@ -56,13 +66,18 @@ export default function Headers() {
         <div className="navbar-left">
           {isMobile && (
             <div className="menu-icon" onClick={showDrawer}>
-              <MenuOutlined style={{ fontSize: "25px", color: "rgb(43, 172, 228)" }} />
+              <MenuOutlined
+                style={{ fontSize: "25px", color: "rgb(43, 172, 228)" }}
+              />
             </div>
           )}
           <div className="navbar-brand">
-            <img 
-            // src={images.logo}
-             alt="Website Logo" className="logo" />
+            <img
+              src={images.mainlogowhite}
+              alt="Website Logo"
+              className="logo"
+              style={{ width: "80px", height: "65px", marginTop: "15px" }}
+            />
           </div>
         </div>
         {!isMobile && (
@@ -73,18 +88,18 @@ export default function Headers() {
               mode="horizontal"
               className="nav-list"
             >
-              <Item key="HOME" onClick={() => navigate("/home")}>{t('home')}</Item>
-              <Item key="ABOUT US">{t('aboutus')}</Item>
-              <Item key="CONTACT">{t('contact')}</Item>
-              <Item key="BLOGS">{t('blog')}</Item>
-              <Item key="FAQ">{t('faq')}</Item>
+              <Item key="HOME">{t("home")}</Item>
+              <Item key="ABOUT US">{t("aboutus")}</Item>
+              <Item key="CONTACT">{t("contact")}</Item>
+              <Item key="BLOGS">{t("blog")}</Item>
+              <Item key="FAQ">{t("faq")}</Item>
             </Menu>
           </div>
         )}
         <div className="navbar-action">
           <div className="search-wrapper">
             <Input
-              placeholder="Search"
+              placeholder={t("search")}
               suffix={<SearchOutlined />}
               className="search-input"
             />
@@ -93,7 +108,8 @@ export default function Headers() {
             className="language-select"
             value={language}
             style={{ width: 120 }}
-            suffixIcon={<GlobalOutlined />}
+            suffixIcon={<img src={images.languageIcon} alt="Language" style={{ width: '20px', height: '20px' }} />}
+
             onChange={handleLanguageChange}
           >
             <Option value="en">English</Option>
@@ -101,7 +117,13 @@ export default function Headers() {
             <Option value="es">Spanish</Option>
             <Option value="de">German</Option>
           </Select>
-          <Button type="primary" className="login-btn" onClick={()=> navigate("/home")}>{t('Proceed')}</Button>
+          <Button
+            type="primary"
+            className="login-btn"
+            onClick={() => navigate("/form")}
+          >
+            {t("proceed")}
+          </Button>
         </div>
       </div>
       {/* Drawer for responsive menu */}
@@ -119,11 +141,13 @@ export default function Headers() {
           mode="vertical"
           className="nav-list"
         >
-          <Item key="HOME">{t('home')}</Item>
-          <Item key="ABOUT US">{t('aboutus')}</Item>
-          <Item key="CONTACT">{t('contact')}</Item>
-          <Item key="BLOGS">{t('blog')}</Item>
-          <Item key="FAQ">{t('faq')}</Item>
+          <Item key="HOME" onClick={() => navigate("/")}>
+            {t("home")}
+          </Item>
+          <Item key="ABOUT US">{t("aboutus")}</Item>
+          <Item key="CONTACT">{t("contact")}</Item>
+          <Item key="BLOGS">{t("blog")}</Item>
+          <Item key="FAQ">{t("faq")}</Item>
         </Menu>
       </Drawer>
     </header>

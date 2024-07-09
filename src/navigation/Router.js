@@ -6,6 +6,6 @@ export const router = createBrowserRouter(
   Object?.values(SiteMap)?.map((page) => ({
     path: page?.path,
     element: page?.element,
-    // errorElement: <ErrorScreen />,.
+    // errorElement: <ErrorScreen />
   }))
 );

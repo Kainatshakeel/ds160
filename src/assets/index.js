@@ -1,5 +1,8 @@
 export const images = {
   logo: require("./home/Asia-247x296.png"),
+  mainlogo: require("./home/2.png"),
+  mainlogowhite: require("./home/1.png"),
+  languageIcon: require("./home/language (2).png"),
   sectionSideImg: require("./home/NorthAmerica-1-247x296.png"),
   section: require("./home/ad-247x296.png"),
   avatorImg: require("./home/ag-247x167.png"),
@@ -9,4 +12,8 @@ export const images = {
   icon4Home: require("./home/au-247x125.png"),
   icon5Home: require("./home/dz-247x296 (1).png"),
   icon6Home: require("./home/vecteezy_albania-national-flag-wallpaper-background_8055263-247x296.jpg"),
+  team1: require("./home/team1.jpeg"),
+  team2: require("./home/team2.jpg"),
+  team3: require("./home/team3.jpeg"),
+  team4: require("./home/team4.jpeg"),
 };

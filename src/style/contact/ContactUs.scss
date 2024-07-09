@@ -1,0 +1,167 @@
+$primary-color: #1890ff;
+$secondary-color: #6a4ce7;
+$background-color: #f0f2f5;
+$text-color: #333;
+$card-bg: #fff;
+$box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+
+.contact-us-container {
+  padding: 20px;
+
+  .hero-section {
+    text-align: center;
+    padding: 50px 20px;
+    background-color: $background-color;
+    margin-bottom: 40px;
+    border-radius: 12px;
+    box-shadow: $box-shadow;
+
+    h1 {
+      font-size: 2.5em;
+      color: $primary-color;
+      margin-bottom: 20px;
+    }
+
+    p {
+      font-size: 1.2em;
+      color: $text-color;
+      margin-bottom: 30px;
+    }
+  }
+
+  .form-section {
+    margin-bottom: 40px;
+
+    .contact-card,
+    .info-card {
+      background-color: $card-bg;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: $box-shadow;
+
+      h2 {
+        font-size: 1.8em;
+        margin-bottom: 20px;
+        color: $primary-color; // Set the color to primary color
+      }
+
+      p {
+        font-size: 1.2em;
+        color: $text-color;
+        margin-bottom: 20px;
+      }
+    }
+
+    .contact-card {
+      .ant-form-item {
+        margin-bottom: 20px;
+      }
+
+      .ant-input,
+      .ant-input-textarea {
+        padding: 10px;
+      }
+
+      .ant-btn-primary {
+        background-color: $primary-color;
+        border: none;
+        font-size: 1.2em;
+        padding: 10px 20px;
+        border-radius: 8px;
+        width: 100%;
+      }
+    }
+  }
+
+  .map-section {
+    iframe {
+      width: 100%;
+      height: 400px;
+      border: none;
+      border-radius: 12px;
+      box-shadow: $box-shadow;
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .contact-us-container {
+    padding: 10px;
+  }
+
+  .hero-section {
+    padding: 30px 10px;
+
+    h1 {
+      font-size: 2em;
+    }
+
+    p {
+      font-size: 1em;
+    }
+  }
+
+  .form-section {
+    .contact-card,
+    .info-card {
+      padding: 15px;
+    }
+
+    .contact-card h2,
+    .info-card h2 {
+      font-size: 1.5em;
+    }
+
+    .contact-card .ant-btn-primary {
+      font-size: 1em;
+      padding: 8px 20px;
+    }
+  }
+
+  .map-section {
+    iframe {
+      height: 300px;
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .contact-us-container {
+    padding: 5px;
+  }
+
+  .hero-section {
+    padding: 20px 5px;
+
+    h1 {
+      font-size: 1.5em;
+    }
+
+    p {
+      font-size: 0.9em;
+    }
+  }
+
+  .form-section {
+    .contact-card,
+    .info-card {
+      padding: 10px;
+    }
+
+    .contact-card h2,
+    .info-card h2 {
+      font-size: 1.2em;
+    }
+
+    .contact-card .ant-btn-primary {
+      font-size: 0.9em;
+      padding: 6px 15px;
+    }
+  }
+
+  .map-section {
+    iframe {
+      height: 250px;
+    }
+  }
+}

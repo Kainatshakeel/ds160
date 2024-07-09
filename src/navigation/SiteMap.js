@@ -7,7 +7,7 @@ export const SiteMap = {
     path: "/",
     element: (
       <Layouts>
-        <LazyComponent path="home/home" />
+        <LazyComponent path="home/HomePage/HomePage" />
       </Layouts>
     ),
     description: "home-Page",
@@ -32,14 +32,54 @@ export const SiteMap = {
     ),
     description: "Shop-Page",
   },
-  HomePage: {
-    title: "Home-Page",
-    path: "/home",
+  Stepper: {
+    title: "form-Page",
+    path: "/form",
     element: (
       <Layouts>
-        <LazyComponent path="home/HomePage/HomePage" />
+        <LazyComponent path="Form/Stepper" />
       </Layouts>
     ),
-    description: "home-page",
+    description: "form-page",
+  },
+  About: {
+    title: "about-Page",
+    path: "/about-us",
+    element: (
+      <Layouts>
+        <LazyComponent path="about/About" />
+      </Layouts>
+    ),
+    description: "about-page",
+  },
+  ContactUs: {
+    title: "contact-Page",
+    path: "/contact",
+    element: (
+      <Layouts>
+        <LazyComponent path="contactus/ContactUs" />
+      </Layouts>
+    ),
+    description: "contact-page",
+  },
+  BlogPage: {
+    title: "blog-Page",
+    path: "/blogs",
+    element: (
+      <Layouts>
+        <LazyComponent path="blog/BlogPage" />
+      </Layouts>
+    ),
+    description: "contact-page",
+  },
+  FAQ: {
+    title: "faq-Page",
+    path: "/faq",
+    element: (
+      <Layouts>
+        <LazyComponent path="faq/FAQ" />
+      </Layouts>
+    ),
+    description: "faq-page",
   },
 };

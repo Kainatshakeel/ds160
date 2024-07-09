@@ -1,0 +1,122 @@
+$primary-color: #1890ff;
+$feature-bg: #f0f2f5;
+$text-color: #333;
+$card-bg: #fff;
+$box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+
+.faq-container {
+  padding: 20px;
+
+  .hero-section {
+    text-align: center;
+    padding: 50px 20px;
+    background-color: $feature-bg;
+    margin-bottom: 40px;
+    border-radius: 12px;
+    box-shadow: $box-shadow;
+
+    h1 {
+      font-size: 2.5em;
+      color: $text-color;
+      margin-bottom: 20px;
+    }
+
+    p {
+      font-size: 1.2em;
+      color: $text-color;
+      margin-bottom: 30px;
+    }
+  }
+
+  .faq-section {
+    max-width: 800px;
+    margin: 0 auto;
+
+    .ant-collapse {
+      background-color: $card-bg;
+      border-radius: 8px;
+      box-shadow: $box-shadow;
+
+      .ant-collapse-item {
+        border-bottom: 1px solid #e8e8e8;
+      }
+
+      .ant-collapse-header {
+        font-size: 1.2em;
+        font-weight: bold;
+        color: $primary-color;
+      }
+
+      .ant-collapse-content {
+        p {
+          font-size: 1em;
+          color: $text-color;
+        }
+      }
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .faq-container {
+    padding: 10px;
+
+    .hero-section {
+      padding: 30px 10px;
+
+      h1 {
+        font-size: 2em;
+      }
+
+      p {
+        font-size: 1em;
+      }
+    }
+
+    .faq-section {
+      .ant-collapse {
+        .ant-collapse-header {
+          font-size: 1em;
+        }
+
+        .ant-collapse-content {
+          p {
+            font-size: 0.9em;
+          }
+        }
+      }
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .faq-container {
+    padding: 5px;
+
+    .hero-section {
+      padding: 20px 5px;
+
+      h1 {
+        font-size: 1.5em;
+      }
+
+      p {
+        font-size: 0.9em;
+      }
+    }
+
+    .faq-section {
+      .ant-collapse {
+        .ant-collapse-header {
+          font-size: 0.9em;
+        }
+
+        .ant-collapse-content {
+          p {
+            font-size: 0.8em;
+          }
+        }
+      }
+    }
+  }
+}

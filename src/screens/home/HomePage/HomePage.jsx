@@ -7,16 +7,66 @@ import { useTranslation } from "react-i18next";
 
 const { Meta } = Card;
 const imageList = [
-  { name: "Asia", img: images.logo },
-  { name: "North America", img: images.sectionSideImg },
-  { name: "Ad", img: images.section },
-  { name: "Avatar", img: images.avatorImg },
-  { name: "Icon 1", img: images.icon1Home },
-  { name: "Icon 2", img: images.icon2Home },
-  { name: "Armenia Flag", img: images.icon3Home },
-  { name: "Australia", img: images.icon4Home },
-  { name: "Algeria", img: images.icon5Home },
-  { name: "Albania", img: images.icon6Home },
+  {
+    name: "Philippines Facts for Kids",
+    img: images.logo,
+    description: "In this section you’ll learn about the Philippines. You’ll learn where it is, their current population, what language is spoken there and other Philippines facts."
+  },
+  {
+    name: "Poland Facts for Kids",
+    img: images.sectionSideImg,
+    description: "In this section you’ll learn about the Poland. You’ll learn where Poland is, their current population, what language is spoken there and other Poland facts."
+  },
+  {
+    name: "Panama Facts for Kids",
+    img: images.section,
+    description: "In this section you’ll learn about Panama. You’ll learn where Panama is, the current population of Panama, what language is spoken in Panama and other Panama facts."
+  },
+  {
+    name: "North America Facts for Kids",
+    img: images.sectionSideImg,
+    description: "In this section you’ll learn about North America. You’ll learn about the countries that make up North America, their populations, and other interesting facts."
+  },
+  {
+    name: "Ad Facts for Kids",
+    img: images.section,
+    description: "In this section you’ll learn about the country Ad. You’ll learn where it is, their current population, and other interesting facts about Ad."
+  },
+  {
+    name: "Avatar Facts for Kids",
+    img: images.avatorImg,
+    description: "In this section you’ll learn about Avatar. You’ll learn where it is, their current population, and other interesting facts about Avatar."
+  },
+  {
+    name: "Icon 1 Facts for Kids",
+    img: images.icon1Home,
+    description: "In this section you’ll learn about Icon 1. You’ll learn where it is, their current population, and other interesting facts about Icon 1."
+  },
+  {
+    name: "Icon 2 Facts for Kids",
+    img: images.icon2Home,
+    description: "In this section you’ll learn about Icon 2. You’ll learn where it is, their current population, and other interesting facts about Icon 2."
+  },
+  {
+    name: "Armenia Facts for Kids",
+    img: images.icon3Home,
+    description: "In this section you’ll learn about Armenia. You’ll learn where it is, their current population, what language is spoken there and other Armenia facts."
+  },
+  {
+    name: "Australia Facts for Kids",
+    img: images.icon4Home,
+    description: "In this section you’ll learn about Australia. You’ll learn where it is, their current population, what language is spoken there and other Australia facts."
+  },
+  {
+    name: "Algeria Facts for Kids",
+    img: images.icon5Home,
+    description: "In this section you’ll learn about Algeria. You’ll learn where it is, their current population, what language is spoken there and other Algeria facts."
+  },
+  {
+    name: "Albania Facts for Kids",
+    img: images.icon6Home,
+    description: "In this section you’ll learn about Albania. You’ll learn where it is, their current population, what language is spoken there and other Albania facts."
+  },
 ];
 
 const HomePage = () => {
@@ -25,14 +75,13 @@ const HomePage = () => {
 
   return (
     <div className="home-container">
-      <div className="hero-section">
+      {/* <div className="hero-section">
         <h1>{t("welcomeMessage")}</h1>
         <p>{t("gatewayMessage")}</p>
         <Button type="primary" size="large" onClick={() => navigate("/form")}>
           {t("applyForB1B2")}
         </Button>
-
-      </div>
+      </div> */}
       <div className="solution-section">
         <div className="solution-content">
           <h1>#1 Solution & Development Company</h1>
@@ -44,7 +93,10 @@ const HomePage = () => {
             creative design with technical expertise to deliver unparalleled web
             and mobile app development services.
           </p>
-          <Button className="learn-more-button">Learn More</Button>
+          <Button className="learn-more-button" type="primary" size="large" onClick={() => navigate("/form")}>
+
+          {t("applyForB1B2")}
+          </Button>
         </div>
 
         <div className="stats-section">
@@ -101,7 +153,10 @@ const HomePage = () => {
                 cover={<img alt={item.name} src={item.img} />}
                 className="image-card"
               >
-                <Meta title={t(item.name)} />
+                <Meta title={item.name} description={item.description} />
+                <Button type="primary" size="small" className="learn-more-button" style={{margin:"",justifyContent:"center"}}>
+                  {item.name}
+                </Button>
               </Card>
             </Col>
           ))}

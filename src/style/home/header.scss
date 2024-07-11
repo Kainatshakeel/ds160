@@ -9,173 +9,227 @@ $btn-color: #fff;
 $btn-hover-color: #fff;
 $box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
 
-body {
-  width: 100%;
-  overflow-x: hidden;
+.main-navbar {
+  background-color: $navbar-bg;
+  box-shadow: $box-shadow;
+  height: 90px;
 }
 
-.main-navbar {
-  background: $navbar-bg;
-  width: 100%;
+.container-navbar {
   display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
   height: 90px;
+}
+
+.navbar-left {
+  display: flex;
+  align-items: center;
+}
+
+.menu-icon {
+  margin-right: 15px;
+  cursor: pointer;
+}
+
+.navbar-brand {
+  flex-shrink: 0;
+}
+
+.navbar-nav {
+  margin-top: 10px;
+  font-size: 16px;
+  flex-grow: 1;
+  display: flex;
   justify-content: center;
-  position: fixed;
-  top: 0;
-  z-index: 1000;
-  box-shadow: $box-shadow;
-  border-bottom: 1px solid $form-bg;
+}
 
-  .container-navbar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    width: 90%;
+.nav-list {
+  display: flex;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.nav-item {
+  padding: 10px 15px;
+  cursor: pointer;
+  color: $text-color;
+  &:hover {
+    color: $primary-color;
   }
-
-  .navbar-left {
-    display: flex;
-    align-items: center;
-
-    .menu-icon {
-      display: none;
-      font-size: 1.5rem;
-      cursor: pointer;
-      color: $primary-color;
-      margin-right: 20px;
-    }
-
-    .navbar-brand {
-      display: flex;
-      align-items: center;
-
-      > img {
-        width: 120px;
-      }
-    }
+  &.active {
+    font-weight: bold;
+    color: $primary-color;
   }
+}
 
+.navbar-action {
+  display: flex;
+  align-items: center;
+}
+
+.search-wrapper {
+  margin-right: 15px;
+}
+
+.language-select {
+  margin-right: 15px;
+}
+
+.login-btn {
+  margin: 5px 0 0 0px;
+  height: 35px;
+}
+
+@media (max-width: 900px) {
   .navbar-nav {
-    display: flex;
+    display: none;
+  }
 
-    .ant-menu {
-      border-bottom: none;
-    }
-
-    .nav-list {
-      list-style: none;
-      display: flex;
-      margin: 0;
-      padding: 0;
-
-      .ant-menu-item {
-        font-size: 15px;
-        font-family: 'Roboto', sans-serif;
-        font-weight: 400;
-        cursor: pointer;
-        border-bottom: none !important;
-
-        &.ant-menu-item-selected {
-          background-color: transparent;
-          color: $primary-color;
-          font-weight: 700;
-        }
-      }
-    }
+  .search-wrapper,
+  .language-select {
+    display: none;
   }
 
   .navbar-action {
-    display: flex;
-    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+  }
+}
 
-    .search-wrapper {
-      margin: 0 10px;
+@media (max-width: 768px) {
+  .home-container {
+    padding: 10px;
+  }
 
-      .search-input {
-        height: 35px;
-        border-radius: 4px;
-        border: 1px solid $form-bg;
-      }
+  .hero-section {
+    padding: 30px 10px;
+
+    h1 {
+      font-size: 2em;
     }
 
-    .language-select {
-      margin: 0 10px;
-      .ant-select-selector {
-        height: 35px !important;
-        display: flex;
-        align-items: center;
-        border-radius: 4px !important;
-      }
+    p {
+      font-size: 1em;
     }
 
-    .login-btn {
-      background-color: $btn-bg;
-      color: $btn-color;
-      border: none;
-      border-radius: 4px;
-      padding: 0 15px;
-      height: 35px;
-      font-size: 14px;
-      font-weight: bold;
-      transition: background-color 0.3s, color 0.3s;
+    .ant-btn-primary {
+      font-size: 1em;
+      padding: 8px 20px;
+    }
+  }
 
-      &:hover,
-      &:focus {
-        background-color: $btn-hover-bg;
-        color: $btn-hover-color;
+  .features-section {
+    .feature-card {
+      padding: 15px;
+    }
+  }
+
+  .images-section {
+    .image-card {
+      .ant-card-cover {
+        height: 150px;
       }
     }
   }
 
-  @media (max-width: 750px) {
-    .navbar-nav {
-      display: none;
+  .solution-section {
+    .hero-section {
+      padding: 30px 10px;
+
+      h1 {
+        font-size: 2em;
+      }
+
+      p {
+        font-size: 1em;
+      }
+
+      .learn-more-button {
+        font-size: 1em;
+        padding: 8px 20px;
+      }
     }
 
-    .menu-icon {
-      display: block;
+    .stats-section {
+      flex-direction: column;
+
+      .stat,
+      .images {
+        margin: 10px 0;
+      }
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .home-container {
+    padding: 5px;
+  }
+
+  .hero-section {
+    padding: 20px 5px;
+
+    h1 {
+      font-size: 1.5em;
     }
 
-    .navbar-action {
-      .search-wrapper {
-        display: flex;
-        align-items: center;
+    p {
+      font-size: 0.9em;
+    }
 
-        .search-input {
-          flex: 1;
+    .ant-btn-primary {
+      font-size: 0.9em;
+      padding: 6px 15px;
+    }
+  }
+
+  .features-section {
+    .feature-card {
+      padding: 10px;
+    }
+  }
+
+  .images-section {
+    .image-card {
+      .ant-card-cover {
+        height: 120px;
+      }
+    }
+  }
+
+  .solution-section {
+    .hero-section {
+      padding: 20px 5px;
+
+      h1 {
+        font-size: 1.5em;
+      }
+
+      p {
+        font-size: 0.9em;
+      }
+
+      .learn-more-button {
+        font-size: 0.9em;
+        padding: 6px 15px;
+      }
+    }
+
+    .stats-section {
+      .stat {
+        h2 {
+          font-size: 2em;
+        }
+
+        p {
+          font-size: 1em;
         }
       }
-
-      .language-select {
-        display: none;
-      }
-
-      .login-btn {
-        display: none;
-      }
     }
   }
-
-  .drawer-logo {
-    width: 100px;
-  }
-}
-
-/* Additional CSS for Drawer */
-.mobile-drawer .ant-drawer-header {
-  background: $primary-color;
-  color: $icon-color;
-}
-
-.mobile-drawer .ant-drawer-title {
-  color: $icon-color;
-}
-
-.mobile-drawer .ant-menu {
-  border-right: none;
-}
-
-.mobile-drawer .ant-menu-item-selected {
-  background-color: transparent !important;
-  color: $primary-color !important;
 }

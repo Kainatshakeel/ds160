@@ -1,57 +1,67 @@
 $primary-color: #1890ff;
-$feature-bg: #f0f2f5;
-$card-bg: #fff;
 $text-color: #333;
 $box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+$card-bg: #fff;
 
 .blog-container {
   padding: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
 
-  .hero-section {
-    text-align: center;
-    padding: 50px 20px;
-    background-color: $feature-bg;
-    margin-bottom: 40px;
-    border-radius: 12px;
-    box-shadow: $box-shadow;
-
-    h1 {
-      font-size: 2.5em;
-      color: $text-color;
-      margin-bottom: 20px;
-    }
-
-    p {
-      font-size: 1.2em;
-      color: $text-color;
-      margin-bottom: 30px;
-    }
+  .blog-post {
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: center;
   }
 
-  .blog-section {
-    .blog-card {
-      background-color: $card-bg;
-      border-radius: 8px;
-      box-shadow: $box-shadow;
+  .blog-card {
+    background-color: $card-bg;
+    box-shadow: $box-shadow;
+    border-radius: 12px;
+    padding: 20px;
+    width: 100%;
+    max-width: 700px;
 
-      .ant-card-meta-title {
-        font-size: 1.5em;
+    .ant-card-meta-title {
+      font-size: 1.5em;
+      color: $text-color;
+      margin-bottom: 10px;
+    }
+
+    .post-content {
+      .post-author {
+        font-size: 1em;
+        color: $text-color;
         margin-bottom: 10px;
       }
 
-      .ant-card-meta-description {
-        font-size: 1.1em;
-        color: $text-color;
-
-        .blog-meta {
-          margin-top: 10px;
-          font-size: 0.9em;
-          color: $text-color;
-        }
+      p {
+        color: rgba(0, 0, 0, 0.88);
       }
 
-      .ant-avatar {
-        margin-right: 10px;
+      .post-image {
+        width: 100%;
+        height: auto;
+        object-fit: cover;
+        margin-bottom: 10px;
+      }
+
+      .post-description {
+        font-size: 1em;
+        color: $text-color;
+        margin-bottom: 10px;
+      }
+
+      .read-more-button {
+        color: $primary-color;
+        font-size: 1em;
+        padding: 0;
+
+        &:hover {
+          color: darken($primary-color, 10%);
+        }
       }
     }
   }
@@ -60,28 +70,24 @@ $box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
 @media (max-width: 768px) {
   .blog-container {
     padding: 10px;
+  }
 
-    .hero-section {
-      padding: 30px 10px;
-
-      h1 {
-        font-size: 2em;
-      }
-
-      p {
-        font-size: 1em;
-      }
+  .blog-card {
+    .ant-card-meta-title {
+      font-size: 1.2em;
     }
 
-    .blog-section {
-      .blog-card {
-        .ant-card-meta-title {
-          font-size: 1.2em;
-        }
+    .post-content {
+      .post-author, .post-description {
+        font-size: 0.9em;
+      }
 
-        .ant-card-meta-description {
-          font-size: 1em;
-        }
+      .post-image {
+        max-height: 150px;
+      }
+
+      .read-more-button {
+        font-size: 0.9em;
       }
     }
   }
@@ -90,28 +96,24 @@ $box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
 @media (max-width: 480px) {
   .blog-container {
     padding: 5px;
+  }
 
-    .hero-section {
-      padding: 20px 5px;
-
-      h1 {
-        font-size: 1.5em;
-      }
-
-      p {
-        font-size: 0.9em;
-      }
+  .blog-card {
+    .ant-card-meta-title {
+      font-size: 1em;
     }
 
-    .blog-section {
-      .blog-card {
-        .ant-card-meta-title {
-          font-size: 1em;
-        }
+    .post-content {
+      .post-author, .post-description {
+        font-size: 0.8em;
+      }
 
-        .ant-card-meta-description {
-          font-size: 0.9em;
-        }
+      .post-image {
+        max-height: 100px;
+      }
+
+      .read-more-button {
+        font-size: 0.8em;
       }
     }
   }

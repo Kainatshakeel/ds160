@@ -1,34 +1,35 @@
 import React, { useState, useEffect } from "react";
-import {
-  MenuOutlined,
-  SearchOutlined,
-} from "@ant-design/icons";
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faLanguage } from '@fortawesome/free-solid-svg-icons';
-import { Button, Drawer, Input, Menu, Select } from "antd";
+import { MenuOutlined, SearchOutlined } from "@ant-design/icons";
+import { Button, Drawer, Input, Select } from "antd";
 import { useNavigate } from "react-router-dom";
-import "../../style/home/header.scss";
+import "../../style/home/header.scss"; // Ensure correct path to your SCSS file
 import { useTranslation } from "react-i18next";
 import { dispatchlanguage } from "../../redux/reduxSlice/languageSlice";
 import i18next from "../../services/i18next";
 import { useDispatch, useSelector } from "react-redux";
 import { images } from "../../assets";
 
-const { Item } = Menu;
 const { Option } = Select;
+
+const languageFlags = {
+  en: images.flagEnglish,
+  fr: images.flagFrench,
+  es: images.flagSpanish,
+  de: images.flagGerman,
+};
 
 export default function Headers() {
   const navigate = useNavigate();
   const [current, setCurrent] = useState("HOME");
   const [drawerVisible, setDrawerVisible] = useState(false);
-  const [isMobile, setIsMobile] = useState(window.innerWidth <= 750);
+  const [isMobile, setIsMobile] = useState(window.innerWidth <= 900);
   const { t, i18n } = useTranslation();
   const dispatch = useDispatch();
   const language = useSelector((state) => state.lang.language);
 
   useEffect(() => {
     const handleResize = () => {
-      setIsMobile(window.innerWidth <= 750);
+      setIsMobile(window.innerWidth <= 900);
     };
 
     window.addEventListener("resize", handleResize);
@@ -37,13 +38,13 @@ export default function Headers() {
     return () => window.removeEventListener("resize", handleResize);
   }, []);
 
-  const handleClick = (e) => {
-    setCurrent(e.key);
+  const handleClick = (key) => {
+    setCurrent(key);
     setDrawerVisible(false);
-    if (e.key === "HOME") {
+    if (key === "HOME") {
       navigate("/");
     } else {
-      navigate(`/${e.key.toLowerCase().replace(" ", "-")}`);
+      navigate(`/${key.toLowerCase().replace(" ", "-")}`);
     }
   };
 
@@ -66,9 +67,7 @@ export default function Headers() {
         <div className="navbar-left">
           {isMobile && (
             <div className="menu-icon" onClick={showDrawer}>
-              <MenuOutlined
-                style={{ fontSize: "25px", color: "rgb(43, 172, 228)" }}
-              />
+              <MenuOutlined style={{ fontSize: "25px", color: "#1890ff" }} />
             </div>
           )}
           <div className="navbar-brand">
@@ -76,40 +75,60 @@ export default function Headers() {
               src={images.mainlogowhite}
               alt="Website Logo"
               className="logo"
-              style={{ width: "80px", height: "65px", marginTop: "15px" }}
+              style={{ width: "80px", height: "65px", marginTop: "40px" }}
             />
           </div>
         </div>
         {!isMobile && (
-          <div className="navbar-nav">
-            <Menu
-              onClick={handleClick}
-              selectedKeys={[current]}
-              mode="horizontal"
-              className="nav-list"
-            >
-              <Item key="HOME">{t("home")}</Item>
-              <Item key="ABOUT US">{t("aboutus")}</Item>
-              <Item key="CONTACT">{t("contact")}</Item>
-              <Item key="BLOGS">{t("blog")}</Item>
-              <Item key="FAQ">{t("faq")}</Item>
-            </Menu>
-          </div>
+          <nav className="navbar-nav">
+            <ul className="nav-list">
+              <li
+                className={`nav-item ${current === "HOME" ? "active" : ""}`}
+                onClick={() => handleClick("HOME")}
+              >
+                {t("home")}
+              </li>
+              <li
+                className={`nav-item ${current === "ABOUT US" ? "active" : ""}`}
+                onClick={() => handleClick("ABOUT US")}
+              >
+                {t("aboutus")}
+              </li>
+              <li
+                className={`nav-item ${current === "CONTACT" ? "active" : ""}`}
+                onClick={() => handleClick("CONTACT")}
+              >
+                {t("contact")}
+              </li>
+              <li
+                className={`nav-item ${current === "BLOGS" ? "active" : ""}`}
+                onClick={() => handleClick("BLOGS")}
+              >
+                {t("blog")}
+              </li>
+              <li
+                className={`nav-item ${current === "FAQ" ? "active" : ""}`}
+                onClick={() => handleClick("FAQ")}
+              >
+                {t("faq")}
+              </li>
+            </ul>
+          </nav>
         )}
         <div className="navbar-action">
-          <div className="search-wrapper">
+          {/* <div className="search-wrapper">
             <Input
               placeholder={t("search")}
               suffix={<SearchOutlined />}
               className="search-input"
+              style={{ height: "40px" }}
             />
-          </div>
+          </div> */}
           <Select
             className="language-select"
             value={language}
-            style={{ width: 120 }}
-            suffixIcon={<img src={images.languageIcon} alt="Language" style={{ width: '20px', height: '20px' }} />}
-
+            style={{ width: 140, height:"40px" , marginTop:"5px" }}
+            suffixIcon={<img src={languageFlags[language]} alt="Language" style={{ width: '30px',marginTop:"px" }} />}
             onChange={handleLanguageChange}
           >
             <Option value="en">English</Option>
@@ -126,7 +145,6 @@ export default function Headers() {
           </Button>
         </div>
       </div>
-      {/* Drawer for responsive menu */}
       <Drawer
         title="Menu"
         placement="left"
@@ -135,20 +153,60 @@ export default function Headers() {
         visible={drawerVisible}
         className="mobile-drawer"
       >
-        <Menu
-          onClick={handleClick}
-          selectedKeys={[current]}
-          mode="vertical"
-          className="nav-list"
-        >
-          <Item key="HOME" onClick={() => navigate("/")}>
-            {t("home")}
-          </Item>
-          <Item key="ABOUT US">{t("aboutus")}</Item>
-          <Item key="CONTACT">{t("contact")}</Item>
-          <Item key="BLOGS">{t("blog")}</Item>
-          <Item key="FAQ">{t("faq")}</Item>
-        </Menu>
+        <div className="drawer-content">
+          <div className="search-wrapper">
+            <Input
+              placeholder={t("search")}
+              suffix={<SearchOutlined />}
+              className="search-input"
+              style={{ marginBottom: "15px" }}
+            />
+          </div>
+          <Select
+            className="language-select"
+            value={language}
+            style={{ width: "100%", marginBottom: "15px" }}
+            suffixIcon={<img src={languageFlags[language]} alt="Language" style={{ width: '24px', height: '24px' }} />}
+            onChange={handleLanguageChange}
+          >
+            <Option value="en">English</Option>
+            <Option value="fr">French</Option>
+            <Option value="es">Spanish</Option>
+            <Option value="de">German</Option>
+          </Select>
+          <ul className="nav-list">
+            <li
+              className={`nav-item ${current === "HOME" ? "active" : ""}`}
+              onClick={() => handleClick("HOME")}
+            >
+              {t("home")}
+            </li>
+            <li
+              className={`nav-item ${current === "ABOUT US" ? "active" : ""}`}
+              onClick={() => handleClick("ABOUT US")}
+            >
+              {t("aboutus")}
+            </li>
+            <li
+              className={`nav-item ${current === "CONTACT" ? "active" : ""}`}
+              onClick={() => handleClick("CONTACT")}
+            >
+              {t("contact")}
+            </li>
+            <li
+              className={`nav-item ${current === "BLOGS" ? "active" : ""}`}
+              onClick={() => handleClick("BLOGS")}
+            >
+              {t("blog")}
+            </li>
+            <li
+              className={`nav-item ${current === "FAQ" ? "active" : ""}`}
+              onClick={() => handleClick("FAQ")}
+            >
+              {t("faq")}
+            </li>
+          </ul>
+        </div>
       </Drawer>
     </header>
   );

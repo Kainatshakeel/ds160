@@ -142,8 +142,6 @@ $box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
       background-color: $card-bg;
       border-radius: 12px;
       box-shadow: $box-shadow;
-
-
       .ant-card-cover {
         display: flex;
         justify-content: center;
@@ -165,6 +163,28 @@ $box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
     }
   }
 }
+
+
+.learn-more-button {
+  background-color: $primary-color;
+  margin: 20px auto; // Center horizontally
+  border: none;
+  height: 40px;
+  font-size: 1.2em;
+  padding: 1px 20px;
+  border-radius: 8px;
+  color: white;
+  cursor: pointer;
+  transition: background-color 0.3s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  &:hover {
+    background-color: darken($primary-color, 10%);
+  }
+}
+
 
 @media (max-width: 768px) {
   .home-container {

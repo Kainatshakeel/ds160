@@ -1,73 +1,94 @@
 import React from 'react';
-import { Row, Col, Card, Avatar } from 'antd';
+import { Row, Col, Card, Button } from 'antd';
 import { useTranslation } from 'react-i18next';
 import '../../style/blog/BlogPage.scss';
+import { useNavigate } from 'react-router-dom';
+import { images } from "../../assets";
 
 const { Meta } = Card;
 
-const BlogPage = () => {
-  const { t } = useTranslation();
+const blogPosts = [
+  {
+    title: "Rumi - Poet of Joy and Love",
+    author: "By Julie Yeros",
+    img: images.blog1, // Use images.blog1
+    description: "Rumi Poet of Joy and Love by Rashin Kheiriyeh is a captivating picture book that introduces readers to the 13th-century Persian mystic and poet, Rumi.",
+    readMoreLink: "#"
+  },
+  {
+    title: "Ganesha Goes Green Book Review & Activities",
+    author: "By Julie Yeros",
+    img: images.blog2, // Use images.blog2
+    description: "Lakshmi Thamizhmani's Ganesha Goes Green is a beautiful picture book introducing young readers to the importance of environmental consciousness through the beloved Hindu deity, Ganesha.",
+    readMoreLink: "#"
+  },
+  {
+    title: "Rumi - Poet of Joy and Love",
+    author: "By Julie Yeros",
+    img: images.blog3, // Use images.blog1
+    description: "Rumi Poet of Joy and Love by Rashin Kheiriyeh is a captivating picture book that introduces readers to the 13th-century Persian mystic and poet, Rumi.",
+    readMoreLink: "#"
+  },
+  {
+    title: "Ganesha Goes Green Book Review & Activities",
+    author: "By Julie Yeros",
+    img: images.blog4, // Use images.blog2
+    description: "Lakshmi Thamizhmani's Ganesha Goes Green is a beautiful picture book introducing young readers to the importance of environmental consciousness through the beloved Hindu deity, Ganesha.",
+    readMoreLink: "#"
+  },
+  {
+    title: "Rumi - Poet of Joy and Love",
+    author: "By Julie Yeros",
+    img: images.blog5, // Use images.blog1
+    description: "Rumi Poet of Joy and Love by Rashin Kheiriyeh is a captivating picture book that introduces readers to the 13th-century Persian mystic and poet, Rumi.",
+    readMoreLink: "#"
+  },
+  {
+    title: "Ganesha Goes Green Book Review & Activities",
+    author: "By Julie Yeros",
+    img: images.blog6, // Use images.blog2
+    description: "Lakshmi Thamizhmani's Ganesha Goes Green is a beautiful picture book introducing young readers to the importance of environmental consciousness through the beloved Hindu deity, Ganesha.",
+    readMoreLink: "#"
+  },
+  {
+    title: "Rumi - Poet of Joy and Love",
+    author: "By Julie Yeros",
+    img: images.blog7, // Use images.blog1
+    description: "Rumi Poet of Joy and Love by Rashin Kheiriyeh is a captivating picture book that introduces readers to the 13th-century Persian mystic and poet, Rumi.",
+    readMoreLink: "#"
+  },
+  {
+    title: "Ganesha Goes Green Book Review & Activities",
+    author: "By Julie Yeros",
+    img: images.blog2, // Use images.blog2
+    description: "Lakshmi Thamizhmani's Ganesha Goes Green is a beautiful picture book introducing young readers to the importance of environmental consciousness through the beloved Hindu deity, Ganesha.",
+    readMoreLink: "#"
+  },
+];
 
-  const blogs = [
-    {
-      title: t("blogTitle1"),
-      description: t("blogDescription1"),
-      author: t("author1"),
-      date: "June 30, 2024",
-      image: "https://via.placeholder.com/400x200",
-      avatar: "https://via.placeholder.com/50",
-    },
-    {
-      title: t("blogTitle2"),
-      description: t("blogDescription2"),
-      author: t("author2"),
-      date: "June 29, 2024",
-      image: "https://via.placeholder.com/400x200",
-      avatar: "https://via.placeholder.com/50",
-    },
-    {
-      title: t("blogTitle3"),
-      description: t("blogDescription3"),
-      author: t("author3"),
-      date: "June 28, 2024",
-      image: "https://via.placeholder.com/400x200",
-      avatar: "https://via.placeholder.com/50",
-    },
-    // Add more blog posts as needed
-  ];
+const BlogPage = () => {
+  const navigate = useNavigate();
+  const { t } = useTranslation();
 
   return (
     <div className="blog-container">
-      <div className="hero-section">
-        <h1>{t("blogTitle")}</h1>
-        <p>{t("blogDescription")}</p>
-      </div>
-      <div className="blog-section">
-        <Row gutter={[16, 16]}>
-          {blogs.map((blog, index) => (
-            <Col xs={24} sm={12} md={8} lg={6} key={index}>
-              <Card
-                hoverable
-                cover={<img alt={blog.title} src={blog.image} />}
-                className="blog-card"
-              >
-                <Meta
-                  avatar={<Avatar src={blog.avatar} />}
-                  title={blog.title}
-                  description={
-                    <>
-                      <p>{blog.description}</p>
-                      <p className="blog-meta">
-                        <span>{blog.author}</span> | <span>{blog.date}</span>
-                      </p>
-                    </>
-                  }
-                />
-              </Card>
-            </Col>
-          ))}
-        </Row>
-      </div>
+      <Row gutter={[16, 16]}>
+        {blogPosts.map((post, index) => (
+          <Col  xs={24} key={index} className="blog-post">
+            <Card hoverable className="blog-card">
+              <Meta
+                title={post.title}
+                description={<div className="post-content">
+                  <p>{post.author}</p>
+                  <img src={post.img} alt={post.title} className="post-image" />
+                  <p>{post.description}</p>
+                  <Button type="link" href={post.readMoreLink} className="read-more-button">Read More</Button>
+                </div>}
+              />
+            </Card>
+          </Col>
+        ))}
+      </Row>
     </div>
   );
 };

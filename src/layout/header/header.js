@@ -68,7 +68,7 @@ export default function Headers() {
     dispatch(dispatchlanguage(value));
     i18n.changeLanguage(value);
     localStorage.setItem("selectedLanguage", value);
-    navigate("/", { state: { language: value } });
+    navigate( { state: { language: value } });
   };
 
   return (

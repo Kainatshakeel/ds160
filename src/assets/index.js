@@ -27,4 +27,8 @@ export const images = {
   flagFrench: require("./home/flagImages/frenchFlag.jpeg"),
   flagSpanish: require("./home/flagImages/spainIcon.jpeg"),
   flagGerman: require("./home/flagImages/german.png"),
+  flagEnglishIcon: require("./home/flagImages/iconFlags/united-kingdom-flag-icon.png"),
+  flagFrenchIcon: require("./home/flagImages/iconFlags/france-flag-icon.png"),
+  flagSpanishIcon: require("./home/flagImages/iconFlags/spain-country-flag-icon.png"),
+  flagGermanIcon: require("./home/flagImages/iconFlags/germany-flag-icon.png"),
 };

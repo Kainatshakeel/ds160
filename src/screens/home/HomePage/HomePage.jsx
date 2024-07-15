@@ -1,8 +1,8 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { Row, Col, Card, Button } from "antd";
 import { images } from "../../../assets";
 import "../../../style/home/HomePage.scss";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 
 const { Meta } = Card;
@@ -69,33 +69,46 @@ const imageList = [
   },
 ];
 
+const languageFlags = {
+  en: images.flagEnglishIcon,
+  fr: images.flagFrenchIcon,
+  es: images.flagSpanishIcon,
+  de: images.flagGermanIcon,
+};
+ 
+
 const HomePage = () => {
   const navigate = useNavigate();
+  const location = useLocation();
   const { t } = useTranslation();
+  const [language, setLanguage] = useState('en');
+  // const language = location.state?.language || 'en';
+  useEffect(() => {
+    const selectedLanguage = location.state?.language || localStorage.getItem("selectedLanguage") || 'en';
+    setLanguage(selectedLanguage);
+  }, [location]);
 
   return (
     <div className="home-container">
-      {/* <div className="hero-section">
-        <h1>{t("welcomeMessage")}</h1>
-        <p>{t("gatewayMessage")}</p>
-        <Button type="primary" size="large" onClick={() => navigate("/form")}>
-          {t("applyForB1B2")}
-        </Button>
-      </div> */}
+
       <div className="solution-section">
         <div className="solution-content">
           <h1>#1 Solution & Development Company</h1>
           <p>
-            We are an Information technology outsourcing website and mobile app
-            Development Company. Innovation, technology, and design to build the
-            most complex business solutions. Our specialized development team
-            leads the perfect web and mobile app development solutions. We merge
-            creative design with technical expertise to deliver unparalleled web
-            and mobile app development services.
+          {t("solutionanddevelopment")}
           </p>
-          <Button className="learn-more-button" type="primary" size="large" onClick={() => navigate("/form")}>
-
-          {t("applyForB1B2")}
+          <Button
+            className="learn-more-button"
+            type="primary"
+            size="large"
+            onClick={() => navigate("/form")}
+          >
+            {t("applyForB1B2")}
+            <img
+              src={languageFlags[language]}
+              alt="Language"
+              style={{ width: '40px', marginLeft: '20px' }}
+            />
           </Button>
         </div>
 

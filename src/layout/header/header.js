@@ -26,6 +26,14 @@ export default function Headers() {
   const { t, i18n } = useTranslation();
   const dispatch = useDispatch();
   const language = useSelector((state) => state.lang.language);
+  useEffect(() => {
+    // Set initial language from local storage if available
+    const storedLanguage = localStorage.getItem("selectedLanguage");
+    if (storedLanguage) {
+      dispatch(dispatchlanguage(storedLanguage));
+      i18n.changeLanguage(storedLanguage);
+    }
+  }, [dispatch, i18n]);
 
   useEffect(() => {
     const handleResize = () => {
@@ -59,6 +67,8 @@ export default function Headers() {
   const handleLanguageChange = (value) => {
     dispatch(dispatchlanguage(value));
     i18n.changeLanguage(value);
+    localStorage.setItem("selectedLanguage", value);
+    navigate("/", { state: { language: value } });
   };
 
   return (
@@ -116,14 +126,7 @@ export default function Headers() {
           </nav>
         )}
         <div className="navbar-action">
-          {/* <div className="search-wrapper">
-            <Input
-              placeholder={t("search")}
-              suffix={<SearchOutlined />}
-              className="search-input"
-              style={{ height: "40px" }}
-            />
-          </div> */}
+
           <Select
             className="language-select"
             value={language}

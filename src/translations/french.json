@@ -61,7 +61,6 @@
     "meetOurTeam": "Rencontrez Notre Équipe",
     "contactUsTitle": "Contactez-Nous",
     "contactUsDesc": "Contactez-nous pour toute question ou assistance.",
-    "contactUsTitle": "Contactez-Nous",
     "contactUsIntro": "Nous serions ravis de vous entendre. N'hésitez pas à nous contacter pour toute question ou commentaire.",
     "getInTouch": "Entrer en Contact",
     "name": "Nom",
@@ -75,7 +74,7 @@
     "address": "1234 Rue Nom, Ville, État, 56789",
     "phone": "(123) 456-7890",
     "officeHours": "Heures de Bureau",
-    "hours": "Lun - Ven: 9:00 AM - 5:00 PM",
+    "hours": "Lun - Ven : 9h00 - 17h00",
     "faqTitle": "Questions Fréquemment Posées",
     "faqDescription": "Trouvez les réponses aux questions les plus courantes ci-dessous.",
     "returnPolicy": "Quelle est votre politique de retour?",
@@ -94,5 +93,6 @@
     "author2": "Jane Smith",
     "blogTitle3": "Commencer avec TypeScript",
     "blogDescription3": "Une introduction à TypeScript, un surensemble typé de JavaScript qui peut vous aider à écrire un code plus robuste et maintenable.",
-    "author3": "Alice Johnson"
+    "author3": "Alice Johnson",
+    "solutionanddevelopment":"Nous sommes un site Web et une application mobile d'externalisation des technologies de l'information. Entreprise de développement. Innovation, technologie et conception pour construire le solutions commerciales les plus complexes. Notre équipe de développement spécialisée dirige les solutions parfaites de développement applications Web et mobiles. Nous fusionnons conception créative avec une expertise technique pour offrir un site Web inégalé et services de développement d'applications mobiles."
 }

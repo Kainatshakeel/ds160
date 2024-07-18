@@ -1,13 +1,24 @@
-import React, { useState } from 'react';
-import { Steps, Button, Form, Input, Select, DatePicker } from 'antd';
-import jsPDF from 'jspdf';
-import './Stepper.scss';
-import { useTranslation } from 'react-i18next';
+import React, { useState } from "react";
+import { Steps, Button, Form } from "antd";
+import jsPDF from "jspdf";
+import "jspdf-autotable";
+import "./Stepper.scss";
+import { useTranslation } from "react-i18next";
+import PersonalInfo from "./PersonalInformation/PersonalInfo";
+import PersonalInfo2 from "./PersonalInformation/PersonalInfo2";
+import Travel from "./Travel/Travel";
+import TravelCompanions from "./Travelcompanions/TravelCompanions";
+import PrevioususTravel from "./PreviousUsTravel/PrevioususTravel";
+import AddressAndPhone from "./AddressAndPhone/AddressAndPhone";
+import Passport from "./Passport/Passport";
+import USContact from "./USConatct/USContact";
+import Family from "./Family/Family";
+import WorkEducationTraining from "./WorkEducationTraining/WorkEducationTraining";
+import SecurityAndBackground from "./SecurityAndBackground/SecurityAndBackground";
 
 const { Step } = Steps;
-const { Option } = Select;
 
-const CustomForm = () => {
+const Stepper = () => {
   const [current, setCurrent] = useState(0);
   const [form] = Form.useForm();
   const [formData, setFormData] = useState({});
@@ -15,237 +26,50 @@ const CustomForm = () => {
 
   const steps = [
     {
-      title: t('personnelInformation1'),
-      content: (
-        <>
-          <div className="form-row">
-            <Form.Item
-              label={t('firstName')}
-              name="firstName"
-              rules={[{ required: true, message: t('firstName') + ' ' + t('is required') }]}
-            >
-              <Input />
-            </Form.Item>
-            <Form.Item
-              label={t('lastName')}
-              name="lastName"
-              rules={[{ required: true, message: t('lastName') + ' ' + t('is required') }]}
-            >
-              <Input />
-            </Form.Item>
-          </div>
-          <div className="form-row">
-            <Form.Item
-              label={t('email')}
-              name="email"
-              rules={[{ required: true, message: t('email') + ' ' + t('is required') }]}
-            >
-              <Input />
-            </Form.Item>
-            <Form.Item
-              label={t('phoneNumber')}
-              name="phoneNumber"
-              rules={[{ required: true, message: t('phoneNumber') + ' ' + t('is required') }]}
-            >
-              <Input />
-            </Form.Item>
-          </div>
-          <Form.Item
-            label={t('address')}
-            name="address"
-            rules={[{ required: true, message: t('address') + ' ' + t('is required') }]}
-          >
-            <Input />
-          </Form.Item>
-          <Form.Item
-            label={t('city')}
-            name="city"
-            rules={[{ required: true, message: t('city') + ' ' + t('is required') }]}
-          >
-            <Input />
-          </Form.Item>
-          <div className="form-row">
-            <Form.Item
-              label={t('stateProvince')}
-              name="stateProvince"
-              rules={[{ required: true, message: t('stateProvince') + ' ' + t('is required') }]}
-            >
-              <Input />
-            </Form.Item>
-            <Form.Item
-              label={t('zipPostalCode')}
-              name="zipPostalCode"
-              rules={[{ required: true, message: t('zipPostalCode') + ' ' + t('is required') }]}
-            >
-              <Input />
-            </Form.Item>
-          </div>
-          <Form.Item
-            label={t('country')}
-            name="country"
-            rules={[{ required: true, message: t('country') + ' ' + t('is required') }]}
-          >
-            <Select placeholder={t('selectCountry')}>
-              <Option value="usa">{t('United States')}</Option>
-              <Option value="canada">{t('Canada')}</Option>
-              <Option value="uk">{t('United Kingdom')}</Option>
-              <Option value="australia">{t('Australia')}</Option>
-              {/* Add more options as needed */}
-            </Select>
-          </Form.Item>
-        </>
-      ),
+      title: t("PersonalInfo"),
+      content: <PersonalInfo form={form} />,
+    },
+    // {
+    //   title: t("PersonalInfo2"),
+    //   content: <PersonalInfo2 form={form} />,
+    // },
+    {
+      title: t("Travel"),
+      content: <Travel form={form} />,
     },
     {
-      title: t('personnelInformation2'),
-      content: (
-        <>
-          <div className="form-row">
-            <Form.Item
-              label={t('dob')}
-              name="dob"
-              rules={[{ required: true, message: t('dob') + ' ' + t('is required') }]}
-            >
-              <DatePicker style={{ width: '100%' }} />
-            </Form.Item>
-            <Form.Item
-              label={t('gender')}
-              name="gender"
-              rules={[{ required: true, message: t('gender') + ' ' + t('is required') }]}
-            >
-              <Select placeholder={t('selectGender')}>
-                <Option value="male">{t('male')}</Option>
-                <Option value="female">{t('female')}</Option>
-                <Option value="other">{t('other')}</Option>
-              </Select>
-            </Form.Item>
-          </div>
-          <div className="form-row">
-            <Form.Item
-              label={t('nationality')}
-              name="nationality"
-              rules={[{ required: true, message: t('nationality') + ' ' + t('is required') }]}
-            >
-              <Input />
-            </Form.Item>
-            <Form.Item
-              label={t('passportNumber')}
-              name="passportNumber"
-              rules={[{ required: true, message: t('passportNumber') + ' ' + t('is required') }]}
-            >
-              <Input />
-            </Form.Item>
-          </div>
-          <div className="form-row">
-            <Form.Item
-              label={t('issueDate')}
-              name="issueDate"
-              rules={[{ required: true, message: t('issueDate') + ' ' + t('is required') }]}
-            >
-              <DatePicker style={{ width: '100%' }} />
-            </Form.Item>
-            <Form.Item
-              label={t('expiryDate')}
-              name="expiryDate"
-              rules={[{ required: true, message: t('expiryDate') + ' ' + t('is required') }]}
-            >
-              <DatePicker style={{ width: '100%' }} />
-            </Form.Item>
-          </div>
-          <Form.Item
-            label={t('placeOfIssue')}
-            name="placeOfIssue"
-            rules={[{ required: true, message: t('placeOfIssue') + ' ' + t('is required') }]}
-          >
-            <Input />
-          </Form.Item>
-          <Form.Item
-            label={t('occupation')}
-            name="occupation"
-            rules={[{ required: true, message: t('occupation') + ' ' + t('is required') }]}
-          >
-            <Input />
-          </Form.Item>
-          <Form.Item
-            label={t('companyName')}
-            name="companyName"
-            rules={[{ required: true, message: t('companyName') + ' ' + t('is required') }]}
-          >
-            <Input />
-          </Form.Item>
-        </>
-      ),
+      title: t("TravelCompanions"),
+      content: <TravelCompanions form={form} />,
     },
     {
-      title: t('completed'),
-      content: (
-        <>
-          <Form.Item
-            label={t('emergencyContactName')}
-            name="emergencyContactName"
-            rules={[{ required: true, message: t('emergencyContactName') + ' ' + t('is required') }]}
-          >
-            <Input />
-          </Form.Item>
-          <Form.Item
-            label={t('emergencyContactPhone')}
-            name="emergencyContactPhone"
-            rules={[{ required: true, message: t('emergencyContactPhone') + ' ' + t('is required') }]}
-          >
-            <Input />
-          </Form.Item>
-          <Form.Item
-            label={t('emergencyContactEmail')}
-            name="emergencyContactEmail"
-            rules={[{ required: true, message: t('emergencyContactEmail') + ' ' + t('is required') }]}
-          >
-            <Input />
-          </Form.Item>
-          <Form.Item
-            label={t('emergencyContactRelationship')}
-            name="emergencyContactRelationship"
-            rules={[{ required: true, message: t('emergencyContactRelationship') + ' ' + t('is required') }]}
-          >
-            <Input />
-          </Form.Item>
-          <Form.Item
-            label={t('healthInsuranceProvider')}
-            name="healthInsuranceProvider"
-            rules={[{ required: true, message: t('healthInsuranceProvider') + ' ' + t('is required') }]}
-          >
-            <Input />
-          </Form.Item>
-          <Form.Item
-            label={t('healthInsuranceNumber')}
-            name="healthInsuranceNumber"
-            rules={[{ required: true, message: t('healthInsuranceNumber') + ' ' + t('is required') }]}
-          >
-            <Input />
-          </Form.Item>
-          <Form.Item
-            label={t('knownAllergies')}
-            name="knownAllergies"
-            rules={[{ required: true, message: t('knownAllergies') + ' ' + t('is required') }]}
-          >
-            <Input />
-          </Form.Item>
-          <Form.Item
-            label={t('currentMedications')}
-            name="currentMedications"
-            rules={[{ required: true, message: t('currentMedications') + ' ' + t('is required') }]}
-          >
-            <Input />
-          </Form.Item>
-          <Form.Item
-            label={t('additionalNotes')}
-            name="additionalNotes"
-            rules={[{ required: true, message: t('additionalNotes') + ' ' + t('is required') }]}
-          >
-            <Input />
-          </Form.Item>
-        </>
-      ),
+      title: t("Previous US Travel"),
+      content: <PrevioususTravel form={form} />,
     },
+    {
+      title: t("Address and Phone"),
+      content: <AddressAndPhone form={form} />,
+    },
+    {
+      title: t("Passport"),
+      content: <Passport form={form} />,
+    },
+    {
+      title: t("Passport"),
+      content: <Passport form={form} />,
+    },
+    {
+      title: t("Family"),
+      content: <Family form={form} />,
+    },
+    {
+      title: t(" Work/Education/Training"),
+      content: <WorkEducationTraining form={form} />,
+    },
+    {
+      title: t("Security And Backround"),
+      content: <SecurityAndBackground form={form} />,
+    },
+
   ];
 
   const next = () => {
@@ -262,43 +86,105 @@ const CustomForm = () => {
   const onFinish = (values) => {
     const finalData = { ...formData, ...values };
     setFormData(finalData);
+
     const doc = new jsPDF();
-    doc.text(t('formData'), 10, 10);
-    doc.text(JSON.stringify(finalData, null, 2), 10, 20);
-    doc.save('form-data.pdf');
+    doc.setFontSize(16);
+    doc.text(t("Form Data"), 10, 10);
+
+    const addSection = (title, data) => {
+      doc.setFontSize(14);
+      doc.text(title, 10, doc.autoTable.previous.finalY + 10 || 20);
+      const rows = Object.entries(data).map(([key, value]) => [key, value]);
+      doc.autoTable({
+        startY: doc.autoTable.previous.finalY + 15 || 25,
+        head: [[t("Field"), t("Value")]],
+        body: rows,
+        theme: "grid",
+      });
+    };
+
+    addSection(t("Personal Information 1"), {
+      [t("firstName")]: finalData.firstName,
+      [t("lastName")]: finalData.lastName,
+      [t("email")]: finalData.email,
+      [t("phoneNumber")]: finalData.phoneNumber,
+      [t("address")]: finalData.address,
+      [t("city")]: finalData.city,
+      [t("stateProvince")]: finalData.stateProvince,
+      [t("zipPostalCode")]: finalData.zipPostalCode,
+      [t("country")]: finalData.country,
+    });
+
+    addSection(t("Personal Information 2"), {
+      [t("dob")]: finalData.dob?.format("YYYY-MM-DD"),
+      [t("gender")]: finalData.gender,
+      [t("nationality")]: finalData.nationality,
+      [t("passportNumber")]: finalData.passportNumber,
+      [t("issueDate")]: finalData.issueDate?.format("YYYY-MM-DD"),
+      [t("expiryDate")]: finalData.expiryDate?.format("YYYY-MM-DD"),
+      [t("placeOfIssue")]: finalData.placeOfIssue,
+      [t("occupation")]: finalData.occupation,
+      [t("companyName")]: finalData.companyName,
+    });
+
+    addSection(t("Travel"), {
+      [t("emergencyContactName")]: finalData.emergencyContactName,
+      [t("emergencyContactPhone")]: finalData.emergencyContactPhone,
+      [t("emergencyContactEmail")]: finalData.emergencyContactEmail,
+      [t("emergencyContactRelationship")]:
+        finalData.emergencyContactRelationship,
+      [t("healthInsuranceProvider")]: finalData.healthInsuranceProvider,
+      [t("healthInsuranceNumber")]: finalData.healthInsuranceNumber,
+      [t("knownAllergies")]: finalData.knownAllergies,
+      [t("currentMedications")]: finalData.currentMedications,
+      [t("additionalNotes")]: finalData.additionalNotes,
+    });
+
+    doc.save("form-data.pdf");
   };
 
   return (
-    <div className="form-container">
-      <Steps current={current}>
-        {steps.map((item) => (
-          <Step key={item.title} title={item.title} />
-        ))}
-      </Steps>
-      <Form form={form} layout="vertical" onFinish={onFinish} initialValues={formData}>
-        {steps[current].content}
-        <Form.Item className="form-buttons">
-          <div className="buttons-container">
-            {current > 0 && (
-              <Button style={{ marginRight: 8, background: "none", color:"#000000E0", border:"1px solid #f0f2f5" }} onClick={prev}>
-                {t('previous')}
-              </Button>
-            )}
-            {current < steps.length - 1 && (
-              <Button type="primary" onClick={next}>
-                {t('next')}
-              </Button>
-            )}
-            {current === steps.length - 1 && (
-              <Button type="primary" htmlType="submit">
-                {t('submit')}
-              </Button>
-            )}
-          </div>
-        </Form.Item>
-      </Form>
-    </div>
+    <>
+      <div>
+        <div style={{margin:"20px"}} >
+          <Steps current={current} >
+            {steps.map((item) => (
+              <Step key={item.title} title={item.title} />
+            ))}
+          </Steps>
+        </div>
+        <div className="form-container">
+          <Form
+            form={form}
+            layout="vertical"
+            onFinish={onFinish}
+            initialValues={formData}
+          >
+            {steps[current].content}
+            <Form.Item className="form-buttons">
+              <div className="buttons-container">
+                {current > 0 && (
+                  <Button style={{ marginRight: 8 }} onClick={prev}>
+                    {t("previous")}
+                  </Button>
+                )}
+                {current < steps.length - 1 && (
+                  <Button type="primary" onClick={next}>
+                    {t("next")}
+                  </Button>
+                )}
+                {current === steps.length - 1 && (
+                  <Button type="primary" htmlType="submit">
+                    {t("submit")}
+                  </Button>
+                )}
+              </div>
+            </Form.Item>
+          </Form>
+        </div>
+      </div>
+    </>
   );
 };
 
-export default CustomForm;
+export default Stepper;

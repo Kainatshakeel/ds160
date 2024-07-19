@@ -31,10 +31,10 @@ body {
   --bg-quote-color: #f8f8f8;
   --bg-uploads: #f3f6ff;
 }
-@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap");
 
 body {
-  font-family: 'Roboto', sans-serif;
+  font-family: "Roboto", sans-serif;
 }
 // font-family: "Manrope", sans-serif;
 .ant-layout-header {
@@ -53,11 +53,23 @@ body {
   padding: 0px 20px !important;
 }
 
-
 :where(.css-dev-only-do-not-override-1r287do).ant-layout {
   background-color: #fff;
-  font-family:  Roboto,  'sans-serif'
+  font-family: Roboto, "sans-serif";
 }
-:where(.css-dev-only-do-not-override-1r287do).ant-select-outlined:not(.ant-select-customize-input) .ant-select-selector {
+:where(.css-dev-only-do-not-override-1r287do).ant-select-outlined:not(
+    .ant-select-customize-input
+  )
+  .ant-select-selector {
   height: 40px;
+}
+
+:where(.css-dev-only-do-not-override-1r287do).ant-steps
+  .ant-steps-item-custom
+  > .ant-steps-item-container
+  > .ant-steps-item-icon
+  > .ant-steps-icon {
+  font-size: 20px;
+  line-height: 32px;
+  font-weight: 500;
 }

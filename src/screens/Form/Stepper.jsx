@@ -26,13 +26,9 @@ const Stepper = () => {
 
   const steps = [
     {
-      title: t("PersonalInfo"),
+      title: t("Personal Information"),
       content: <PersonalInfo form={form} />,
     },
-    // {
-    //   title: t("PersonalInfo2"),
-    //   content: <PersonalInfo2 form={form} />,
-    // },
     {
       title: t("Travel"),
       content: <Travel form={form} />,
@@ -69,7 +65,6 @@ const Stepper = () => {
       title: t("Security And Backround"),
       content: <SecurityAndBackground form={form} />,
     },
-
   ];
 
   const next = () => {
@@ -142,16 +137,55 @@ const Stepper = () => {
 
     doc.save("form-data.pdf");
   };
+  const firstHalfSteps = steps.slice(0, 5);
+  const secondHalfSteps = steps.slice(5);
 
   return (
     <>
       <div>
-        <div style={{margin:"20px"}} >
-          <Steps current={current} >
-            {steps.map((item) => (
-              <Step key={item.title} title={item.title} />
-            ))}
-          </Steps>
+        <div className="steps-wrapper">
+          <div className="steps-container">
+            <Steps current={current < 5 ? current : -1}>
+              {firstHalfSteps.map((item, index) => (
+                <Step
+                  key={item.title}
+                  title={item.title}
+                  icon={
+                    <div
+                      // style={{
+                      //   border: "1px solid",
+                      //   borderRadius: "50%",
+                      //   padding: "0px 10px",
+                      // }}
+                    >
+                      {index + 1}
+                    </div>
+                  }
+                />
+              ))}
+            </Steps>
+          </div>
+          <div className="steps-container">
+            <Steps current={current >= 5 ? current - 5 : -1}>
+              {secondHalfSteps.map((item, index) => (
+                <Step
+                  key={item.title}
+                  title={item.title}
+                  icon={
+                    <div
+                      // style={{
+                      //   border: "1px solid",
+                      //   borderRadius: "50%",
+                      //   padding: "0px 10px",
+                      // }}
+                    >
+                      {index + 6}
+                    </div>
+                  }
+                />
+              ))}
+            </Steps>
+          </div>
         </div>
         <div className="form-container">
           <Form

@@ -13,7 +13,7 @@ $btn-hover-color: #fff;
 $box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
 
 .form-container {
-  max-width: 700px;
+  max-width: 800px;
   margin: 50px auto;
   padding: 30px;
   background: $form-bg;
@@ -33,12 +33,33 @@ $box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
   .form-row {
     display: flex;
     gap: 20px;
+    .check-box{
+      float: right; 
+      margin: 5px 0;
+      font-size: 12px; 
+      font-weight: 400;
+    }
 
     .ant-form-item {
       flex: 1;
     }
   }
+ .qna-section {
+    .question {
+      font-weight: bold;
+      margin-bottom: 5px;
+    }
 
+    .answer {
+      display: flex;
+      align-items: center;
+
+      .ant-radio-group {
+        display: flex;
+        gap: 10px;
+      }
+    }
+  }
   .form-buttons {
     display: flex;
     justify-content: flex-end;
@@ -85,6 +106,12 @@ $box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
       color: $form-color;
       font-weight: bold;
     }
+  }
+  .button-container {
+    float: right;
+    Button{
+      margin: 0 10px;
+    }   
   }
 
   .ant-input,
@@ -148,7 +175,20 @@ $box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
   }
 }
 
+.steps-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 20px ;
 
+  .steps-container {
+    width: 100%;
+    margin: 10px;
 
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+}
 
 

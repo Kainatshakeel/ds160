@@ -1,9 +1,11 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { Steps, Button, Form } from "antd";
 import jsPDF from "jspdf";
 import "jspdf-autotable";
 import "./Stepper.scss";
 import { useTranslation } from "react-i18next";
+import { useDispatch, useSelector } from 'react-redux';
+import { saveFormData } from "../../redux/formSlice/FormSlice"; // Update the import path if needed
 import PersonalInfo from "./PersonalInformation/PersonalInfo";
 import PersonalInfo2 from "./PersonalInformation/PersonalInfo2";
 import Travel from "./Travel/Travel";
@@ -21,8 +23,13 @@ const { Step } = Steps;
 const Stepper = () => {
   const [current, setCurrent] = useState(0);
   const [form] = Form.useForm();
-  const [formData, setFormData] = useState({});
+  const dispatch = useDispatch();
+  const formData = useSelector((state) => state.form.formData);
   const { t } = useTranslation();
+
+  useEffect(() => {
+    form.setFieldsValue(formData);
+  }, [form, formData]);
 
   const steps = [
     {
@@ -69,8 +76,9 @@ const Stepper = () => {
 
   const next = () => {
     form.validateFields().then((values) => {
-      setFormData({ ...formData, ...values });
+      dispatch(saveFormData({ ...formData, ...values }));
       setCurrent(current + 1);
+      console.log(formData)
     });
   };
 
@@ -80,12 +88,11 @@ const Stepper = () => {
 
   const onFinish = (values) => {
     const finalData = { ...formData, ...values };
-    setFormData(finalData);
+    dispatch(saveFormData(finalData));
 
     const doc = new jsPDF();
     doc.setFontSize(16);
     doc.text(t("Form Data"), 10, 10);
-
     const addSection = (title, data) => {
       doc.setFontSize(14);
       doc.text(title, 10, doc.autoTable.previous.finalY + 10 || 20);
@@ -109,34 +116,9 @@ const Stepper = () => {
       [t("zipPostalCode")]: finalData.zipPostalCode,
       [t("country")]: finalData.country,
     });
-
-    addSection(t("Personal Information 2"), {
-      [t("dob")]: finalData.dob?.format("YYYY-MM-DD"),
-      [t("gender")]: finalData.gender,
-      [t("nationality")]: finalData.nationality,
-      [t("passportNumber")]: finalData.passportNumber,
-      [t("issueDate")]: finalData.issueDate?.format("YYYY-MM-DD"),
-      [t("expiryDate")]: finalData.expiryDate?.format("YYYY-MM-DD"),
-      [t("placeOfIssue")]: finalData.placeOfIssue,
-      [t("occupation")]: finalData.occupation,
-      [t("companyName")]: finalData.companyName,
-    });
-
-    addSection(t("Travel"), {
-      [t("emergencyContactName")]: finalData.emergencyContactName,
-      [t("emergencyContactPhone")]: finalData.emergencyContactPhone,
-      [t("emergencyContactEmail")]: finalData.emergencyContactEmail,
-      [t("emergencyContactRelationship")]:
-        finalData.emergencyContactRelationship,
-      [t("healthInsuranceProvider")]: finalData.healthInsuranceProvider,
-      [t("healthInsuranceNumber")]: finalData.healthInsuranceNumber,
-      [t("knownAllergies")]: finalData.knownAllergies,
-      [t("currentMedications")]: finalData.currentMedications,
-      [t("additionalNotes")]: finalData.additionalNotes,
-    });
-
     doc.save("form-data.pdf");
   };
+
   const firstHalfSteps = steps.slice(0, 5);
   const secondHalfSteps = steps.slice(5);
 
@@ -152,11 +134,6 @@ const Stepper = () => {
                   title={item.title}
                   icon={
                     <div
-                      // style={{
-                      //   border: "1px solid",
-                      //   borderRadius: "50%",
-                      //   padding: "0px 10px",
-                      // }}
                     >
                       {index + 1}
                     </div>
@@ -173,11 +150,6 @@ const Stepper = () => {
                   title={item.title}
                   icon={
                     <div
-                      // style={{
-                      //   border: "1px solid",
-                      //   borderRadius: "50%",
-                      //   padding: "0px 10px",
-                      // }}
                     >
                       {index + 6}
                     </div>

@@ -1,54 +1,35 @@
-import React, { useState } from "react";
+import React from "react";
 import { Button, Checkbox, DatePicker, Form, Input, Radio, Select } from "antd";
 import { useTranslation } from "react-i18next";
 import { PlusOutlined, MinusOutlined } from "@ant-design/icons";
 import "../Stepper.scss";
+import { countries, maritalStatusOptions, sexOptions } from "../../../assets/StaticData";
+import usePersonalInfoForm from "../../../Hooks/usepersonalInfo";
+import usePersonalInfo from "../../../Hooks/usepersonalInfo";
 import PersonalInfo2 from "./PersonalInfo2";
 
 const { Option } = Select;
 
 const PersonalInfo = ({ form }) => {
   const { t } = useTranslation();
-  const [isDisabled, setIsDisabled] = useState(false);
-  const [isDisabledState, setIsDisabledState] = useState(false);
-  const [showAdditionalInputs, setShowAdditionalInputs] = useState(false);
-  const [additionalInputs, setAdditionalInputs] = useState([{ id: 1 }]);
 
-  const handleCheckboxChange = (e) => {
-    setIsDisabled(e.target.checked);
-  };
-  const handleCheckboxChangeState = (e) => {
-    setIsDisabledState(e.target.checked);
-  };
+  const {
+    isDisabled,
+    isDisabledState,
+    showAdditionalInputs,
+    additionalInputs,
+    showTelecodeInputs,
+    telecodeInputs,
+    handleCheckboxChange,
+    handleCheckboxChangeState,
+    handleRadioChange,
+    handleTelecodeRadioChange,
+    addInput,
+    removeInput,
+    addTelecodeInput,
+    removeTelecodeInput,
+  } = usePersonalInfo(form);
 
-  const handleRadioChange = (e) => {
-    setShowAdditionalInputs(e.target.value === "yes");
-  };
-
-  const addInput = () => {
-    setAdditionalInputs([
-      ...additionalInputs,
-      { id: additionalInputs.length + 1 },
-    ]);
-  };
-
-  const removeInput = (id) => {
-    setAdditionalInputs(additionalInputs.filter((input) => input.id !== id));
-  };
-
-  const [showTelecodeInputs, setShowTelecodeInputs] = useState(false);
-  const [telecodeInputs, setTelecodeInputs] = useState([{ id: 1 }]);
-
-  const addTelecodeInput = () => {
-    setTelecodeInputs([...telecodeInputs, { id: telecodeInputs.length + 1 }]);
-  };
-
-  const removeTelecodeInput = (id) => {
-    setTelecodeInputs(telecodeInputs.filter((input) => input.id !== id));
-  };
-  const handleTelecodeRadioChange = (e) => {
-    setShowTelecodeInputs(e.target.value === "yes");
-  };
   return (
     <>
       <h1>Personal Information 1</h1>
@@ -76,18 +57,36 @@ const PersonalInfo = ({ form }) => {
           <Input placeholder="(e.g., JUAN MIGUEL)" />
         </Form.Item>
       </div>
-      <div className="form-row">
-        <Form.Item label="Full Name in Native Alphabet " name="fullName">
-          <Input
-            placeholder="(e.g John Doe in Native Alphabet)"
-            disabled={isDisabled}
-          />
-          <Checkbox className="check-box" onChange={handleCheckboxChange}>
+      <div
+        className="form-row"
+        style={{ display: "block" }}
+      >
+        <div>
+          <Form.Item
+            label="Full Name in Native Alphabet "
+            name="fullNameInNative"
+          >
+            <Input
+              placeholder="(e.g John Doe in Native Alphabet)"
+              disabled={isDisabled}
+            />
+          </Form.Item>
+        </div>
+        <div>
+          <Checkbox
+            className="check-box"
+            checked={isDisabled}
+            onChange={handleCheckboxChange}
+            style={{paddingBottom:"30px"}}
+          >
             Does Not Apply/Technology Not Available
           </Checkbox>
-        </Form.Item>
+        </div>
       </div>
-      <div className="qna-section">
+      <div
+        className="qna-section"
+        style={{ display: "block",marginTop: "50px" }}
+      >
         <div className="question">
           Q: Have you ever used other names (i.e., maiden, religious,
           professional, alias, etc.)?
@@ -105,7 +104,10 @@ const PersonalInfo = ({ form }) => {
               },
             ]}
           >
-            <Radio.Group onChange={handleRadioChange}>
+            <Radio.Group
+              onChange={handleRadioChange}
+              value={showAdditionalInputs ? "yes" : "no"}
+            >
               <Radio value="yes">Yes</Radio>
               <Radio value="no">No</Radio>
             </Radio.Group>
@@ -182,7 +184,10 @@ const PersonalInfo = ({ form }) => {
               },
             ]}
           >
-            <Radio.Group onChange={handleTelecodeRadioChange}>
+            <Radio.Group
+              onChange={handleTelecodeRadioChange}
+              value={showTelecodeInputs ? "yes" : "no"}
+            >
               <Radio value="yes">Yes</Radio>
               <Radio value="no">No</Radio>
             </Radio.Group>
@@ -250,8 +255,11 @@ const PersonalInfo = ({ form }) => {
           ]}
         >
           <Select placeholder="-SELECT ONE-">
-            <Option value="male">Male</Option>
-            <Option value="female">Female</Option>
+            {sexOptions.map((option) => (
+              <Option key={option.value} value={option.value}>
+                {option.label}
+              </Option>
+            ))}
           </Select>
         </Form.Item>
         <Form.Item
@@ -262,26 +270,25 @@ const PersonalInfo = ({ form }) => {
           ]}
         >
           <Select placeholder="-SELECT ONE-">
-            <Option value="married">MARRIED</Option>
-            <Option value="commonLawMarriage">COMMON LAW MARRIAGE</Option>
-            <Option value="civil">CIVIL UNION/DOMESTIC PARTNERSHIP</Option>
-            <Option value="single">SINGLE</Option>
-            <Option value="widowed">WIDOWED</Option>
-            <Option value="divorced">DIVORCED</Option>
-            <Option value="legallySeparted">LEGALLY SEPARATED</Option>
-            <Option value="other">OTHER</Option>
+            {maritalStatusOptions.map((option) => (
+              <Option key={option.value} value={option.value}>
+                {option.label}
+              </Option>
+            ))}
           </Select>
         </Form.Item>
       </div>
       <h3>Date and Place of Birth</h3>
 
       <div className="form-row">
-      <Form.Item
+        <Form.Item
           label="DOB"
           name="dob"
-          rules={[{ required: true, message: `${t('dob')} ${t('is required')}` }]}
+          rules={[
+            { required: true, message: `${t("dob")} ${t("is required")}` },
+          ]}
         >
-          <DatePicker style={{ width: '100%' }} />
+          <DatePicker style={{ width: "100%" }} />
         </Form.Item>
         <Form.Item
           label="City"
@@ -293,32 +300,41 @@ const PersonalInfo = ({ form }) => {
             },
           ]}
         >
-          <Input placeholder="City"/>
+          <Input placeholder="City" />
         </Form.Item>
       </div>
       <div className="form-row">
-        <Form.Item
-          label="State/Province"
-          name="stateProvince"
-        >
-          <Input placeholder="State/Province"  disabled={isDisabledState}/>
-          <Checkbox className="check-box" onChange={handleCheckboxChangeState}>
+      <div style={{display:"block", width:"50%"}}>
+        <Form.Item label="State/Province" name="stateProvince">
+          <Input placeholder="State/Province" disabled={isDisabledState} />
+        </Form.Item>
+          <Checkbox
+            className="check-box"
+            checked={isDisabledState}
+            onChange={handleCheckboxChangeState}
+          >
             Does Not Apply
           </Checkbox>
-        </Form.Item>
+      </div>
+      <div style={{display:"block", width:"50%"}}>
         <Form.Item
-          label="Country/Region"
-          name="zipPostalCode"
+          label="Country/region"
+          name="countryRegion"
           rules={[
-            {
-              required: true,
-              message: `${t("zipPostalCode")} ${t("is required")}`,
-            },
+            { required: true, message: `${t("country")} ${t("is required")}` },
           ]}
         >
-          <Input />
+          <Select placeholder="-SELECT ONE-">
+            {countries.map((country) => (
+              <Option key={country.value} value={country.value}>
+                {country.label}
+              </Option>
+            ))}
+          </Select>
         </Form.Item>
       </div>
+      </div>
+      <PersonalInfo2 form={form}/>
     </>
   );
 };

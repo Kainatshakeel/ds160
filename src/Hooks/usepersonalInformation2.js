@@ -12,12 +12,14 @@ const usePersonalInformation = (form) => {
   const [isDisabledState, setIsDisabledState] = useState(
     formData.isDisabledState || false
   );
+  const [isDisabledIdNumber, setIsDisabledIdNumber] = useState(
+    formData.isDisabledIdNumber || false
+  )
   const [showAdditionalInputs, setShowAdditionalInputs] = useState(
     formData.showAdditionalInputs || false
   );
-  const [showAdditionalInputsFurtherMore, setShowAdditionalInputsFurtherMore] = useState(
-    formData.showAdditionalInputsFurtherMore || false
-  );
+  const [showAdditionalInputsFurtherMore, setShowAdditionalInputsFurtherMore] =
+    useState(formData.showAdditionalInputsFurtherMore || false);
   const [additionalInputs, setAdditionalInputs] = useState(
     formData.additionalInputs || [{ id: 1 }]
   );
@@ -31,7 +33,7 @@ const usePersonalInformation = (form) => {
   useEffect(() => {
     const initialValues = { ...formData };
     if (initialValues.dob) {
-      initialValues.dob = initialValues.dob ? moment(initialValues.dob) : null;
+      initialValues.dob = moment(initialValues.dob);
     }
     form.setFieldsValue(initialValues);
   }, [form, formData]);
@@ -42,6 +44,7 @@ const usePersonalInformation = (form) => {
         ...formData,
         isDisabled,
         isDisabledState,
+        isDisabledIdNumber,
         showAdditionalInputs,
         additionalInputs,
         showTelecodeInputs,
@@ -51,6 +54,7 @@ const usePersonalInformation = (form) => {
   }, [
     isDisabled,
     isDisabledState,
+    isDisabledIdNumber,
     showAdditionalInputs,
     additionalInputs,
     showTelecodeInputs,
@@ -62,11 +66,14 @@ const usePersonalInformation = (form) => {
     setIsDisabled(e.target.checked);
     dispatch(saveFormData({ ...formData, isDisabled: e.target.checked }));
   };
-  
 
   const handleCheckboxChangeState = (e) => {
     setIsDisabledState(e.target.checked);
     dispatch(saveFormData({ ...formData, isDisabledState: e.target.checked }));
+  };
+  const handleCheckboxChangeIdNumber = (e) => {
+    setIsDisabledIdNumber(e.target.checked);
+    dispatch(saveFormData({ ...formData, isDisabledIdNumber: e.target.checked }));
   };
 
   const handleRadioChange = (e) => {
@@ -102,12 +109,14 @@ const usePersonalInformation = (form) => {
   return {
     isDisabled,
     isDisabledState,
+    isDisabledIdNumber,
     showAdditionalInputs,
     additionalInputs,
     showTelecodeInputs,
     telecodeInputs,
     handleCheckboxChange,
     handleCheckboxChangeState,
+    handleCheckboxChangeIdNumber,
     handleRadioChange,
     handleTelecodeRadioChange,
     addInput,
@@ -116,7 +125,6 @@ const usePersonalInformation = (form) => {
     removeTelecodeInput,
     handleRadioChangeFurtherInput,
     showAdditionalInputsFurtherMore,
-    
   };
 };
 

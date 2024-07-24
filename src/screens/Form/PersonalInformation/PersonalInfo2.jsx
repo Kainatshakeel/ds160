@@ -1,12 +1,10 @@
 import React from "react";
-import { Button, Checkbox, DatePicker, Form, Input, Radio, Select } from "antd";
+import { Button, Checkbox, Form, Input, Radio, Select } from "antd";
 import { useTranslation } from "react-i18next";
 import { PlusOutlined, MinusOutlined } from "@ant-design/icons";
 import "../Stepper.scss";
 import {
   countries,
-  maritalStatusOptions,
-  sexOptions,
 } from "../../../assets/StaticData";
 import usePersonalInformation from "../../../Hooks/usepersonalInformation2";
 
@@ -38,16 +36,16 @@ const PersonalInfo2 = ({ form }) => {
 
   return (
     <>
-      <h1>Personal Information 2</h1>
+      <h1>{t("Personal Information 2")}</h1>
       <div className="form-row">
         <Form.Item
-          label="Country/Region of Origin (Nationality) "
+          label={t("Country/Region of Origin (Nationality)")}
           name="countryRegion"
           rules={[
-            { required: true, message: `${t("country")} ${t("is required")}` },
+            { required: true, message: t("Country/Region is required") },
           ]}
         >
-          <Select placeholder="-SELECT ONE-">
+          <Select placeholder={t("-SELECT ONE-")}>
             {countries.map((country) => (
               <Option key={country.value} value={country.value}>
                 {country.label}
@@ -58,19 +56,18 @@ const PersonalInfo2 = ({ form }) => {
       </div>
       <div className="qna-section">
         <div className="question">
-          Q: Do you hold or have you held any nationality other than the one
-          indicated above on nationality?
+          {t("Do you hold or have you held any nationality other than the one indicated above on nationality?")}
         </div>
         <div className="answer">
           <span className="question" style={{ margin: "0 5px 20px 0" }}>
-            A:
+            {t("A")}:
           </span>
           <Form.Item
             name="otherNames"
             rules={[
               {
                 required: true,
-                message: `${t("this field")} ${t("is required")}`,
+                message: t("Other name is required"),
               },
             ]}
           >
@@ -78,8 +75,8 @@ const PersonalInfo2 = ({ form }) => {
               onChange={handleRadioChange}
               value={showAdditionalInputs ? "yes" : "no"}
             >
-              <Radio value="yes">Yes</Radio>
-              <Radio value="no">No</Radio>
+              <Radio value="yes">{t("Yes")}</Radio>
+              <Radio value="no">{t("No")}</Radio>
             </Radio.Group>
           </Form.Item>
         </div>
@@ -90,7 +87,7 @@ const PersonalInfo2 = ({ form }) => {
           <div className="additional-input-row" key={input.id}>
             <div className="form-row" style={{ display: "block" }}>
               <Form.Item
-                label="Other Country/Region of Origin (Nationality)"
+                label={t("Other Country/Region of Origin (Nationality)")}
                 name={`otherSurNames${input.id}`}
                 rules={[
                   {
@@ -99,16 +96,15 @@ const PersonalInfo2 = ({ form }) => {
                   },
                 ]}
               >
-                <Input placeholder="(e.g maiden, religious, professional, aliases, etc.)" />
+                <Input placeholder={t("(e.g., maiden, religious, professional, aliases, etc.)")} />
               </Form.Item>
               <div className="qna-section">
                 <div className="question">
-                  Q: Do you hold a passport for the other country/region of
-                  origin (nationality) indicated above?
+                  {t("Do you hold a passport for the other country/region of origin (nationality) indicated above?")}
                 </div>
                 <div className="answer">
                   <span className="question" style={{ margin: "0 5px 20px 0" }}>
-                    A:
+                    {t("R")}:
                   </span>
                   <Form.Item
                     name="otherNames"
@@ -123,8 +119,8 @@ const PersonalInfo2 = ({ form }) => {
                       onChange={handleRadioChangeFurtherInput}
                       value={showAdditionalInputsFurtherMore ? "yes" : "no"}
                     >
-                      <Radio value="yesFurtherMore">Yes</Radio>
-                      <Radio value="noFurtherMore">No</Radio>
+                      <Radio value="yesFurtherMore">{t("Yes")}</Radio>
+                      <Radio value="noFurtherMore">{t("No")}</Radio>
                     </Radio.Group>
                   </Form.Item>
                 </div>
@@ -132,16 +128,16 @@ const PersonalInfo2 = ({ form }) => {
               {showAdditionalInputsFurtherMore && (
                 <div>
                   <Form.Item
-                    label="Passport Number"
+                    label={t("Passport Number")}
                     name={`passportNumber${input.id}`}
                     rules={[
                       {
                         required: true,
-                        message: `${t("passportNumber")} ${t("is required")}`,
+                       message: t("Passport Number is required"),
                       },
                     ]}
                   >
-                    <Input placeholder="Enter passport number" />
+                    <Input placeholder={t("Enter passport number")} />
                   </Form.Item>
                 </div>
               )}
@@ -153,7 +149,7 @@ const PersonalInfo2 = ({ form }) => {
                   icon={<PlusOutlined />}
                   onClick={addInput}
                 >
-                  Add Another
+                  {t("Add Another")}
                 </Button>
                 {additionalInputs.length > 1 && (
                   <Button
@@ -161,7 +157,7 @@ const PersonalInfo2 = ({ form }) => {
                     icon={<MinusOutlined />}
                     onClick={() => removeInput(input.id)}
                   >
-                    Remove
+                    {t("Remove")}
                   </Button>
                 )}
               </div>
@@ -169,22 +165,20 @@ const PersonalInfo2 = ({ form }) => {
           </div>
         ))}
 
-      {/* New Q&A Section */}
       <div className="qna-section">
         <div className="question">
-          Q:Are you a permanent resident of a country/region other than your
-          country/region of origin (nationality) indicated above?
+          {t("Are you a permanent resident of a country/region other than your country/region of origin (nationality) indicated above?")}
         </div>
         <div className="answer">
           <span className="question" style={{ margin: "0 5px 20px 0" }}>
-            A:
+            {t("A")}:
           </span>
           <Form.Item
             name="telecode"
             rules={[
               {
                 required: true,
-                message: `${t("this field")} ${t("is required")}`,
+                message: t("Telecode is required"),
               },
             ]}
           >
@@ -192,8 +186,8 @@ const PersonalInfo2 = ({ form }) => {
               onChange={handleTelecodeRadioChange}
               value={showTelecodeInputs ? "yes" : "no"}
             >
-              <Radio value="yes">Yes</Radio>
-              <Radio value="no">No</Radio>
+              <Radio value="yes">{t("Yes")}</Radio>
+              <Radio value="no">{t("No")}</Radio>
             </Radio.Group>
           </Form.Item>
         </div>
@@ -202,18 +196,18 @@ const PersonalInfo2 = ({ form }) => {
         telecodeInputs.map((input, index) => (
           <div className="additional-input-row" key={input.id}>
             <div className="form-row" style={{ display: "block" }}>
-              <p>Provide the following information:</p>
+              <p>{t("Provide the following information")}:</p>
               <Form.Item
-                label="Other Permanent Resident Country/Region"
+                label={t("Other Permanent Resident Country/Region")}
                 name="countryRegion"
                 rules={[
                   {
                     required: true,
-                    message: `${t("country")} ${t("is required")}`,
+                    message: t("Country/region is required"),
                   },
                 ]}
               >
-                <Select placeholder="-SELECT ONE-">
+                <Select placeholder={t("-SELECT ONE-")}>
                   {countries.map((country) => (
                     <Option key={country.value} value={country.value}>
                       {country.label}
@@ -229,7 +223,7 @@ const PersonalInfo2 = ({ form }) => {
                   icon={<PlusOutlined />}
                   onClick={addTelecodeInput}
                 >
-                  Add Another
+                  {t("Add Another")}
                 </Button>
                 {telecodeInputs.length > 1 && (
                   <Button
@@ -237,7 +231,7 @@ const PersonalInfo2 = ({ form }) => {
                     icon={<MinusOutlined />}
                     onClick={() => removeTelecodeInput(input.id)}
                   >
-                    Remove
+                    {t("Remove")}
                   </Button>
                 )}
               </div>
@@ -247,10 +241,10 @@ const PersonalInfo2 = ({ form }) => {
 
       <div className="form-row" style={{ display: "block" }}>
         <Form.Item
-          label="National Identification Number "
-          name="dob"
+          label={t("National Identification Number")}
+          name="nationalnumber"
           rules={[
-            { required: true, message: `${t("dob")} ${t("is required")}` },
+            { required: true, message: t("National Identification Number is required") },
           ]}
         >
           <Input disabled={isDisabled} style={{ width: "100%" }} />
@@ -260,40 +254,40 @@ const PersonalInfo2 = ({ form }) => {
           checked={isDisabled}
           onChange={handleCheckboxChange}
         >
-          Does Not Apply
+          {t("Does Not Apply")}
         </Checkbox>
       </div>
 
       <div className="form-row">
         <div style={{ display: "block", width: "50%" }}>
           <Form.Item
-            label="State/U.S. Social Security Number"
+            label={t("State/U.S. Social Security Number")}
             name="stateProvince"
           >
-            <Input placeholder="State/Province" disabled={isDisabledState} />
+            <Input placeholder={t("State/Province")} disabled={isDisabledState} />
           </Form.Item>
           <Checkbox
             className="check-box"
             checked={isDisabledState}
             onChange={handleCheckboxChangeState}
           >
-            Does Not Apply
+            {t("Does Not Apply")}
           </Checkbox>
         </div>
         <div style={{ display: "block", width: "50%" }}>
           <Form.Item
-            label="U.S. Taxpayer ID Number"
-            name="countryRegion"
+            label={t("U.S. Taxpayer ID Number")}
+            name="usTaxPayerIdNumber"
             rules={[
               {
                 required: true,
-                message: `${t("country")} ${t("is required")}`,
+                message: t("U.S. Taxpayer ID Number is required"),
               },
             ]}
           >
             <Input
               disabled={isDisabledIdNumber}
-              placeholder="U.S. Taxpayer ID Number"
+              placeholder={t("U.S. Taxpayer ID Number")}
             />
           </Form.Item>
           <Checkbox
@@ -301,7 +295,7 @@ const PersonalInfo2 = ({ form }) => {
             checked={isDisabledIdNumber}
             onChange={handleCheckboxChangeIdNumber}
           >
-            Does Not Apply
+            {t("Does Not Apply")}
           </Checkbox>
         </div>
       </div>

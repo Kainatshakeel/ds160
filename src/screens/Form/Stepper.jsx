@@ -106,15 +106,17 @@ const Stepper = () => {
     };
 
     addSection(t("Personal Information 1"), {
-      [t("firstName")]: finalData.firstName,
-      [t("lastName")]: finalData.lastName,
-      [t("email")]: finalData.email,
-      [t("phoneNumber")]: finalData.phoneNumber,
-      [t("address")]: finalData.address,
-      [t("city")]: finalData.city,
-      [t("stateProvince")]: finalData.stateProvince,
-      [t("zipPostalCode")]: finalData.zipPostalCode,
-      [t("country")]: finalData.country,
+      [t("Sur Names")]: finalData.surnames,
+      [t("Given Names")]: finalData.givenNames,
+      [t("Full Name in Native Alphabet")]: finalData.fullNameInNative,
+      [t("Other Surnames Used")]: finalData.otherSurNames || (finalData.otherNames === 'yes' ? 'Yes' : 'No'),
+      [t("Telecode Surnames")]: finalData.telecodeSurNames || (finalData.telecode === 'yes' ? 'Yes' : 'No'),
+      [t("Sex")]: finalData.sex,
+      [t("Marital Status")]: finalData.maritalStatus,
+      [t("Date of Birth")]: finalData.dob,
+      [t("City of Birth")]: finalData.city,
+      [t("State/Province of Birth")]: finalData.stateProvince,
+      [t("Country/Region of Birth")]: finalData.countryRegion,
     });
     doc.save("form-data.pdf");
   };

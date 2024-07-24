@@ -24,6 +24,8 @@ const useTravel = (form) => {
   const [telecodeInputs, setTelecodeInputs] = useState(
     formData.telecodeInputs || [{ id: 1 }]
   );
+  const [selectors, setSelectors] = useState(formData.selectors || [{ id: 1 }]);
+  const [locations, setLocations] = useState(formData.locations || [{ id: 1 }]);
 
   useEffect(() => {
     const initialValues = { ...formData };
@@ -55,15 +57,9 @@ const useTravel = (form) => {
     dispatch,
   ]);
 
-
-
-
-
   const handleRadioChange = (e) => {
     setShowAdditionalInputs(e.target.value === "yes");
   };
-
-
 
   const addInput = () => {
     setAdditionalInputs([
@@ -75,8 +71,20 @@ const useTravel = (form) => {
   const removeInput = (id) => {
     setAdditionalInputs(additionalInputs.filter((input) => input.id !== id));
   };
+  const addSelector = () => {
+    setSelectors([...selectors, { id: selectors.length + 1 }]);
+  };
 
+  const removeSelector = (id) => {
+    setSelectors(selectors.filter((selector) => selector.id !== id));
+  };
+  const addLocations = () => {
+    setLocations([...locations, { id: locations.length + 1 }]);
+  };
 
+  const removeLocations = (id) => {
+    setLocations(locations.filter((location) => location.id !== id));
+  }
 
   return {
     showAdditionalInputs,
@@ -84,6 +92,12 @@ const useTravel = (form) => {
     handleRadioChange,
     addInput,
     removeInput,
+    selectors,
+    removeSelector,
+    addSelector,
+    locations,
+    addLocations,
+    removeLocations
   };
 };
 

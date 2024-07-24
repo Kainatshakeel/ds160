@@ -1,0 +1,85 @@
+.previous-us-travel {
+    width: 60%;
+    margin: auto;
+    font-family: Arial, sans-serif;
+  }
+  
+  .center-heading {
+    text-align: center;
+  }
+  
+  .question {
+    margin-bottom: 20px;
+  }
+  
+  .question p {
+    font-size: 16px;
+    font-weight: bold;
+  }
+  
+  .answer {
+    display: flex;
+    align-items: center;
+  }
+  
+  .answer .ant-radio-group {
+    display: flex;
+  }
+  
+  .answer .ant-radio-wrapper {
+    margin-right: 20px;
+  }
+  
+  .travel-info {
+    margin-top: 20px;
+    border: 1px solid #e8e8e8;
+    padding: 20px;
+    border-radius: 5px;
+    background-color: #f9f9f9;
+  }
+  
+  .visit-info {
+    margin-bottom: 20px;
+  }
+  
+  .visit-info .ant-form-item {
+    display: block;
+  }
+  
+  .date-arrived,
+  .length-of-stay {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+  
+  .visit-buttons {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 10px;
+  }
+  
+  .drivers-license-info {
+    margin-top: 20px;
+    border: 1px solid #e8e8e8;
+    padding: 20px;
+    border-radius: 5px;
+    background-color: #f9f9f9;
+  }
+  
+  .center-select .ant-select-selector {
+    display: flex;
+    justify-content: center;
+  }
+  
+  .ant-select-dropdown {
+    z-index: 1050 !important;
+  }
+  
+  .ant-select-dropdown {
+    position: absolute !important;
+    top: auto !important;
+    bottom: 0 !important;
+    transform: translateY(100%) !important;
+  }
+  

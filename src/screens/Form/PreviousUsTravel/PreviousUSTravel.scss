@@ -1,85 +1,124 @@
-.previous-us-travel {
-    width: 60%;
+.us-travel-previous-us-travel {
     margin: auto;
-    font-family: Arial, sans-serif;
+    padding-bottom: 50px;
   }
   
-  .center-heading {
-    text-align: center;
-  }
+//   .us-travel-question {
+//     margin-bottom: 20px;
+//   }
   
-  .question {
-    margin-bottom: 20px;
-  }
-  
-  .question p {
-    font-size: 16px;
+  .us-travel-question p {
+    // font-size: 16px;
     font-weight: bold;
   }
   
-  .answer {
+  .us-travel-answer {
     display: flex;
-    align-items: center;
+    flex-direction: column;
   }
   
-  .answer .ant-radio-group {
+  .us-travel-answer .ant-radio-group {
     display: flex;
   }
   
-  .answer .ant-radio-wrapper {
+  .us-travel-answer .ant-radio-wrapper {
     margin-right: 20px;
   }
   
-  .travel-info {
-    margin-top: 20px;
-    border: 1px solid #e8e8e8;
-    padding: 20px;
-    border-radius: 5px;
-    background-color: #f9f9f9;
-  }
+//   .us-travel-travel-info {
+//     // margin-top: 20px;
+//     // border: 1px solid #e8e8e8;
+//     // padding: 20px;
+//     // border-radius: 5px;
+//   }
   
-  .visit-info {
+  .us-travel-visit-info {
     margin-bottom: 20px;
   }
   
-  .visit-info .ant-form-item {
+  .us-travel-visit-info .ant-form-item {
     display: block;
   }
   
-  .date-arrived,
-  .length-of-stay {
+  .us-travel-date-arrived,
+  .us-travel-length-of-stay {
     display: flex;
-    gap: 10px;
-    align-items: center;
+    // gap: 10px;
   }
   
-  .visit-buttons {
+  .us-travel-visit-buttons {
     display: flex;
     justify-content: space-between;
-    margin-top: 10px;
+    // margin-top: 10px;
   }
   
-  .drivers-license-info {
+  .us-travel-drivers-license-info {
     margin-top: 20px;
-    border: 1px solid #e8e8e8;
-    padding: 20px;
+    // border: 1px solid #e8e8e8;
+    // padding: 20px;
     border-radius: 5px;
-    background-color: #f9f9f9;
   }
   
-  .center-select .ant-select-selector {
+  .us-travel-center-select .ant-select-selector {
     display: flex;
-    justify-content: center;
   }
   
-  .ant-select-dropdown {
-    z-index: 1050 !important;
+  .us-travel-visa-info {
+    margin-top: 20px;
+    // border: 1px solid #e8e8e8;
+    // padding: 20px;
+    // border-radius: 5px;
   }
   
-  .ant-select-dropdown {
-    position: absolute !important;
-    top: auto !important;
-    bottom: 0 !important;
-    transform: translateY(100%) !important;
+  .us-travel-visa-info .ant-form-item {
+    display: block;
+  }
+  
+  .us-travel-date-visa-issued {
+    display: flex;
+    // gap: 10px;
+  }
+  
+//   .us-travel-additional-visa-questions .us-travel-question {
+//     margin-top: 10px;
+//   }
+  
+  .us-travel-additional-visa-questions .us-travel-answer {
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .us-travel-additional-visa-questions .us-travel-answer .ant-radio-group {
+    display: flex;
+    // gap: 10px;
+  }
+  
+//   .us-travel-additional-visa-questions .us-travel-answer .ant-form-item {
+//     margin-top: 10px;
+//   }
+  
+  .us-travel-explain-input .ant-input {
+    width: 100%;
+    height: 150px;
+  }
+  
+  .us-travel-explain-input .ant-input-textarea {
+    width: 100%;
+    height: 150px;
+  }
+  
+  .us-travel-highlighted-section {
+    // border: 1px solid #e8e8e8;
+    border-radius: 5px;
+    // padding: 15px;
+    // margin-top: 20px;
+  }
+  
+  .us-travel-yes-section {
+    // border: 1px solid #e8e8e8;
+    border-radius: 5px;
+    // padding: 15px;
+    // margin-top: 20px;
+    text-align: left;
   }
   

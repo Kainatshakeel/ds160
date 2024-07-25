@@ -3,6 +3,7 @@ import { useState } from "react";
 const useUSTravelInfo = () => {
   const [showTravelInfo, setShowTravelInfo] = useState(false);
   const [driversLicenseDetails, setDriversLicenseDetails] = useState(false);
+  const [showVisaInfo, setShowVisaInfo] = useState(false);
   const [visits, setVisits] = useState([{ id: 1, date: '', month: '', year: '', stay: '', stayUnit: '' }]);
 
   const handleRadioChange = (e) => {
@@ -11,6 +12,10 @@ const useUSTravelInfo = () => {
 
   const handleDriversLicenseChange = (e) => {
     setDriversLicenseDetails(e.target.value === "yes");
+  };
+
+  const handleVisaChange = (e) => {
+    setShowVisaInfo(e.target.value === "yes");
   };
 
   const addVisit = () => {
@@ -32,8 +37,10 @@ const useUSTravelInfo = () => {
   return {
     showTravelInfo,
     driversLicenseDetails,
+    showVisaInfo,
     handleRadioChange,
     handleDriversLicenseChange,
+    handleVisaChange,
     visits,
     addVisit,
     removeVisit,

@@ -61,7 +61,7 @@ body {
     .ant-select-customize-input
   )
   .ant-select-selector {
-  height: 40px;
+  height: 40px !important;
 }
 
 :where(.css-dev-only-do-not-override-1r287do).ant-steps

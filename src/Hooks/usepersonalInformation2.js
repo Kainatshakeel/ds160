@@ -8,26 +8,26 @@ const usePersonalInformation = (form) => {
   const dispatch = useDispatch();
   const formData = useSelector((state) => state.form.formData);
 
-  const [isDisabled, setIsDisabled] = useState(formData.isDisabled || false);
-  const [isDisabledState, setIsDisabledState] = useState(
-    formData.isDisabledState || false
+  const [isDisabledInfo2, setIsDisabledInfo2] = useState(formData.isDisabledInfo2 || false);
+  const [isDisabledStateInfo2, setIsDisabledStateInfo2] = useState(
+    formData.isDisabledStateInfo2 || false
   );
-  const [isDisabledIdNumber, setIsDisabledIdNumber] = useState(
-    formData.isDisabledIdNumber || false
+  const [isDisabledIdNumberInfo2, setIsDisabledIdNumberInfo2] = useState(
+    formData.isDisabledIdNumberInfo2 || false
   )
-  const [showAdditionalInputs, setShowAdditionalInputs] = useState(
-    formData.showAdditionalInputs || false
+  const [showAdditionalInputsInfo2, setShowAdditionalInputsInfo2] = useState(
+    formData.showAdditionalInputsInfo2 || false
   );
-  const [showAdditionalInputsFurtherMore, setShowAdditionalInputsFurtherMore] =
-    useState(formData.showAdditionalInputsFurtherMore || false);
-  const [additionalInputs, setAdditionalInputs] = useState(
-    formData.additionalInputs || [{ id: 1 }]
+  const [showAdditionalInputsFurtherMoreInfo2, setShowAdditionalInputsFurtherMoreInfo2] =
+    useState(formData.showAdditionalInputsFurtherMoreInfo2 || false);
+  const [additionalInputsInfo2, setAdditionalInputsInfo2] = useState(
+    formData.additionalInputsInfo2 || [{ id: 1 }]
   );
-  const [showTelecodeInputs, setShowTelecodeInputs] = useState(
-    formData.showTelecodeInputs || false
+  const [showTelecodeInputsInfo2, setShowTelecodeInputsInfo2] = useState(
+    formData.showTelecodeInputsInfo2 || false
   );
-  const [telecodeInputs, setTelecodeInputs] = useState(
-    formData.telecodeInputs || [{ id: 1 }]
+  const [telecodeInputsInfo2, setTelecodeInputsInfo2] = useState(
+    formData.telecodeInputsInfo2 || [{ id: 1 }]
   );
 
   useEffect(() => {
@@ -42,89 +42,89 @@ const usePersonalInformation = (form) => {
     dispatch(
       saveFormData({
         ...formData,
-        isDisabled,
-        isDisabledState,
-        isDisabledIdNumber,
-        showAdditionalInputs,
-        additionalInputs,
-        showTelecodeInputs,
-        telecodeInputs,
+        isDisabledInfo2,
+        isDisabledStateInfo2,
+        isDisabledIdNumberInfo2,
+        showAdditionalInputsInfo2,
+        additionalInputsInfo2,
+        showTelecodeInputsInfo2,
+        telecodeInputsInfo2,
       })
     );
   }, [
-    isDisabled,
-    isDisabledState,
-    isDisabledIdNumber,
-    showAdditionalInputs,
-    additionalInputs,
-    showTelecodeInputs,
-    telecodeInputs,
+    isDisabledInfo2,
+    isDisabledStateInfo2,
+    isDisabledIdNumberInfo2,
+    showAdditionalInputsInfo2,
+    additionalInputsInfo2,
+    showTelecodeInputsInfo2,
+    telecodeInputsInfo2,
     dispatch,
   ]);
 
-  const handleCheckboxChange = (e) => {
-    setIsDisabled(e.target.checked);
-    dispatch(saveFormData({ ...formData, isDisabled: e.target.checked }));
+  const handleCheckboxChangeInfo2 = (e) => {
+    setIsDisabledInfo2(e.target.checked);
+    dispatch(saveFormData({ ...formData, isDisabledInfo2: e.target.checked }));
   };
 
-  const handleCheckboxChangeState = (e) => {
-    setIsDisabledState(e.target.checked);
-    dispatch(saveFormData({ ...formData, isDisabledState: e.target.checked }));
+  const handleCheckboxChangeStateInfo2 = (e) => {
+    setIsDisabledStateInfo2(e.target.checked);
+    dispatch(saveFormData({ ...formData, isDisabledStateInfo2: e.target.checked }));
   };
-  const handleCheckboxChangeIdNumber = (e) => {
-    setIsDisabledIdNumber(e.target.checked);
-    dispatch(saveFormData({ ...formData, isDisabledIdNumber: e.target.checked }));
-  };
-
-  const handleRadioChange = (e) => {
-    setShowAdditionalInputs(e.target.value === "yes");
-  };
-  const handleRadioChangeFurtherInput = (e) => {
-    setShowAdditionalInputsFurtherMore(e.target.value === "yesFurtherMore");
+  const handleCheckboxChangeIdNumberInfo2 = (e) => {
+    setIsDisabledIdNumberInfo2(e.target.checked);
+    dispatch(saveFormData({ ...formData, isDisabledIdNumberInfo2: e.target.checked }));
   };
 
-  const handleTelecodeRadioChange = (e) => {
-    setShowTelecodeInputs(e.target.value === "yes");
+  const handleRadioChangeInfo2 = (e) => {
+    setShowAdditionalInputsInfo2(e.target.value === "yes");
+  };
+  const handleRadioChangeFurtherInputInfo2 = (e) => {
+    setShowAdditionalInputsFurtherMoreInfo2(e.target.value === "yesFurtherMore");
   };
 
-  const addInput = () => {
-    setAdditionalInputs([
-      ...additionalInputs,
-      { id: additionalInputs.length + 1 },
+  const handleTelecodeRadioChangeInfo2 = (e) => {
+    setShowTelecodeInputsInfo2(e.target.value === "yes");
+  };
+
+  const addInputInfo2 = () => {
+    setAdditionalInputsInfo2([
+      ...additionalInputsInfo2,
+      { id: additionalInputsInfo2.length + 1 },
     ]);
   };
 
-  const removeInput = (id) => {
-    setAdditionalInputs(additionalInputs.filter((input) => input.id !== id));
+  const removeInputInfo2 = (id) => {
+    setAdditionalInputsInfo2(additionalInputsInfo2.filter((input) => input.id !== id));
   };
 
-  const addTelecodeInput = () => {
-    setTelecodeInputs([...telecodeInputs, { id: telecodeInputs.length + 1 }]);
+  const addTelecodeInputInfo2 = () => {
+    setTelecodeInputsInfo2([...telecodeInputsInfo2, { id: telecodeInputsInfo2.length + 1 }]);
   };
 
-  const removeTelecodeInput = (id) => {
-    setTelecodeInputs(telecodeInputs.filter((input) => input.id !== id));
+  const removeTelecodeInputInfo2 = (id) => {
+    setTelecodeInputsInfo2(telecodeInputsInfo2.filter((input) => input.id !== id));
   };
 
   return {
-    isDisabled,
-    isDisabledState,
-    isDisabledIdNumber,
-    showAdditionalInputs,
-    additionalInputs,
-    showTelecodeInputs,
-    telecodeInputs,
-    handleCheckboxChange,
-    handleCheckboxChangeState,
-    handleCheckboxChangeIdNumber,
-    handleRadioChange,
-    handleTelecodeRadioChange,
-    addInput,
-    removeInput,
-    addTelecodeInput,
-    removeTelecodeInput,
-    handleRadioChangeFurtherInput,
-    showAdditionalInputsFurtherMore,
+    isDisabledInfo2,
+    isDisabledStateInfo2,
+    isDisabledIdNumberInfo2,
+    showAdditionalInputsInfo2,
+    additionalInputsInfo2,
+    showTelecodeInputsInfo2,
+    telecodeInputsInfo2,
+    handleCheckboxChangeInfo2,
+    handleCheckboxChangeStateInfo2,
+    handleCheckboxChangeIdNumberInfo2,
+    handleRadioChangeInfo2,
+    handleTelecodeRadioChangeInfo2,
+    addInputInfo2,
+    removeInputInfo2,
+    addTelecodeInputInfo2,
+    removeTelecodeInputInfo2,
+    handleRadioChangeFurtherInputInfo2,
+    showAdditionalInputsFurtherMoreInfo2,
   };
 };
 

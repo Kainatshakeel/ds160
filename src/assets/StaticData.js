@@ -217,34 +217,52 @@ export const countries = [
   
 
   export const purposeOfGoing = [
-    { value: 'A', label: 'FOREIGN GOVERNMENT OFFICIAL (A)' },
-    { value: 'B', label: 'TEMP. BUSINESS PLEASURE VISITOR (B)' },
-    { value: 'C', label: 'ALIEN IN TRANSIT (C)' },
-    { value: 'CW/E2C', label: 'CNMI WORKER OR INVESTOR (CW/E2C)' },
-    { value: 'D', label: 'CREWMEMBER (D)' },
-    { value: 'E', label: 'TREATY TRADER OR INVESTOR (E)' },
-    { value: 'F', label: 'ACADEMIC OR LANGUAGE STUDENT (F)' },
-    { value: 'G', label: 'INTERNATIONAL ORGANIZATION REP./EMP. (G)' },
-    { value: 'H', label: 'TEMPORARY WORKER (H)' },
-    { value: 'I', label: 'FOREIGN MEDIA REPRESENTATIVE (I)' },
-    { value: 'J', label: 'EXCHANGE VISITOR (J)' },
-    { value: 'K', label: 'FIANCÉ(E) OR SPOUSE OF A U.S. CITIZEN (K)' },
-    { value: 'L', label: 'INTRACOMPANY TRANSFEREE (L)' },
-    { value: 'M', label: 'VOCATIONAL/NONACADEMIC STUDENT (M)' },
-    { value: 'O', label: 'ALIEN WITH EXTRAORDINARY ABILITY (O)' },
-    { value: 'P', label: 'INTERNATIONALLY RECOGNIZED ALIEN (P)' },
-    { value: 'Q', label: 'CULTURAL EXCHANGE VISITOR (Q)' },
-    { value: 'OTHER', label: 'OTHER (N)' },
-    { value: 'NATO', label: 'NATO STAFF (NATO)' },
-    { value: 'O', label: 'ALIEN WITH EXTRAORDINARY ABILITY (O)' },
-    { value: 'P', label: 'INTERNATIONALLY RECOGNIZED ALIEN (P)' },
-    { value: 'Q', label: 'CULTURAL EXCHANGE VISITOR (Q)' },
-    { value: 'R', label: 'RELIGIOUS WORKER (R)' },
-    { value: 'S', label: 'INFORMANT OR WITNESS (S)' },
-    { value: 'T', label: 'VICTIM OF TRAFFICKING (T)' },
-    { value: 'TD/TN', label: 'NAFTA PROFESSIONAL (TD/TN)' },
-    { value: 'U', label: 'VICTIM OF CRIMINAL ACTIVITY (U)' },
-    { value: 'PARCIS', label: 'PAROLE BENEFICIARY (PARCIS)' },
+    {
+      value: 'A',
+      label: 'FOREIGN GOVERNMENT OFFICIAL (A)',
+      subOptions: [
+        { value: 'A1_CHILD', label: 'CHILD OF AN A1 (A1)' },
+      { value: 'A1_DIPLOMAT', label: 'CAREER DIPLOMAT/CONSULAR OFFICER (A1)' },
+      { value: 'A1_SPOUSE', label: 'SPOUSE OF AN A1 (A1)' },
+      { value: 'A2_CHILD', label: 'CHILD OF AN A2 (A2)' },
+      { value: 'A2_FOREIGN_OFFICIAL', label: 'FOREIGN OFFICIAL/EMPLOYEE (A2)' },
+      { value: 'A2_SPOUSE', label: 'SPOUSE OF AN A2 (A2)' },
+      { value: 'A3_CHILD', label: 'CHILD OF AN A3 (A3)' },
+      { value: 'A3_PERSONAL_EMP', label: 'PERSONAL EMP. OF AN A1 OR A2 (A3)' },
+      { value: 'A3_SPOUSE', label: 'SPOUSE OF AN A3 (A3)' },
+      { value: 'A1_AMBASSADOR', label: 'AMBASSADOR OR PUBLIC MINISTER (A1)' },
+      ],
+    },
+    { value: 'B', label: 'TEMP. BUSINESS PLEASURE VISITOR (B)',
+      subOptions: [
+      { value: 'B1_B2', label: 'BUSINESS & TOURISM (TEMPORARY VISITOR) (B1/B2)' },
+      { value: 'B1', label: 'BUSINESS/CONFERENCE (B1)' },
+      { value: 'B2', label: 'TOURISM/MEDICAL TREATMENT (B2)' },
+    ],
+     },
+    { value: 'C', label: 'ALIEN IN TRANSIT (C)',
+      subOptions: [
+        { value: 'C1_D', label: 'CREWMEMBER IN TRANSIT (C1/D)' },
+        { value: 'C1', label: 'TRANSIT (C1)' },
+        { value: 'C2', label: 'TRANSIT TO U.N. HEADQUARTERS (C2)' },
+        { value: 'C3_CHILD', label: 'CHILD OF A C3 (C3)' },
+        { value: 'C3_PERSONAL_EMP', label: 'PERSONAL EMP. OF A C3 (C3)' },
+        { value: 'C3_FOREIGN_OFFICIAL', label: 'FOREIGN OFFICIAL IN TRANSIT (C3)' },
+        { value: 'C3_SPOUSE', label: 'SPOUSE OF A C3 (C3)' },
+      ], },
+      { value: 'CW/E2C', label: 'CNMI WORKER OR INVESTOR (CW/E2C)' },
+      { value: 'D', label: 'CREWMEMBER (D)' },
+      { value: 'E', label: 'TREATY TRADER OR INVESTOR (E)' },
+      { value: 'F', label: 'ACADEMIC OR LANGUAGE STUDENT (F)' },
+  ];
+  
+  
+  export const stayOfLength = [
+    { value: 'year', label: 'YEAR' },
+    { value: 'month', label: 'MONTH(S)' },
+    { value: 'week', label: 'WEEk(S)' },
+    { value: 'day', label: 'DAY(S)' },
+   
   ];
   
 
@@ -313,3 +331,36 @@ export const countries = [
     { value: 'CA', label: 'EMPLOYER IN THE US' },
     { value: 'CO', label: 'OTHER COMPANY/ORGANIZATION' },
   ];
+
+
+
+  // export const purposeOfGoing = [
+  //   { value: 'A', label: 'FOREIGN GOVERNMENT OFFICIAL (A)' },
+  //   { value: 'B', label: 'TEMP. BUSINESS PLEASURE VISITOR (B)' },
+  //   { value: 'C', label: 'ALIEN IN TRANSIT (C)' },
+  //   { value: 'CW/E2C', label: 'CNMI WORKER OR INVESTOR (CW/E2C)' },
+  //   { value: 'D', label: 'CREWMEMBER (D)' },
+  //   { value: 'E', label: 'TREATY TRADER OR INVESTOR (E)' },
+  //   { value: 'F', label: 'ACADEMIC OR LANGUAGE STUDENT (F)' },
+  //   { value: 'G', label: 'INTERNATIONAL ORGANIZATION REP./EMP. (G)' },
+  //   { value: 'H', label: 'TEMPORARY WORKER (H)' },
+  //   { value: 'I', label: 'FOREIGN MEDIA REPRESENTATIVE (I)' },
+  //   { value: 'J', label: 'EXCHANGE VISITOR (J)' },
+  //   { value: 'K', label: 'FIANCÉ(E) OR SPOUSE OF A U.S. CITIZEN (K)' },
+  //   { value: 'L', label: 'INTRACOMPANY TRANSFEREE (L)' },
+  //   { value: 'M', label: 'VOCATIONAL/NONACADEMIC STUDENT (M)' },
+  //   { value: 'O', label: 'ALIEN WITH EXTRAORDINARY ABILITY (O)' },
+  //   { value: 'P', label: 'INTERNATIONALLY RECOGNIZED ALIEN (P)' },
+  //   { value: 'Q', label: 'CULTURAL EXCHANGE VISITOR (Q)' },
+  //   { value: 'OTHER', label: 'OTHER (N)' },
+  //   { value: 'NATO', label: 'NATO STAFF (NATO)' },
+  //   { value: 'O', label: 'ALIEN WITH EXTRAORDINARY ABILITY (O)' },
+  //   { value: 'P', label: 'INTERNATIONALLY RECOGNIZED ALIEN (P)' },
+  //   { value: 'Q', label: 'CULTURAL EXCHANGE VISITOR (Q)' },
+  //   { value: 'R', label: 'RELIGIOUS WORKER (R)' },
+  //   { value: 'S', label: 'INFORMANT OR WITNESS (S)' },
+  //   { value: 'T', label: 'VICTIM OF TRAFFICKING (T)' },
+  //   { value: 'TD/TN', label: 'NAFTA PROFESSIONAL (TD/TN)' },
+  //   { value: 'U', label: 'VICTIM OF CRIMINAL ACTIVITY (U)' },
+  //   { value: 'PARCIS', label: 'PAROLE BENEFICIARY (PARCIS)' },
+  // ];

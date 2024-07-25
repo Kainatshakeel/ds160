@@ -14,24 +14,24 @@ const PersonalInfo2 = ({ form }) => {
   const { t } = useTranslation();
 
   const {
-    isDisabled,
-    isDisabledState,
-    isDisabledIdNumber,
-    showAdditionalInputs,
-    additionalInputs,
-    showTelecodeInputs,
-    telecodeInputs,
-    handleCheckboxChange,
-    handleCheckboxChangeState,
-    handleCheckboxChangeIdNumber,
-    handleRadioChange,
-    handleTelecodeRadioChange,
-    addInput,
-    removeInput,
-    addTelecodeInput,
-    removeTelecodeInput,
-    showAdditionalInputsFurtherMore,
-    handleRadioChangeFurtherInput,
+    isDisabledInfo2,
+    isDisabledStateInfo2,
+    isDisabledIdNumberInfo2,
+    showAdditionalInputsInfo2,
+    additionalInputsInfo2,
+    showTelecodeInputsInfo2,
+    telecodeInputsInfo2,
+    handleCheckboxChangeInfo2,
+    handleCheckboxChangeStateInfo2,
+    handleCheckboxChangeIdNumberInfo2,
+    handleRadioChangeInfo2,
+    handleTelecodeRadioChangeInfo2,
+    addInputInfo2,
+    removeInputInfo2,
+    addTelecodeInputInfo2,
+    removeTelecodeInputInfo2,
+    showAdditionalInputsFurtherMoreInfo2,
+    handleRadioChangeFurtherInputInfo2,
   } = usePersonalInformation(form);
 
   return (
@@ -72,8 +72,8 @@ const PersonalInfo2 = ({ form }) => {
             ]}
           >
             <Radio.Group
-              onChange={handleRadioChange}
-              value={showAdditionalInputs ? "yes" : "no"}
+              onChange={handleRadioChangeInfo2}
+              value={showAdditionalInputsInfo2 ? "yes" : "no"}
             >
               <Radio value="yes">{t("Yes")}</Radio>
               <Radio value="no">{t("No")}</Radio>
@@ -82,8 +82,8 @@ const PersonalInfo2 = ({ form }) => {
         </div>
       </div>
 
-      {showAdditionalInputs &&
-        additionalInputs.map((input, index) => (
+      {showAdditionalInputsInfo2 &&
+        additionalInputsInfo2.map((input, index) => (
           <div className="additional-input-row" key={input.id}>
             <div className="form-row" style={{ display: "block" }}>
               <Form.Item
@@ -116,8 +116,8 @@ const PersonalInfo2 = ({ form }) => {
                     ]}
                   >
                     <Radio.Group
-                      onChange={handleRadioChangeFurtherInput}
-                      value={showAdditionalInputsFurtherMore ? "yes" : "no"}
+                      onChange={handleRadioChangeFurtherInputInfo2}
+                      value={showAdditionalInputsFurtherMoreInfo2 ? "yes" : "no"}
                     >
                       <Radio value="yesFurtherMore">{t("Yes")}</Radio>
                       <Radio value="noFurtherMore">{t("No")}</Radio>
@@ -125,7 +125,7 @@ const PersonalInfo2 = ({ form }) => {
                   </Form.Item>
                 </div>
               </div>
-              {showAdditionalInputsFurtherMore && (
+              {showAdditionalInputsFurtherMoreInfo2 && (
                 <div>
                   <Form.Item
                     label={t("Passport Number")}
@@ -142,20 +142,20 @@ const PersonalInfo2 = ({ form }) => {
                 </div>
               )}
             </div>
-            {index === additionalInputs.length - 1 && (
+            {index === additionalInputsInfo2.length - 1 && (
               <div className="button-container">
                 <Button
                   type="dashed"
                   icon={<PlusOutlined />}
-                  onClick={addInput}
+                  onClick={addInputInfo2}
                 >
                   {t("Add Another")}
                 </Button>
-                {additionalInputs.length > 1 && (
+                {additionalInputsInfo2.length > 1 && (
                   <Button
                     type="dashed"
                     icon={<MinusOutlined />}
-                    onClick={() => removeInput(input.id)}
+                    onClick={() => removeInputInfo2(input.id)}
                   >
                     {t("Remove")}
                   </Button>
@@ -183,8 +183,8 @@ const PersonalInfo2 = ({ form }) => {
             ]}
           >
             <Radio.Group
-              onChange={handleTelecodeRadioChange}
-              value={showTelecodeInputs ? "yes" : "no"}
+              onChange={handleTelecodeRadioChangeInfo2}
+              value={showTelecodeInputsInfo2 ? "yes" : "no"}
             >
               <Radio value="yes">{t("Yes")}</Radio>
               <Radio value="no">{t("No")}</Radio>
@@ -192,8 +192,8 @@ const PersonalInfo2 = ({ form }) => {
           </Form.Item>
         </div>
       </div>
-      {showTelecodeInputs &&
-        telecodeInputs.map((input, index) => (
+      {showTelecodeInputsInfo2 &&
+        telecodeInputsInfo2.map((input, index) => (
           <div className="additional-input-row" key={input.id}>
             <div className="form-row" style={{ display: "block" }}>
               <p>{t("Provide the following information")}:</p>
@@ -216,20 +216,20 @@ const PersonalInfo2 = ({ form }) => {
                 </Select>
               </Form.Item>
             </div>
-            {index === telecodeInputs.length - 1 && (
+            {index === telecodeInputsInfo2.length - 1 && (
               <div className="button-container">
                 <Button
                   type="dashed"
                   icon={<PlusOutlined />}
-                  onClick={addTelecodeInput}
+                  onClick={addTelecodeInputInfo2}
                 >
                   {t("Add Another")}
                 </Button>
-                {telecodeInputs.length > 1 && (
+                {telecodeInputsInfo2.length > 1 && (
                   <Button
                     type="dashed"
                     icon={<MinusOutlined />}
-                    onClick={() => removeTelecodeInput(input.id)}
+                    onClick={() => removeTelecodeInputInfo2(input.id)}
                   >
                     {t("Remove")}
                   </Button>
@@ -247,12 +247,12 @@ const PersonalInfo2 = ({ form }) => {
             { required: true, message: t("National Identification Number is required") },
           ]}
         >
-          <Input disabled={isDisabled} style={{ width: "100%" }} />
+          <Input disabled={isDisabledInfo2} style={{ width: "100%" }} />
         </Form.Item>
         <Checkbox
           className="check-box"
-          checked={isDisabled}
-          onChange={handleCheckboxChange}
+          checked={isDisabledInfo2}
+          onChange={handleCheckboxChangeInfo2}
         >
           {t("Does Not Apply")}
         </Checkbox>
@@ -264,12 +264,12 @@ const PersonalInfo2 = ({ form }) => {
             label={t("State/U.S. Social Security Number")}
             name="stateProvince"
           >
-            <Input placeholder={t("State/Province")} disabled={isDisabledState} />
+            <Input placeholder={t("State/Province")} disabled={isDisabledStateInfo2} />
           </Form.Item>
           <Checkbox
             className="check-box"
-            checked={isDisabledState}
-            onChange={handleCheckboxChangeState}
+            checked={isDisabledStateInfo2}
+            onChange={handleCheckboxChangeStateInfo2}
           >
             {t("Does Not Apply")}
           </Checkbox>
@@ -286,14 +286,14 @@ const PersonalInfo2 = ({ form }) => {
             ]}
           >
             <Input
-              disabled={isDisabledIdNumber}
+              disabled={isDisabledIdNumberInfo2}
               placeholder={t("U.S. Taxpayer ID Number")}
             />
           </Form.Item>
           <Checkbox
             className="check-box"
-            checked={isDisabledIdNumber}
-            onChange={handleCheckboxChangeIdNumber}
+            checked={isDisabledIdNumberInfo2}
+            onChange={handleCheckboxChangeIdNumberInfo2}
           >
             {t("Does Not Apply")}
           </Checkbox>

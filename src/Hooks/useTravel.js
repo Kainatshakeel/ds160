@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-// import { saveFormData } from "../../../redux/formSlice/FormSlice";
 import { saveFormData } from "../redux/formSlice/FormSlice";
 import moment from "moment/moment";
 
@@ -8,23 +7,17 @@ const useTravel = (form) => {
   const dispatch = useDispatch();
   const formData = useSelector((state) => state.form.formData);
 
-  const [isDisabled, setIsDisabled] = useState(formData.isDisabled || false);
-  const [isDisabledState, setIsDisabledState] = useState(
-    formData.isDisabledState || false
+  const [showAdditionalInputsTravel, setShowAdditionalInputsTravel] = useState(
+    formData.showAdditionalInputsTravel || false
   );
-  const [showAdditionalInputs, setShowAdditionalInputs] = useState(
-    formData.showAdditionalInputs || false
+  const [additionalInputsTravel, setAdditionalInputsTravel] = useState(
+    formData.additionalInputsTravel || [{ id: 1 }]
   );
-  const [additionalInputs, setAdditionalInputs] = useState(
-    formData.additionalInputs || [{ id: 1 }]
+  const [showNoOptionInputsTravel, setShowNoOptionInputsTravel] = useState(
+    formData.showNoOptionInputs || false
   );
-  const [showTelecodeInputs, setShowTelecodeInputs] = useState(
-    formData.showTelecodeInputs || false
-  );
-  const [telecodeInputs, setTelecodeInputs] = useState(
-    formData.telecodeInputs || [{ id: 1 }]
-  );
-  const [selectors, setSelectors] = useState(formData.selectors || [{ id: 1 }]);
+  const [noOptionSelected, setNoOptionSelected] = useState(null);
+  const [selectors, setSelectors] = useState(formData.selectors || [{ id: 1, selectedPurpose: null }]);
   const [locations, setLocations] = useState(formData.locations || [{ id: 1 }]);
 
   useEffect(() => {
@@ -39,57 +32,68 @@ const useTravel = (form) => {
     dispatch(
       saveFormData({
         ...formData,
-        isDisabled,
-        isDisabledState,
-        showAdditionalInputs,
-        additionalInputs,
-        showTelecodeInputs,
-        telecodeInputs,
+        showAdditionalInputsTravel,
+        additionalInputsTravel,
+        selectors,
+        locations,
+        showNoOptionInputsTravel,
+        noOptionSelected,
       })
     );
   }, [
-    isDisabled,
-    isDisabledState,
-    showAdditionalInputs,
-    additionalInputs,
-    showTelecodeInputs,
-    telecodeInputs,
+    showAdditionalInputsTravel,
+    additionalInputsTravel,
+    selectors,
+    locations,
+    showNoOptionInputsTravel,
+    noOptionSelected,
     dispatch,
   ]);
 
-  const handleRadioChange = (e) => {
-    setShowAdditionalInputs(e.target.value === "yes");
+  const handleRadioChangeTravel = (e) => {
+    setShowAdditionalInputsTravel(e.target.value === "yesTravel");
+    setShowNoOptionInputsTravel(e.target.value === "noTravel");
   };
 
-  const addInput = () => {
-    setAdditionalInputs([
-      ...additionalInputs,
-      { id: additionalInputs.length + 1 },
-    ]);
+  const handleNoOptionChange = (value) => {
+    setNoOptionSelected(value);
   };
 
-  const removeInput = (id) => {
-    setAdditionalInputs(additionalInputs.filter((input) => input.id !== id));
+  const handlePurposeChange = (value, id) => {
+    setSelectors(selectors.map(selector => selector.id === id ? { ...selector, selectedPurpose: value } : selector));
   };
+
   const addSelector = () => {
-    setSelectors([...selectors, { id: selectors.length + 1 }]);
+    setSelectors([...selectors, { id: selectors.length + 1, selectedPurpose: null }]);
   };
 
   const removeSelector = (id) => {
     setSelectors(selectors.filter((selector) => selector.id !== id));
   };
+
+  const addInput = () => {
+    setAdditionalInputsTravel([
+      ...additionalInputsTravel,
+      { id: additionalInputsTravel.length + 1 },
+    ]);
+  };
+
+  const removeInput = (id) => {
+    setAdditionalInputsTravel(additionalInputsTravel.filter((input) => input.id !== id));
+  };
+
   const addLocations = () => {
     setLocations([...locations, { id: locations.length + 1 }]);
   };
 
   const removeLocations = (id) => {
     setLocations(locations.filter((location) => location.id !== id));
-  }
+  };
 
   return {
-    showAdditionalInputs,
-    additionalInputs,
-    handleRadioChange,
+    showAdditionalInputsTravel,
+    additionalInputsTravel,
+    handleRadioChangeTravel,
     addInput,
     removeInput,
     selectors,
@@ -97,7 +101,11 @@ const useTravel = (form) => {
     addSelector,
     locations,
     addLocations,
-    removeLocations
+    removeLocations,
+    handlePurposeChange,
+    showNoOptionInputsTravel,
+    handleNoOptionChange,
+    noOptionSelected,
   };
 };
 

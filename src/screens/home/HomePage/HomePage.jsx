@@ -70,7 +70,7 @@ const imageList = [
 ];
 
 const languageFlags = {
-  en: images.flagEnglishIcon,
+  en: images.flagUSAIcon,
   fr: images.flagFrenchIcon,
   es: images.flagSpanishIcon,
   de: images.flagGermanIcon,

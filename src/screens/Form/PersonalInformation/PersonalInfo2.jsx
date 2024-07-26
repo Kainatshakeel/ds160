@@ -258,8 +258,8 @@ const PersonalInfo2 = ({ form }) => {
         </Checkbox>
       </div>
 
-      <div className="form-row">
-        <div style={{ display: "block", width: "50%" }}>
+      <div className="form-row" style={{marginTop:"40px"}}>
+        <div className="form-row" style={{ display: "block", width: "50%" }}>
           <Form.Item
             label={t("State/U.S. Social Security Number")}
             name="stateProvince"
@@ -274,7 +274,7 @@ const PersonalInfo2 = ({ form }) => {
             {t("Does Not Apply")}
           </Checkbox>
         </div>
-        <div style={{ display: "block", width: "50%" }}>
+        <div className="form-row" style={{ display: "block", width: "50%" }}>
           <Form.Item
             label={t("U.S. Taxpayer ID Number")}
             name="usTaxPayerIdNumber"

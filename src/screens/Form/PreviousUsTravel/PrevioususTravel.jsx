@@ -2,8 +2,8 @@ import React, { useState } from "react";
 import { Button, Form, Input, Radio, Select, Checkbox, DatePicker } from "antd";
 import { PlusOutlined, MinusOutlined } from "@ant-design/icons";
 import "./PreviousUSTravel.scss";
-import useUSTravelInfo from "../../../Hooks/useUSTravelInfo"; // Adjust the path as needed
-import { states, lengthOfStayOptions } from "../../../assets/StaticData"; // Import necessary static data
+import useUSTravelInfo from "../../../Hooks/useUSTravelInfo"; 
+import { states, lengthOfStayOptions } from "../../../assets/StaticData"; 
 
 const { Option } = Select;
 

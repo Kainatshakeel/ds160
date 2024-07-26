@@ -35,7 +35,7 @@ const Travel = ({ form }) => {
 
   return (
     <>
-      <h1>Travel Information </h1>
+      <h1>{t("Travel Information")}</h1>
       <div className="form-row" style={{ display: "block" }}>
         {selectors.map((selector) => {
           const subPurposeOptions = purposeOfGoing.find(
@@ -45,17 +45,17 @@ const Travel = ({ form }) => {
           return (
             <div key={selector.id}>
               <Form.Item
-                label="Purpose of Trip to the U.S."
+                label={t("Purpose of Trip to the U.S.")}
                 name={`selector_${selector.id}`}
-                rules={[{ required: true, message: "Please select an option" }]}
+                rules={[{ required: true, message: t("Please select an option") }]}
               >
                 <Select
-                  placeholder="-SELECT ONE-"
+                  placeholder={t("-SELECT ONE-")}
                   onChange={(value) => handlePurposeChange(value, selector.id)}
                 >
                   {purposeOfGoing.map((option) => (
                     <Option key={option.value} value={option.value}>
-                      {option.label}
+                      {t(option.label)}
                     </Option>
                   ))}
                 </Select>
@@ -64,32 +64,32 @@ const Travel = ({ form }) => {
               {selector.selectedPurpose && subPurposeOptions && (
                 <>
                   <Form.Item
-                    label="Specify"
+                    label={t("Specify")}
                     name={`subPurpose_${selector.id}`}
-                    rules={[{ required: true, message: "Please select an option" }]}
+                    rules={[{ required: true, message: t("Please select an option") }]}
                   >
-                    <Select placeholder="-SELECT ONE-">
+                    <Select placeholder={t("-SELECT ONE-")}>
                       {subPurposeOptions.map((option) => (
                         <Option key={option.value} value={option.value}>
-                          {option.label}
+                          {t(option.label)}
                         </Option>
                       ))}
                     </Select>
                   </Form.Item>
                   <div className="form-row">
                     <Form.Item
-                      label="Surnames"
+                      label={t("Surnames")}
                       name={`surnames_${selector.id}`}
-                      rules={[{ required: true, message: "Please enter your surnames" }]}
+                      rules={[{ required: true, message: t("Please enter your surnames") }]}
                     >
-                      <Input placeholder="Enter your surnames" />
+                      <Input placeholder={t("Enter your surnames")} />
                     </Form.Item>
                     <Form.Item
-                      label="Given Names"
+                      label={t("Given Names")}
                       name={`givenNames_${selector.id}`}
-                      rules={[{ required: true, message: "Please enter your given names" }]}
+                      rules={[{ required: true, message: t("Please enter your given names") }]}
                     >
-                      <Input placeholder="Enter your given names" />
+                      <Input placeholder={t("Enter your given names")} />
                     </Form.Item>
                   </div>
                 </>
@@ -99,7 +99,7 @@ const Travel = ({ form }) => {
         })}
         <div className="button-container">
           <Button type="dashed" icon={<PlusOutlined />} onClick={addSelector}>
-            Add Another
+            {t("Add Another")}
           </Button>
           {selectors.length > 1 && (
             <Button
@@ -107,24 +107,24 @@ const Travel = ({ form }) => {
               icon={<MinusOutlined />}
               onClick={() => removeSelector(selectors[selectors.length - 1].id)}
             >
-              Remove Last
+              {t("Remove Last")}
             </Button>
           )}
         </div>
       </div>
 
       <div className="qna-section" style={{ display: "block" }}>
-        <div className="question">Q: Have you made specific travel plans?</div>
+        <div className="question">{t("Q: Have you made specific travel plans?")}</div>
         <div className="answer">
           <span className="question" style={{ margin: "0 5px 20px 0" }}>
-            A:
+            {t("A:")}
           </span>
           <Form.Item
             name="travelPlans"
             rules={[
               {
                 required: true,
-                message: `${t("this field")} ${t("is required")}`,
+                message: t("this field is required"),
               },
             ]}
           >
@@ -132,8 +132,8 @@ const Travel = ({ form }) => {
               onChange={handleRadioChangeTravel}
               value={showAdditionalInputsTravel ? "yesTravel" : "noTravel"}
             >
-              <Radio value="yesTravel">Yes</Radio>
-              <Radio value="noTravel">No</Radio>
+              <Radio value="yesTravel">{t("Yes")}</Radio>
+              <Radio value="noTravel">{t("No")}</Radio>
             </Radio.Group>
           </Form.Item>
         </div>
@@ -142,31 +142,31 @@ const Travel = ({ form }) => {
         <div>
           <div className="form-row">
             <Form.Item
-              label="Intended date of Arrival"
+              label={t("Intended date of Arrival")}
               name="intendedDate"
-              rules={[{ required: true, message: "Intended data is required" }]}
+              rules={[{ required: true, message: t("Intended data is required") }]}
             >
-              <DatePicker placeholder="Intended date of Arrival" />
+              <DatePicker placeholder={t("Intended date of Arrival")} />
             </Form.Item>
             <Form.Item
-              label="Intended Length of Stay "
+              label={t("Intended Length of Stay")}
               name="additionalInput2"
-              rules={[{ required: true, message: "Intended Length of Stay is required" }]}
+              rules={[{ required: true, message: t("Intended Length of Stay is required") }]}
             >
-              <Input placeholder="Intended Length of Stay" />
+              <Input placeholder={t("Intended Length of Stay")} />
             </Form.Item>
             <Form.Item
-              label="Length of Stay"
+              label={t("Length of Stay")}
               name="lengthOfStay"
-              rules={[{ required: true, message: "Intended Length of Stay is required" }]}
+              rules={[{ required: true, message: t("Intended Length of Stay is required") }]}
             >
               <Select
-                placeholder="-SELECT ONE-"
+                placeholder={t("-SELECT ONE-")}
                 onChange={handleNoOptionChange}
               >
                 {stayOfLength.map((option) => (
                   <Option key={option.value} value={option.value}>
-                    {option.label}
+                    {t(option.label)}
                   </Option>
                 ))}
               </Select>
@@ -174,53 +174,51 @@ const Travel = ({ form }) => {
           </div>
           {noOptionSelected && (
             <>
-              <p>Address Where You Will Stay in the U.S.</p>
+              <p>{t("Address Where You Will Stay in the U.S.")}</p>
               <div className="form-row">
                 <Form.Item
-                  label="Street Address (Line 1)"
+                  label={t("Street Address (Line 1)")}
                   name="streetAddress1"
-                  rules={[{ required: true, message: "Please enter input 1" }]}
+                  rules={[{ required: true, message: t("Please enter input 1") }]}
                 >
-                  <Input placeholder="Enter input 1" />
+                  <Input placeholder={t("Enter input 1")} />
                 </Form.Item>
                 <Form.Item
-                  label="Street Address (Line 2) *Optional "
+                  label={t("Street Address (Line 2) *Optional")}
                   name="streetAddress2"
                 >
-                  <Input placeholder="Enter Street Address (Line 2) *Optional" />
+                  <Input placeholder={t("Enter Street Address (Line 2) *Optional")} />
                 </Form.Item>
               </div>
               <div className="form-row">
                 <Form.Item
-                  label="City "
+                  label={t("City")}
                   name="City"
-                  rules={[{ required: true, message: "City is required" }]}
+                  rules={[{ required: true, message: t("City is required") }]}
                 >
-                  <Input placeholder="Enter City" />
+                  <Input placeholder={t("Enter City")} />
                 </Form.Item>
                 <Form.Item
-          label="State"
-          name="state"
-          rules={[
-            { required: true, message: t("State is required") },
-          ]}
-        >
-          <Select placeholder={t("Select State")}>
-            {usStates.map((option) => (
-              <Option key={option.value} value={option.value}>
-                {option.label}
-              </Option>
-            ))}
-          </Select>
-        </Form.Item>
+                  label={t("State")}
+                  name="state"
+                  rules={[{ required: true, message: t("State is required") }]}
+                >
+                  <Select placeholder={t("Select State")}>
+                    {usStates.map((option) => (
+                      <Option key={option.value} value={option.value}>
+                        {t(option.label)}
+                      </Option>
+                    ))}
+                  </Select>
+                </Form.Item>
               </div>
               <div className="form-row">
                 <Form.Item
-                  label="ZIP Code (if known) "
+                  label={t("ZIP Code (if known)")}
                   name="input5"
-                  rules={[{ required: true, message: "ZIP Code (if known) is required" }]}
+                  rules={[{ required: true, message: t("ZIP Code (if known) is required") }]}
                 >
-                  <Input placeholder="(e.g., 12345 or 12345-1234)" />
+                  <Input placeholder={t("(e.g., 12345 or 12345-1234)")} />
                 </Form.Item>
               </div>
             </>
@@ -231,98 +229,98 @@ const Travel = ({ form }) => {
       {showAdditionalInputsTravel &&
         additionalInputsTravel.map((input) => (
           <div className="additional-input-row" key={input.id}>
-            <p>Provide a complete itinerary for your travel to the U.S.:</p>
+            <p>{t("Provide a complete itinerary for your travel to the U.S.:")}</p>
             <div className="form-row" style={{ display: "block" }}>
               <div style={{ display: "flex", gap: "20px" }}>
                 <Form.Item
-                  label="Date of Arrival in U.S."
+                  label={t("Date of Arrival in U.S.")}
                   name="arrivalDate"
                   rules={[
                     {
                       required: true,
-                      message: `${t("firstName")} ${t("is required")}`,
+                      message: t("firstName is required"),
                     },
                   ]}
                 >
-                  <DatePicker placeholder="Date of Arrival in U.S." />
+                  <DatePicker placeholder={t("Date of Arrival in U.S.")} />
                 </Form.Item>
                 <Form.Item
-                  label=" Arrival Flight (if known) "
+                  label={t("Arrival Flight (if known)")}
                   name={`givenNamesUsed${input.id}`}
                   rules={[
                     {
                       required: true,
-                      message: `${t("lastName")} ${t("is required")}`,
+                      message: t("lastName is required"),
                     },
                   ]}
                 >
-                  <Input placeholder="Arrival Flight (if known)" />
+                  <Input placeholder={t("Arrival Flight (if known)")} />
                 </Form.Item>
                 <Form.Item
-                  label="Arrival City  "
+                  label={t("Arrival City")}
                   name={`givenNamesUsed${input.id}`}
                   rules={[
                     {
                       required: true,
-                      message: `${t("lastName")} ${t("is required")}`,
+                      message: t("lastName is required"),
                     },
                   ]}
                 >
-                  <Input placeholder="Arrival City" />
+                  <Input placeholder={t("Arrival City")} />
                 </Form.Item>
               </div>
               <div style={{ display: "flex", gap: "20px" }}>
                 <Form.Item
-                  label="Date of Departure in U.S."
+                  label={t("Date of Departure in U.S.")}
                   name="departureDate"
                   rules={[
                     {
                       required: true,
-                      message: `${t("firstName")} ${t("is required")}`,
+                      message: t("firstName is required"),
                     },
                   ]}
                 >
-                  <DatePicker placeholder="Date of Departure in U.S." />
+                  <DatePicker placeholder={t("Date of Departure in U.S.")} />
                 </Form.Item>
                 <Form.Item
-                  label=" Departure Flight (if known) "
+                  label={t("Departure Flight (if known)")}
                   name={`givenNamesUsed${input.id}`}
                   rules={[
                     {
                       required: true,
-                      message: `${t("lastName")} ${t("is required")}`,
+                      message: t("lastName is required"),
                     },
                   ]}
                 >
-                  <Input placeholder="Departure Flight (if known)" />
+                  <Input placeholder={t("Departure Flight (if known)")} />
                 </Form.Item>
                 <Form.Item
-                  label="Departure City  "
+                  label={t("Departure City")}
                   name={`givenNamesUsed${input.id}`}
                   rules={[
                     {
                       required: true,
-                      message: `${t("lastName")} ${t("is required")}`,
+                      message: t("lastName is required"),
                     },
                   ]}
                 >
-                  <Input placeholder="Departure City" />
+                  <Input placeholder={t("Departure City")} />
                 </Form.Item>
               </div>
-              <p>Provide The Location you plan to visit in US</p>
+              <p>{t("Provide The Location you plan to visit in US")}</p>
               {locations.map((location) => (
                 <Form.Item
-                  label="Location"
+                  label={t("Location")}
                   key={location.id}
                   name={`location${location.id}`}
                   rules={[
                     {
                       required: true,
-                      message: `${t("lastName")} ${t("is required")}`,
+                      message: t("lastName is required"),
                     },
                   ]}
                 >
-                  <Input placeholder="Provide The Location you plan to visit in US" />
+                  <Input placeholder={t("Provide The Location you plan to visit in US")} />
                 </Form.Item>
               ))}
               <div className="button-container">
@@ -331,7 +329,7 @@ const Travel = ({ form }) => {
                   icon={<PlusOutlined />}
                   onClick={addLocations}
                 >
-                  Add Another Location
+                  {t("Add Another Location")}
                 </Button>
                 {locations.length > 1 && (
                   <Button
@@ -341,74 +339,74 @@ const Travel = ({ form }) => {
                       removeLocations(locations[locations.length - 1].id)
                     }
                   >
-                    Remove Location
+                    {t("Remove Location")}
                   </Button>
                 )}
               </div>
 
-              <p>Addresses where you will stay in the US</p>
+              <p>{t("Addresses where you will stay in the US")}</p>
               <div style={{ display: "flex", gap: "20px" }}>
                 <Form.Item
-                  label="Street Address Line 1"
+                  label={t("Street Address Line 1")}
                   name="street Address"
                   rules={[
                     {
                       required: true,
-                      message: `${t("firstName")} ${t("is required")}`,
+                      message: t("firstName is required"),
                     },
                   ]}
                 >
-                  <Input placeholder="Street Address Line 1" />
+                  <Input placeholder={t("Street Address Line 1")} />
                 </Form.Item>
                 <Form.Item
-                  label=" Street Address Line 2 (optional) "
+                  label={t("Street Address Line 2 (optional)")}
                   name={`givenNamesUsed${input.id}`}
                 >
-                  <Input placeholder="Street Address Line 2" />
+                  <Input placeholder={t("Street Address Line 2 (optional)")} />
                 </Form.Item>
                 <Form.Item
-                  label=" City  "
+                  label={t("City")}
                   name={`givenNamesUsed${input.id}`}
                   rules={[
                     {
                       required: true,
-                      message: `${t("lastName")} ${t("is required")}`,
+                      message: t("lastName is required"),
                     },
                   ]}
                 >
-                  <Input placeholder=" City" />
+                  <Input placeholder={t("City")} />
                 </Form.Item>
               </div>
               <div style={{ display: "flex", gap: "20px" }}>
                 <Form.Item
-                  label="State"
+                  label={t("State")}
                   name="state"
                   rules={[
                     {
                       required: true,
-                      message: `${t("country")} ${t("is required")}`,
+                      message: t("country is required"),
                     },
                   ]}
                 >
-                  <Select placeholder="-SELECT ONE-">
+                  <Select placeholder={t("-SELECT ONE-")}>
                     {usStates.map((state) => (
                       <Option key={state.value} value={state.value}>
-                        {state.label}
+                        {t(state.label)}
                       </Option>
                     ))}
                   </Select>
                 </Form.Item>
                 <Form.Item
-                  label=" ZIP Code (if known)  "
+                  label={t("ZIP Code (if known)")}
                   name={`givenNamesUsed${input.id}`}
                   rules={[
                     {
                       required: true,
-                      message: `${t("lastName")} ${t("is required")}`,
+                      message: t("lastName is required"),
                     },
                   ]}
                 >
-                  <Input placeholder="ZIP Code (if known) " />
+                  <Input placeholder={t("ZIP Code (if known)")} />
                 </Form.Item>
               </div>
             </div>
@@ -417,16 +415,16 @@ const Travel = ({ form }) => {
 
       <div className="form-row">
         <Form.Item
-          label="Person/Entity Paying for Your Trip"
+          label={t("Person/Entity Paying for Your Trip")}
           name="personEntity"
           rules={[
-            { required: true, message: `${t("country")} ${t("is required")}` },
+            { required: true, message: t("country is required") },
           ]}
         >
-          <Select placeholder="-SELECT ONE-">
+          <Select placeholder={t("-SELECT ONE-")}>
             {personEntity.map((option) => (
               <Option key={option.value} value={option.value}>
-                {option.label}
+                {t(option.label)}
               </Option>
             ))}
           </Select>

@@ -77,7 +77,7 @@ const Stepper = () => {
     form.validateFields().then((values) => {
       dispatch(saveFormData({ ...formData, ...values }));
       setCurrent(current + 1);
-      console.log(formData)
+      console.log("Current form data: ", { ...formData, ...values });
     });
   };
 
@@ -88,6 +88,7 @@ const Stepper = () => {
   const onFinish = (values) => {
     const finalData = { ...formData, ...values };
     dispatch(saveFormData(finalData));
+    console.log("Final form data: ", finalData);
 
     const doc = new jsPDF();
     doc.setFontSize(16);

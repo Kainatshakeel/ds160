@@ -2,6 +2,7 @@ import React from 'react';
 import { Form, Input, Select, Checkbox, DatePicker, Typography, Radio, Button } from 'antd';
 import moment from 'moment';
 import usePassportForm from '../../../Hooks/usePassportForm';
+import "../Stepper.scss";
 
 const { Option } = Select;
 const { Title } = Typography;
@@ -33,11 +34,11 @@ const PassportInformationForm = () => {
     }
   };
 
-  const handleCheckboxChange = (setter, fieldSetter) => (e) => {
+  const handleNoExpirationChange = (e) => {
     const checked = e.target.checked;
-    setter(checked);
+    setNoExpiration(checked);
     if (checked) {
-      fieldSetter('');
+      setExpirationDate(null);
     }
   };
 
@@ -58,10 +59,8 @@ const PassportInformationForm = () => {
         <Input 
           value={passportNumber} 
           onChange={e => setPassportNumber(e.target.value)}
+          disabled={isDoesNotApply}
         />
-      </Form.Item>
-
-      <Form.Item>
         <Checkbox checked={isDoesNotApply} onChange={e => setIsDoesNotApply(e.target.checked)}>Does Not Apply</Checkbox>
       </Form.Item>
 
@@ -117,7 +116,7 @@ const PassportInformationForm = () => {
           onChange={handleDateChange(setExpirationDate)}
           disabled={noExpiration}
         />
-        <Checkbox style={{ marginTop: '10px' }} checked={noExpiration} onChange={e => handleCheckboxChange(setNoExpiration, setExpirationDate)}>No Expiration</Checkbox>
+        <Checkbox style={{ marginTop: '10px' }} checked={noExpiration} onChange={handleNoExpirationChange}>No Expiration</Checkbox>
       </Form.Item>
 
       <Title level={4} style={{ marginTop: '40px' }}>Q: Have you ever lost a passport or had one stolen?</Title>
@@ -150,7 +149,6 @@ const PassportInformationForm = () => {
             <Select 
               value={detail.country} 
               onChange={value => handleLostPassportDetailsChange(detail.id, 'country', value)} 
-              disabled={detail.doNotKnow}
             >
               <Option value="PAKISTAN">Pakistan</Option>
               <Option value="OTHER">Other</Option>
@@ -162,7 +160,6 @@ const PassportInformationForm = () => {
               rows={4} 
               value={detail.explanation} 
               onChange={e => handleLostPassportDetailsChange(detail.id, 'explanation', e.target.value)} 
-              disabled={detail.doNotKnow}
             />
           </Form.Item>
 

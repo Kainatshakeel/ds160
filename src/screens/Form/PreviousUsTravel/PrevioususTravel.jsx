@@ -1,9 +1,10 @@
 import React, { useState } from "react";
 import { Button, Form, Input, Radio, Select, Checkbox, DatePicker } from "antd";
 import { PlusOutlined, MinusOutlined } from "@ant-design/icons";
-import "./PreviousUSTravel.scss";
+// import "./PreviousUSTravel.scss";
 import useUSTravelInfo from "../../../Hooks/useUSTravelInfo"; 
 import { states, lengthOfStayOptions } from "../../../assets/StaticData"; 
+import "../Stepper.scss";
 
 const { Option } = Select;
 

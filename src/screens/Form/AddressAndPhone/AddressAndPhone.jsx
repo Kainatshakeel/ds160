@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Form, Input, Checkbox, Radio, Select, Button } from 'antd';
 import useUSTravelInfo from '../../../Hooks/useUSTravelInfo';
+import "../Stepper.scss";
 
 const { Option } = Select;
 

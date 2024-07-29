@@ -16,6 +16,7 @@ import USContact from "./USConatct/USContact";
 import Family from "./Family/Family";
 import WorkEducationTraining from "./WorkEducationTraining/WorkEducationTraining";
 import SecurityAndBackground from "./SecurityAndBackground/SecurityAndBackground";
+import TravelInfo from "./Travel/TravelInfo";
 
 const { Step } = Steps;
 
@@ -35,9 +36,13 @@ const Stepper = () => {
       title: t("Personal Information"),
       content: <PersonalInfo form={form} />,
     },
+    // {
+    //   title: t("Travel"),
+    //   content: <Travel form={form} />,
+    // },
     {
       title: t("Travel"),
-      content: <Travel form={form} />,
+      content: <TravelInfo form={form} />,
     },
     {
       title: t("Travel Companions"),

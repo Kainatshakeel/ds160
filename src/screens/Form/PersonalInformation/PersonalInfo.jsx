@@ -1,11 +1,11 @@
 import React from "react";
-import { Button, Checkbox, DatePicker, Form, Input, Radio, Select } from "antd";
+import {  Checkbox, DatePicker, Form, Input, Select } from "antd";
 import { useTranslation } from "react-i18next";
-import { PlusOutlined, MinusOutlined } from "@ant-design/icons";
 import "../Stepper.scss";
 import { countries, maritalStatusOptions, sexOptions } from "../../../assets/StaticData";
 import usePersonalInfo from "../../../Hooks/usepersonalInfo";
 import PersonalInfo2 from "./PersonalInfo2";
+import Travel from "../Travel/Travel";
 
 const { Option } = Select;
 
@@ -15,23 +15,14 @@ const PersonalInfo = ({ form }) => {
   const {
     isDisabled,
     isDisabledState,
-    showAdditionalInputs,
-    additionalInputs,
-    showTelecodeInputs,
-    telecodeInputs,
     handleCheckboxChange,
     handleCheckboxChangeState,
-    handleRadioChange,
-    handleTelecodeRadioChange,
-    addInput,
-    removeInput,
-    addTelecodeInput,
-    removeTelecodeInput,
+   
   } = usePersonalInfo(form);
 
   return (
     <>
-      <h1>{t("Personal Information 1")}</h1>
+      <h1>{t("Personal Information ")}</h1>
       <div className="form-row">
         <Form.Item
           label={t("Sur Names")}
@@ -79,165 +70,13 @@ const PersonalInfo = ({ form }) => {
           </Checkbox>
         </div>
       </div>
-      <div className="qna-section" style={{ display: "block", marginTop: "50px" }}>
-        <div className="question">
-          {t("Q: Have you ever used other names (i.e., maiden, religious, professional, alias, etc.)?")}
-        </div>
-        <div className="answer">
-          <span className="question" style={{ margin: "0 5px 20px 0" }}>
-            {t("A")}:
-          </span>
-          <Form.Item
-            name="otherNames"
-            rules={[
-              {
-                required: true,
-                message: t("Other name is required"),
-              },
-            ]}
-          >
-            <Radio.Group
-              onChange={handleRadioChange}
-              value={showAdditionalInputs ? "yes" : "no"}
-            >
-              <Radio value="yes">{t("Yes")}</Radio>
-              <Radio value="no">{t("No")}</Radio>
-            </Radio.Group>
-          </Form.Item>
-        </div>
-      </div>
-      {showAdditionalInputs &&
-        additionalInputs.map((input, index) => (
-          <div className="additional-input-row" key={input.id}>
-            <div className="form-row">
-              <Form.Item
-                label={t("Other Surnames Used")}
-                name={`otherSurNames${input.id}`}
-                rules={[
-                  {
-                    required: true,
-                    message: t("Other surname is required"),
-                  },
-                ]}
-              >
-                <Input placeholder={t("(e.g maiden, religious, professional, aliases, etc.)")} />
-              </Form.Item>
-              <Form.Item
-                label={t("Other Given Names Used")}
-                name={`givenNamesUsed${input.id}`}
-                rules={[
-                  {
-                    required: true,
-                    message: t("Other given name is required"),
-                  },
-                ]}
-              >
-                <Input placeholder={t("(e.g., JUAN MIGUEL)")} />
-              </Form.Item>
-            </div>
-            {index === additionalInputs.length - 1 && (
-              <div className="button-container">
-                <Button
-                  type="dashed"
-                  icon={<PlusOutlined />}
-                  onClick={addInput}
-                >
-                  {t("Add Another")}
-                </Button>
-                {additionalInputs.length > 1 && (
-                  <Button
-                    type="dashed"
-                    icon={<MinusOutlined />}
-                    onClick={() => removeInput(input.id)}
-                  >
-                    {t("Remove")}
-                  </Button>
-                )}
-              </div>
-            )}
-          </div>
-        ))}
+   
+     
 
-      <div className="qna-section">
-        <div className="question">
-          {t("Q: Do you have a telecode that represents your name?")}
-        </div>
-        <div className="answer">
-          <span className="question" style={{ margin: "0 5px 20px 0" }}>
-            {t("A")}:
-          </span>
-          <Form.Item
-            name="telecode"
-            rules={[
-              {
-                required: true,
-                message: t("Telecode is required"),
-              },
-            ]}
-          >
-            <Radio.Group
-              onChange={handleTelecodeRadioChange}
-              value={showTelecodeInputs ? "yes" : "no"}
-            >
-              <Radio value="yes">{t("Yes")}</Radio>
-              <Radio value="no">{t("No")}</Radio>
-            </Radio.Group>
-          </Form.Item>
-        </div>
-      </div>
-      {showTelecodeInputs &&
-        telecodeInputs.map((input, index) => (
-          <div className="additional-input-row" key={input.id}>
-            <div className="form-row">
-              <Form.Item
-                label={t("Telecode Surnames")}
-                name={`telecodeSurNames${input.id}`}
-                rules={[
-                  {
-                    required: true,
-                    message: t("Telecode surname is required"),
-                  },
-                ]}
-              >
-                <Input placeholder={t("Enter telecode surnames")} />
-              </Form.Item>
-              <Form.Item
-                label={t("Telecode Given Names")}
-                name={`telecodeGivenNames${input.id}`}
-                rules={[
-                  {
-                    required: true,
-                    message: t("Telecode given name is required"),
-                  },
-                ]}
-              >
-                <Input placeholder={t("Enter telecode given names")} />
-              </Form.Item>
-            </div>
-            {index === telecodeInputs.length - 1 && (
-              <div className="button-container">
-                <Button
-                  type="dashed"
-                  icon={<PlusOutlined />}
-                  onClick={addTelecodeInput}
-                >
-                  {t("Add Another")}
-                </Button>
-                {telecodeInputs.length > 1 && (
-                  <Button
-                    type="dashed"
-                    icon={<MinusOutlined />}
-                    onClick={() => removeTelecodeInput(input.id)}
-                  >
-                    {t("Remove")}
-                  </Button>
-                )}
-              </div>
-            )}
-          </div>
-        ))}
+   
+    
 
-      <div className="form-row">
+      <div className="form-row" style={{ width:"100%", marginTop:"1px"}}>
         <Form.Item
           label={t("Sex")}
           name="sex"
@@ -323,6 +162,7 @@ const PersonalInfo = ({ form }) => {
         </div>
       </div>
       <PersonalInfo2 form={form} />
+      <Travel form={form} />
     </>
   );
 };

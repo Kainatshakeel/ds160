@@ -1,4 +1,3 @@
-// src/reduxSlice/formSlice.js
 import { createSlice } from '@reduxjs/toolkit';
 
 const initialState = {
@@ -20,7 +19,22 @@ const initialState = {
       doNotKnow: false,
       country: '',
       explanation: ''
-    }]
+    }],
+    // Additional fields
+    surnames: '',
+    givenNames: '',
+    organizationName: '',
+    relationship: '',
+    streetAddress1: '',
+    streetAddress2: '',
+    zipCode: '',
+    phoneNumber: '',
+    email: '',
+    disableSurname: false,
+    disableGivenNames: false,
+    disableOrganizationName: false,
+    disableEmailAddress: false,
+    showAdditionalFields: false
   }
 };
 

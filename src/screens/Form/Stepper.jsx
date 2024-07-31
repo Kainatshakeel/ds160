@@ -8,7 +8,6 @@ import { useDispatch, useSelector } from 'react-redux';
 import { saveFormData } from "../../redux/formSlice/FormSlice"; 
 import PersonalInfo from "./PersonalInformation/PersonalInfo";
 import Travel from "./Travel/Travel";
-import TravelCompanions from "./Travelcompanions/TravelCompanions";
 import PrevioususTravel from "./PreviousUsTravel/PrevioususTravel";
 import AddressAndPhone from "./AddressAndPhone/AddressAndPhone";
 import Passport from "./Passport/Passport";
@@ -36,17 +35,13 @@ const Stepper = () => {
       title: t("Personal Information"),
       content: <PersonalInfo form={form} />,
     },
-    // {
-    //   title: t("Travel"),
-    //   content: <Travel form={form} />,
-    // },
     {
-      title: t("Travel"),
+      title: t("Travel Companions"),
       content: <TravelInfo form={form} />,
     },
     {
-      title: t("Travel Companions"),
-      content: <TravelCompanions form={form} />,
+      title: t("Travel"),
+      content: <Travel form={form} />,
     },
     {
       title: t("Previous US Travel"),

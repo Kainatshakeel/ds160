@@ -18,8 +18,6 @@ const TravelCompanions = ({ form }) => {
 
   return (
     <>
-      <h1>Travel Information</h1>
-
       <div className="qna-section" style={{ display: "block" }}>
         <div className="question">Q: Are there other persons traveling with you? </div>
         <div className="answer">

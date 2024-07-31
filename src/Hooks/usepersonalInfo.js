@@ -11,18 +11,6 @@ const usePersonalInfo = (form) => {
   const [isDisabledState, setIsDisabledState] = useState(
     formData.isDisabledState || false
   );
-  const [showAdditionalInputs, setShowAdditionalInputs] = useState(
-    formData.showAdditionalInputs || false
-  );
-  const [additionalInputs, setAdditionalInputs] = useState(
-    formData.additionalInputs || [{ id: 1 }]
-  );
-  const [showTelecodeInputs, setShowTelecodeInputs] = useState(
-    formData.showTelecodeInputs || false
-  );
-  const [telecodeInputs, setTelecodeInputs] = useState(
-    formData.telecodeInputs || [{ id: 1 }]
-  );
 
   useEffect(() => {
     const initialValues = { ...formData };
@@ -38,74 +26,25 @@ const usePersonalInfo = (form) => {
         ...formData,
         isDisabled,
         isDisabledState,
-        showAdditionalInputs,
-        additionalInputs,
-        showTelecodeInputs,
-        telecodeInputs,
       })
     );
-  }, [
-    isDisabled,
-    isDisabledState,
-    showAdditionalInputs,
-    additionalInputs,
-    showTelecodeInputs,
-    telecodeInputs,
-    dispatch,
-  ]);
+  }, [isDisabled, isDisabledState, dispatch]);
 
-  const handleCheckboxChange = (e) => {
-    setIsDisabled(e.target.checked);
-    dispatch(saveFormData({ ...formData, isDisabled: e.target.checked }));
+  const handleDisableClick = () => {
+    setIsDisabled(!isDisabled);
+    dispatch(saveFormData({ ...formData, isDisabled: !isDisabled }));
   };
 
-  const handleCheckboxChangeState = (e) => {
-    setIsDisabledState(e.target.checked);
-    dispatch(saveFormData({ ...formData, isDisabledState: e.target.checked }));
-  };
-
-  const handleRadioChange = (e) => {
-    setShowAdditionalInputs(e.target.value === "yes");
-  };
-
-  const handleTelecodeRadioChange = (e) => {
-    setShowTelecodeInputs(e.target.value === "yes");
-  };
-
-  const addInput = () => {
-    setAdditionalInputs([
-      ...additionalInputs,
-      { id: additionalInputs.length + 1 },
-    ]);
-  };
-
-  const removeInput = (id) => {
-    setAdditionalInputs(additionalInputs.filter((input) => input.id !== id));
-  };
-
-  const addTelecodeInput = () => {
-    setTelecodeInputs([...telecodeInputs, { id: telecodeInputs.length + 1 }]);
-  };
-
-  const removeTelecodeInput = (id) => {
-    setTelecodeInputs(telecodeInputs.filter((input) => input.id !== id));
+  const handleDisableStateClick = () => {
+    setIsDisabledState(!isDisabledState);
+    dispatch(saveFormData({ ...formData, isDisabledState: !isDisabledState }));
   };
 
   return {
     isDisabled,
     isDisabledState,
-    showAdditionalInputs,
-    additionalInputs,
-    showTelecodeInputs,
-    telecodeInputs,
-    handleCheckboxChange,
-    handleCheckboxChangeState,
-    handleRadioChange,
-    handleTelecodeRadioChange,
-    addInput,
-    removeInput,
-    addTelecodeInput,
-    removeTelecodeInput,
+    handleDisableClick,
+    handleDisableStateClick,
   };
 };
 

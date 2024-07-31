@@ -82,7 +82,7 @@
   "Sur Names": "Noms de Famille",
   "Given Names": "Prénoms",
   "Full Name in Native Alphabet": "Nom Complet dans l'Alphabet d'origine",
-  "Does Not Apply/Technology Not Available": "Ne s'applique pas/Technologie non disponible",
+  "I dont't have Full Name in Native Alphabet": "Je n'ai pas de nom complet dans l'alphabet natif",
   "Have you ever used other names (i.e., maiden, religious, professional, alias, etc.)?": "Avez-vous déjà utilisé d'autres noms (par exemple, nom de jeune fille, religieux, professionnel, pseudonyme, etc.) ?",
   "Other name is required": "Autre nom requis",
   "Yes": "Oui",

@@ -22,7 +22,6 @@ const Travel = ({ form }) => {
           const subPurposeOptions = purposeOfGoing.find(
             (purpose) => purpose.value === selector.selectedPurpose
           )?.subOptions;
-
           return (
             <div key={selector.id}>
               <Form.Item
@@ -33,7 +32,7 @@ const Travel = ({ form }) => {
                 ]}
               >
                 <Select
-                  placeholder={t("-SELECT ONE-")}
+                  placeholder={t("Select Purpose of Trip to the U.S.")}
                   onChange={(value) => handlePurposeChange(value, selector.id)}
                 >
                   {purposeOfGoing.map((option) => (
@@ -63,28 +62,28 @@ const Travel = ({ form }) => {
                   </Form.Item>
                   <div className="form-row">
                     <Form.Item
-                      label={t("Surnames")}
+                      label={t("Specifier Surname")}
                       name={`surnames_${selector.id}`}
                       rules={[
                         {
                           required: true,
-                          message: t("Please enter your surnames"),
+                          message: t("Please enter your Specifier Surname"),
                         },
                       ]}
                     >
-                      <Input placeholder={t("Enter your surnames")} />
+                      <Input placeholder={t("Enter your Specifier Surname")} />
                     </Form.Item>
                     <Form.Item
-                      label={t("Given Names")}
+                      label={t(" Specifier Given Name")}
                       name={`givenNames_${selector.id}`}
                       rules={[
                         {
                           required: true,
-                          message: t("Please enter your given names"),
+                          message: t("Please enter your Specifier given name"),
                         },
                       ]}
                     >
-                      <Input placeholder={t("Enter your given names")} />
+                      <Input placeholder={t("Enter your Specifier given names")} />
                     </Form.Item>
                   </div>
                 </>
@@ -108,13 +107,13 @@ const Travel = ({ form }) => {
         </div>
       </div>
 
-      <div className="form-row" style={{marginTop:"35px"}}>
+      <div className="form-row" style={{ marginTop: "60px" }}>
         <Form.Item
           label={t("Person/Entity Paying for Your Trip")}
           name="personEntity"
           rules={[{ required: true, message: t("country is required") }]}
         >
-          <Select placeholder={t("-SELECT ONE-")}>
+          <Select placeholder={t("Select Person/Entity Paying for Your Trip")}>
             {personEntity.map((option) => (
               <Option key={option.value} value={option.value}>
                 {t(option.label)}

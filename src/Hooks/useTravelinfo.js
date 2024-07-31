@@ -50,11 +50,11 @@ const useTravelInfo = (form) => {
  
 
   const handleRadioChange = (e) => {
-    setShowAdditionalInputs(e.target.value === "yes");
+    setShowAdditionalInputs(e.target.value === "yeshandleRadioChange");
   };
 
   const handleTelecodeRadioChange = (e) => {
-    setShowTelecodeInputs(e.target.value === "yes");
+    setShowTelecodeInputs(e.target.value === "yeshandleTelecodeRadioChange");
   };
 
   const addInput = () => {
@@ -136,14 +136,14 @@ const useTravelInfo = (form) => {
   
 
   const handleRadioChangeInfo2 = (e) => {
-    setShowAdditionalInputsInfo2(e.target.value === "yes");
+    setShowAdditionalInputsInfo2(e.target.value === "yeshandleRadioChangeInfo2");
   };
   const handleRadioChangeFurtherInputInfo2 = (e) => {
     setShowAdditionalInputsFurtherMoreInfo2(e.target.value === "yesFurtherMore");
   };
 
   const handleTelecodeRadioChangeInfo2 = (e) => {
-    setShowTelecodeInputsInfo2(e.target.value === "yes");
+    setShowTelecodeInputsInfo2(e.target.value === "yeshandleTelecodeRadioChangeInfo2");
   };
 
   const addInputInfo2 = () => {

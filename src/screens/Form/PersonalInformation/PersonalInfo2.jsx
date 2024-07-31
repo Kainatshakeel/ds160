@@ -1,7 +1,6 @@
 import React from "react";
-import { Button, Checkbox, Form, Input, Radio, Select } from "antd";
+import { Button, Form, Input, Select } from "antd";
 import { useTranslation } from "react-i18next";
-import { PlusOutlined, MinusOutlined } from "@ant-design/icons";
 import "../Stepper.scss";
 import { countries } from "../../../assets/StaticData";
 import usePersonalInformation from "../../../Hooks/usepersonalInformation2";
@@ -15,21 +14,9 @@ const PersonalInfo2 = ({ form }) => {
     isDisabledInfo2,
     isDisabledStateInfo2,
     isDisabledIdNumberInfo2,
-    showAdditionalInputsInfo2,
-    additionalInputsInfo2,
-    showTelecodeInputsInfo2,
-    telecodeInputsInfo2,
-    handleCheckboxChangeInfo2,
-    handleCheckboxChangeStateInfo2,
-    handleCheckboxChangeIdNumberInfo2,
-    handleRadioChangeInfo2,
-    handleTelecodeRadioChangeInfo2,
-    addInputInfo2,
-    removeInputInfo2,
-    addTelecodeInputInfo2,
-    removeTelecodeInputInfo2,
-    showAdditionalInputsFurtherMoreInfo2,
-    handleRadioChangeFurtherInputInfo2,
+    handleDisableInfo2Click,
+    handleDisableStateInfo2Click,
+    handleDisableIdNumberInfo2Click,
   } = usePersonalInformation(form);
 
   return (
@@ -38,12 +25,12 @@ const PersonalInfo2 = ({ form }) => {
         <div style={{ width: "50%" }}>
           <Form.Item
             label={t("Country/Region of Origin (Nationality)")}
-            name="countryRegion"
+            name="countryRegionByNationality"
             rules={[
               { required: true, message: t("Country/Region is required") },
             ]}
           >
-            <Select placeholder={t("-SELECT ONE-")}>
+            <Select placeholder={t("Select Country/Region of Origin (Nationality)")}>
               {countries.map((country) => (
                 <Option key={country.value} value={country.value}>
                   {country.label}
@@ -53,71 +40,103 @@ const PersonalInfo2 = ({ form }) => {
           </Form.Item>
         </div>
 
-        <div style={{ display: "block", width: "50%" }}>
+        <div style={{ display: "flex",gap:"10px", width: "50%" }}>
           <Form.Item
             label={t("National Identification Number")}
             name="nationalnumber"
             rules={[
               {
-                required: true,
+                 required: !isDisabledInfo2,
                 message: t("National Identification Number is required"),
               },
             ]}
           >
-            <Input disabled={isDisabledInfo2} style={{ width: "100%" }} />
+            <Input disabled={isDisabledInfo2} 
+            placeholder="Enter National Identification Number"
+            style={{width: "100%" ,
+              backgroundColor: isDisabledInfo2 ? "#d9d9d9" : "white",
+            }} />
           </Form.Item>
-          <Checkbox
-            className="check-box"
-            checked={isDisabledInfo2}
-            onChange={handleCheckboxChangeInfo2}
+          <Button
+            className="disable-button"
+            type="primary"
+            onClick={handleDisableInfo2Click}
+            style={{
+              backgroundColor: isDisabledInfo2 ? "#f5222d" : "#1890ff",
+              borderColor: isDisabledInfo2 ? "#f5222d" : "#1890ff",
+              marginBottom: "30px",marginTop:"30px", height:"40px"
+            }}
           >
-            {t("Does Not Apply")}
-          </Checkbox>
+            {isDisabledInfo2 ? t("Enable") : t("Disable")}
+          </Button>
         </div>
       </div>
 
       <div className="form-row">
-        <div className="form-row" style={{ display: "block", width: "50%" }}>
+        <div className="form-row" style={{ display: "flex", width: "50%" }}>
           <Form.Item
             label={t("State/U.S. Social Security Number")}
-            name="stateProvince"
+            name="State/U.S.SocialSecurityNumber"
+            rules={[
+              {
+                required: !isDisabledStateInfo2,
+                message: t("U.S. Taxpayer ID Number is required"),
+              },
+            ]}
           >
             <Input
-              placeholder={t("State/Province")}
+              placeholder={t(" Enter State/U.S. Social Security Number")}
               disabled={isDisabledStateInfo2}
-            />
+              style={{width: "100%" ,
+              backgroundColor: isDisabledStateInfo2 ? "#d9d9d9" : "white",
+            }} />
           </Form.Item>
-          <Checkbox
-            className="check-box"
-            checked={isDisabledStateInfo2}
-            onChange={handleCheckboxChangeStateInfo2}
+          <Button
+            className="disable-button"
+            type="primary"
+            onClick={handleDisableStateInfo2Click}
+            style={{
+              backgroundColor: isDisabledStateInfo2 ? "#f5222d" : "#1890ff",
+              borderColor: isDisabledStateInfo2 ? "#f5222d" : "#1890ff",
+              marginBottom: "30px",marginTop:"30px", height:"40px"
+            }}
           >
-            {t("Does Not Apply")}
-          </Checkbox>
+            {isDisabledStateInfo2 ? t("Enable") : t("Disable ")}
+          </Button>
         </div>
-        <div className="form-row" style={{ display: "block", width: "50%" }}>
+        <div
+          className="form-row"
+          style={{ display: "flex", width: "50%" }}
+        >
           <Form.Item
             label={t("U.S. Taxpayer ID Number")}
             name="usTaxPayerIdNumber"
             rules={[
               {
-                required: true,
+                required: !isDisabledIdNumberInfo2,
                 message: t("U.S. Taxpayer ID Number is required"),
               },
             ]}
           >
             <Input
               disabled={isDisabledIdNumberInfo2}
-              placeholder={t("U.S. Taxpayer ID Number")}
-            />
+              placeholder={t(" Enter U.S. Taxpayer ID Number")}
+              style={{width: "100%" ,
+              backgroundColor: isDisabledIdNumberInfo2 ? "#d9d9d9" : "white",
+            }} />
           </Form.Item>
-          <Checkbox
-            className="check-box"
-            checked={isDisabledIdNumberInfo2}
-            onChange={handleCheckboxChangeIdNumberInfo2}
+          <Button
+            className="disable-button"
+            type="primary"
+            onClick={handleDisableIdNumberInfo2Click}
+            style={{
+              backgroundColor: isDisabledIdNumberInfo2 ? "#f5222d" : "#1890ff",
+              borderColor: isDisabledIdNumberInfo2 ? "#f5222d" : "#1890ff",
+              marginBottom: "30px",marginTop:"30px", height:"40px"
+            }}
           >
-            {t("Does Not Apply")}
-          </Checkbox>
+            {isDisabledIdNumberInfo2 ? t("Enable ") : t("Disable ")}
+          </Button>
         </div>
       </div>
     </>

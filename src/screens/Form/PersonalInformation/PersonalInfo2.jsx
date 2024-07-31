@@ -30,7 +30,7 @@ const PersonalInfo2 = ({ form }) => {
               { required: true, message: t("Country/Region is required") },
             ]}
           >
-            <Select placeholder={t("Select Country/Region of Origin (Nationality)")}>
+            <Select placeholder={t("Select Country/Region of Origin (Nationality)")} style={{height:"40px"}}>
               {countries.map((country) => (
                 <Option key={country.value} value={country.value}>
                   {country.label}

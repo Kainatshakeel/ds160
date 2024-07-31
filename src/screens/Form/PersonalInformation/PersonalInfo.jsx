@@ -89,7 +89,7 @@ const PersonalInfo = ({ form }) => {
           name="sex"
           rules={[{ required: true, message: t("Sex is required") }]}
         >
-          <Select placeholder={t("Select Male/Female")}>
+          <Select placeholder={t("Select Male/Female")} style={{height:"40px"}}>
             {sexOptions.map((option) => (
               <Option key={option.value} value={option.value}>
                 {option.label}
@@ -102,7 +102,7 @@ const PersonalInfo = ({ form }) => {
           name="maritalStatus"
           rules={[{ required: true, message: t("Marital Status is required") }]}
         >
-          <Select placeholder={t("Select Marital Status")}>
+          <Select placeholder={t("Select Marital Status")} style={{height:"40px"}}>
             {maritalStatusOptions.map((option) => (
               <Option key={option.value} value={option.value}>
                 {option.label}

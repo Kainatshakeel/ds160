@@ -8,7 +8,8 @@ import { useDispatch, useSelector } from 'react-redux';
 import { saveFormData } from "../../redux/formSlice/FormSlice"; 
 import PersonalInfo from "./PersonalInformation/PersonalInfo";
 import Travel from "./Travel/Travel";
-import PrevioususTravel from "./PreviousUsTravel/PrevioususTravel";
+import PreviousUSTravel from "./PreviousUsTravel/PrevioususTravel"; // Correct case
+
 import AddressAndPhone from "./AddressAndPhone/AddressAndPhone";
 import Passport from "./Passport/Passport";
 import USContact from "./USConatct/USContact";
@@ -25,6 +26,7 @@ const Stepper = () => {
   const dispatch = useDispatch();
   const formData = useSelector((state) => state.form.formData);
   const { t } = useTranslation();
+  const [radioState, setRadioState] = useState({});
 
   useEffect(() => {
     form.setFieldsValue(formData);
@@ -32,52 +34,42 @@ const Stepper = () => {
 
   const steps = [
     {
-      // title: t("Personal Information"),
       title: t("Step 1"),
       content: <PersonalInfo form={form} />,
     },
     {
-      // title: t("Travel Companions"),
       title: t("Step 2"),
       content: <TravelInfo form={form} />,
     },
     {
-      // title: t("Travel"),
       title: t("Step 3"),
       content: <Travel form={form} />,
     },
     {
-      // title: t("Previous US Travel"),
       title: t("Step 4"),
-      content: <PrevioususTravel form={form} />,
+      content: <PreviousUSTravel radioState={radioState} setRadioState={setRadioState} />,
     },
     {
-      // title: t("Address and Phone"),
       title: t("Step 5"),
-      content: <AddressAndPhone form={form} />,
+      content: <AddressAndPhone radioState={radioState} />,
     },
     {
-      // title: t("Passport"),
       title: t("Step 6"),
       content: <Passport form={form} />,
     },
     {
-      // title: t("US Contact"),
       title: t("Step 7"),
       content: <USContact form={form} />,
     },
     {
-      // title: t("Family"),
       title: t("Step 8"),
       content: <Family form={form} />,
     },
     {
-      // title: t(" Work/Education/Training"),
       title: t("Step 9"),
       content: <WorkEducationTraining form={form} />,
     },
     {
-      // title: t("Security And Backround"),
       title: t("Step 10"),
       content: <SecurityAndBackground form={form} />,
     },

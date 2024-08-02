@@ -1,176 +1,137 @@
 import React from 'react';
-import { Form, Input, Select, Checkbox, DatePicker, Typography, Radio, Button } from 'antd';
+import { Form, Input, Select, Checkbox, DatePicker, Typography } from 'antd';
 import moment from 'moment';
-import usePassportForm from '../../../Hooks/usePassportForm';
-import "../Stepper.scss";
 
 const { Option } = Select;
 const { Title } = Typography;
-const { TextArea } = Input;
 
-const PassportInformationForm = () => {
+const PassportInformationForm = ({ inputData }) => {
   const [form] = Form.useForm();
-  const {
-    passportType, setPassportType,
-    passportNumber, setPassportNumber,
-    isDoesNotApply, setIsDoesNotApply,
-    country, setCountry,
-    city, setCity,
-    state, setState,
-    region, setRegion,
-    issuanceDate, setIssuanceDate,
-    expirationDate, setExpirationDate,
-    noExpiration, setNoExpiration,
-    lostPassport, handleLostPassportChange,
-    lostPassportDetails, handleLostPassportDetailsChange,
-    addLostPassportDetail, removeLostPassportDetail
-  } = usePassportForm(form);
-
-  const handleDateChange = (setter) => (date) => {
-    if (date && date.isValid()) {
-      setter(moment(date));
-    } else {
-      setter(null);
-    }
-  };
-
-  const handleNoExpirationChange = (e) => {
-    const checked = e.target.checked;
-    setNoExpiration(checked);
-    if (checked) {
-      setExpirationDate(null);
-    }
-  };
 
   return (
     <Form layout="vertical" form={form}>
       <Form.Item label="Passport/Travel Document Type">
-        <Select 
-          placeholder="-SELECT ONE-" 
-          value={passportType} 
-          onChange={setPassportType}
-        >
+        <Select placeholder="-SELECT ONE-" defaultValue="">
           <Option value="passport">Passport</Option>
           <Option value="travelDocument">Travel Document</Option>
         </Select>
       </Form.Item>
-
       <Form.Item label="Passport/Travel Document Number">
-        <Input 
-          value={passportNumber} 
-          onChange={e => setPassportNumber(e.target.value)}
-          disabled={isDoesNotApply}
-        />
-        <Checkbox checked={isDoesNotApply} onChange={e => setIsDoesNotApply(e.target.checked)}>Does Not Apply</Checkbox>
+        <Input disabled={false} />
+        <Checkbox>Does Not Apply</Checkbox>
       </Form.Item>
-
       <Form.Item label="Country/Authority that Issued Passport/Travel Document">
-        <Select 
-          value={country} 
-          onChange={setCountry}
-        >
+        <Select defaultValue="">
           <Option value="PAKISTAN">Pakistan</Option>
           <Option value="OTHER">Other</Option>
         </Select>
       </Form.Item>
-
       <Form.Item label="Where was the Passport/Travel Document Issued?">
         <Title level={5} style={{ marginTop: '20px' }}>City</Title>
         <Form.Item style={{ marginBottom: 0 }}>
-          <Input 
-            value={city} 
-            onChange={e => setCity(e.target.value)}
-          />
+          <Input />
         </Form.Item>
         <Title level={5} style={{ marginTop: '20px' }}>State/Province *If shown on passport</Title>
         <Form.Item style={{ marginBottom: 0 }}>
-          <Input 
-            value={state} 
-            onChange={e => setState(e.target.value)}
-          />
+          <Input />
         </Form.Item>
         <Title level={5} style={{ marginTop: '20px' }}>Country/Region</Title>
         <Form.Item style={{ marginBottom: 0 }}>
-          <Select 
-            value={region} 
-            onChange={setRegion}
-          >
+          <Select defaultValue="">
             <Option value="PAKISTAN">Pakistan</Option>
             <Option value="OTHER">Other</Option>
           </Select>
         </Form.Item>
       </Form.Item>
-
       <Form.Item label="Issuance Date">
-        <DatePicker
-          format="DD-MMM-YYYY"
-          value={issuanceDate ? moment(issuanceDate) : null}
-          onChange={handleDateChange(setIssuanceDate)}
-        />
+        <DatePicker format="DD-MMM-YYYY" />
       </Form.Item>
-
       <Form.Item label="Expiration Date">
-        <DatePicker
-          format="DD-MMM-YYYY"
-          value={expirationDate ? moment(expirationDate) : null}
-          onChange={handleDateChange(setExpirationDate)}
-          disabled={noExpiration}
-        />
-        <Checkbox style={{ marginTop: '10px' }} checked={noExpiration} onChange={handleNoExpirationChange}>No Expiration</Checkbox>
+        <DatePicker format="DD-MMM-YYYY" disabled={false} />
+        <Checkbox style={{ marginTop: '10px' }}>No Expiration</Checkbox>
       </Form.Item>
-
-      <Title level={4} style={{ marginTop: '40px' }}>Q: Have you ever lost a passport or had one stolen?</Title>
-      <Form.Item>
-        <Radio.Group onChange={handleLostPassportChange} value={lostPassport}>
-          <Radio value="yes">Yes</Radio>
-          <Radio value="no">No</Radio>
-        </Radio.Group>
-      </Form.Item>
-
-      {lostPassport === 'yes' && lostPassportDetails.map(detail => (
-        <div key={detail.id}>
-          <Title level={5} style={{ marginTop: '20px' }}>Provide the following information:</Title>
-          <Form.Item label="Passport/Travel Document Number">
-            <Input 
-              value={detail.number} 
-              onChange={e => handleLostPassportDetailsChange(detail.id, 'number', e.target.value)} 
-              disabled={detail.doNotKnow}
-            />
-            <Checkbox 
-              style={{ marginTop: '10px' }} 
-              checked={detail.doNotKnow} 
-              onChange={e => handleLostPassportDetailsChange(detail.id, 'doNotKnow', e.target.checked)}
-            >
-              Do Not Know
-            </Checkbox>
+      
+      <div>
+        <h2 style={{ textAlign: 'left' }}>Address and Phone Information</h2>
+        <Form layout="vertical">
+          <Form.Item label="Street Address (Line 1)">
+            <Input value={inputData.home_street1} />
           </Form.Item>
-
-          <Form.Item label="Country/Authority that Issued Passport/Travel Document">
-            <Select 
-              value={detail.country} 
-              onChange={value => handleLostPassportDetailsChange(detail.id, 'country', value)} 
-            >
-              <Option value="PAKISTAN">Pakistan</Option>
-              <Option value="OTHER">Other</Option>
+          <Form.Item label="Street Address (Line 2) *Optional">
+            <Input value={inputData.home_street2} />
+          </Form.Item>
+          <Form.Item label="City">
+            <Input value={inputData.home_city} />
+          </Form.Item>
+          <Form.Item label="State/Province">
+            <Input value={inputData.home_state} />
+            <Checkbox>Does Not Apply</Checkbox>
+          </Form.Item>
+          <Form.Item label="Postal Zone/ZIP Code">
+            <Input value={inputData.home_postal} />
+            <Checkbox>Does Not Apply</Checkbox>
+          </Form.Item>
+          <Form.Item label="Country/Region">
+            <Select placeholder="-SELECT ONE-" value={inputData.home_country}>
+              <Option value="usa">USA</Option>
+              <Option value="canada">Canada</Option>
             </Select>
           </Form.Item>
+        </Form>
 
-          <Form.Item label="Explain">
-            <TextArea 
-              rows={4} 
-              value={detail.explanation} 
-              onChange={e => handleLostPassportDetailsChange(detail.id, 'explanation', e.target.value)} 
-            />
-          </Form.Item>
+        <h2 style={{ textAlign: 'left' }}>Mailing Address</h2>
+        <Form layout="vertical">
+          {inputData.mail_same === "no" && (
+            <>
+              <Form.Item label="Street Address (Line 1)">
+                <Input value={inputData.mail_street1} />
+              </Form.Item>
+              <Form.Item label="Street Address (Line 2) *Optional">
+                <Input value={inputData.mail_street2} />
+              </Form.Item>
+              <Form.Item label="City">
+                <Input value={inputData.mail_city} />
+              </Form.Item>
+              <Form.Item label="State/Province">
+                <Input value={inputData.mail_state} />
+                <Checkbox>Does Not Apply</Checkbox>
+              </Form.Item>
+              <Form.Item label="Postal Zone/ZIP Code">
+                <Input value={inputData.mail_postal} />
+                <Checkbox>Does Not Apply</Checkbox>
+              </Form.Item>
+              <Form.Item label="Country/Region">
+                <Select placeholder="-SELECT ONE-" value={inputData.mail_country}>
+                  <Option value="usa">USA</Option>
+                  <Option value="canada">Canada</Option>
+                </Select>
+              </Form.Item>
+            </>
+          )}
+        </Form>
 
-          <Form.Item>
-            <Button type="link" onClick={() => addLostPassportDetail()}>+ Add Another</Button>
-            {lostPassportDetails.length > 1 && (
-              <Button type="link" onClick={() => removeLostPassportDetail(detail.id)}>- Remove</Button>
-            )}
+        <h2 style={{ textAlign: 'left' }}>Phone</h2>
+        <Form layout="vertical">
+          <Form.Item label="Primary Phone Number">
+            <Input value={inputData.primary_phone} />
           </Form.Item>
-        </div>
-      ))}
+          <Form.Item label="Secondary Phone Number">
+            <Input value={inputData.secondary_phone} />
+            <Checkbox>Does Not Apply</Checkbox>
+          </Form.Item>
+          <Form.Item label="Work Phone Number">
+            <Input value={inputData.work_phone} />
+            <Checkbox>Does Not Apply</Checkbox>
+          </Form.Item>
+        </Form>
+
+        <h2 style={{ textAlign: 'left' }}>Email Address</h2>
+        <Form layout="vertical">
+          <Form.Item label="Email Address">
+            <Input value={inputData.email} />
+          </Form.Item>
+        </Form>
+      </div>
     </Form>
   );
 };

@@ -79,8 +79,8 @@ const TravelInfo = ({ form }) => {
             ]}
           >
             <Radio.Group
-              onChange={handleRadioChange}
-              value={showAdditionalInputs ? "yeshandleRadioChange" : "nohandleRadioChange"}
+              // onChange={handleRadioChange}
+              // value={showAdditionalInputs ? "yeshandleRadioChange" : "nohandleRadioChange"}
             >
               <Radio value="yeshandleRadioChange">{t("Yes")}</Radio>
               <Radio value="nohandleRadioChange">{t("No")}</Radio>
@@ -88,7 +88,7 @@ const TravelInfo = ({ form }) => {
           </Form.Item>
         </div>
       </div>
-      {showAdditionalInputs &&
+      {/* {showAdditionalInputs &&
         additionalInputs.map((input, index) => (
           <div className="additional-input-row" key={input.id}>
             <div className="form-row">
@@ -138,7 +138,7 @@ const TravelInfo = ({ form }) => {
               </div>
             )}
           </div>
-        ))}
+        ))} */}
 
       <div className="qna-section">
         <div className="question">
@@ -158,8 +158,8 @@ const TravelInfo = ({ form }) => {
             ]}
           >
             <Radio.Group
-              onChange={handleTelecodeRadioChange}
-              value={showTelecodeInputs ? "yeshandleTelecodeRadioChange" : "nohandleTelecodeRadioChange"}
+              // onChange={handleTelecodeRadioChange}
+              // value={showTelecodeInputs ? "yeshandleTelecodeRadioChange" : "nohandleTelecodeRadioChange"}
             >
               <Radio value="yeshandleTelecodeRadioChange">{t("Yes")}</Radio>
               <Radio value="nohandleTelecodeRadioChange">{t("No")}</Radio>
@@ -245,8 +245,8 @@ const TravelInfo = ({ form }) => {
             ]}
           >
             <Radio.Group
-              onChange={handleRadioChangeInfo2}
-              value={showAdditionalInputsInfo2 ? "yeshandleRadioChangeInfo2" : "nohandleRadioChangeInfo2"}
+              // onChange={handleRadioChangeInfo2}
+              // value={showAdditionalInputsInfo2 ? "yeshandleRadioChangeInfo2" : "nohandleRadioChangeInfo2"}
             >
               <Radio value="yeshandleRadioChangeInfo2">{t("Yes")}</Radio>
               <Radio value="nohandleRadioChangeInfo2">{t("No")}</Radio>
@@ -289,8 +289,8 @@ const TravelInfo = ({ form }) => {
                     ]}
                   >
                     <Radio.Group
-                      onChange={handleRadioChangeFurtherInputInfo2}
-                      value={showAdditionalInputsFurtherMoreInfo2 ? "yes" : "no"}
+                      // onChange={handleRadioChangeFurtherInputInfo2}
+                      // value={showAdditionalInputsFurtherMoreInfo2 ? "yes" : "no"}
                     >
                       <Radio value="yesFurtherMore">{t("Yes")}</Radio>
                       <Radio value="noFurtherMore">{t("No")}</Radio>
@@ -356,8 +356,8 @@ const TravelInfo = ({ form }) => {
             ]}
           >
             <Radio.Group
-              onChange={handleTelecodeRadioChangeInfo2}
-              value={showTelecodeInputsInfo2 ? "yeshandleTelecodeRadioChangeInfo2" : "nohandleTelecodeRadioChangeInfo2"}
+              // onChange={handleTelecodeRadioChangeInfo2}
+              // value={showTelecodeInputsInfo2 ? "yeshandleTelecodeRadioChangeInfo2" : "nohandleTelecodeRadioChangeInfo2"}
             >
               <Radio value="yeshandleTelecodeRadioChangeInfo2">{t("Yes")}</Radio>
               <Radio value="nohandleTelecodeRadioChangeInfo2">{t("No")}</Radio>
@@ -432,8 +432,8 @@ const TravelInfo = ({ form }) => {
             ]}
           >
             <Radio.Group
-              onChange={handleRadioChangeTravel}
-              value={showAdditionalInputsTravel ? "yesTravel" : "noTravel"}
+              // onChange={handleRadioChangeTravel}
+              // value={showAdditionalInputsTravel ? "yesTravel" : "noTravel"}
             >
               <Radio value="yesTravel">{t("Yes")}</Radio>
               <Radio value="noTravel">{t("No")}</Radio>

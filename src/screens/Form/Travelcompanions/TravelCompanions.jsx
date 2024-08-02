@@ -34,8 +34,8 @@ const TravelCompanions = ({ form }) => {
             ]}
           >
             <Radio.Group
-              onChange={handlePrimaryRadioChange}
-              value={showAdditionalInputs ? "yes" : "no"}
+              // onChange={handlePrimaryRadioChange}
+              // value={showAdditionalInputs ? "yes" : "no"}
             >
               <Radio value="yes">Yes</Radio>
               <Radio value="no">No</Radio>

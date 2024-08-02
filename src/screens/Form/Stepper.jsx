@@ -32,43 +32,53 @@ const Stepper = () => {
 
   const steps = [
     {
-      title: t("Personal Information"),
+      // title: t("Personal Information"),
+      title: t("Step 1"),
       content: <PersonalInfo form={form} />,
     },
     {
-      title: t("Travel Companions"),
+      // title: t("Travel Companions"),
+      title: t("Step 2"),
       content: <TravelInfo form={form} />,
     },
     {
-      title: t("Travel"),
+      // title: t("Travel"),
+      title: t("Step 3"),
       content: <Travel form={form} />,
     },
     {
-      title: t("Previous US Travel"),
+      // title: t("Previous US Travel"),
+      title: t("Step 4"),
       content: <PrevioususTravel form={form} />,
     },
     {
-      title: t("Address and Phone"),
+      // title: t("Address and Phone"),
+      title: t("Step 5"),
       content: <AddressAndPhone form={form} />,
     },
     {
-      title: t("Passport"),
+      // title: t("Passport"),
+      title: t("Step 6"),
       content: <Passport form={form} />,
     },
     {
-      title: t("US Contact"),
+      // title: t("US Contact"),
+      title: t("Step 7"),
       content: <USContact form={form} />,
     },
     {
-      title: t("Family"),
+      // title: t("Family"),
+      title: t("Step 8"),
       content: <Family form={form} />,
     },
     {
-      title: t(" Work/Education/Training"),
+      // title: t(" Work/Education/Training"),
+      title: t("Step 9"),
       content: <WorkEducationTraining form={form} />,
     },
     {
-      title: t("Security And Backround"),
+      // title: t("Security And Backround"),
+      title: t("Step 10"),
       content: <SecurityAndBackground form={form} />,
     },
   ];

@@ -9,12 +9,12 @@ import { useTranslation } from "react-i18next";
 
 const { Option } = Select;
 
-const TravelNew = ({ setRadioState, radioState }) => {
+const TravelNew = ({ setRadioStateTravel, radioStateTravel }) => {
   const { t } = useTranslation();
   
 
   const handleRadioChange = (e, field) => {
-    setRadioState((prevState) => ({ ...prevState, [field]: e.target.value }));
+    setRadioStateTravel((prevState) => ({ ...prevState, [field]: e.target.value }));
   };
 
 
@@ -29,8 +29,8 @@ const TravelNew = ({ setRadioState, radioState }) => {
           <span className="question" style={{ margin: "0 5px 20px 0" }}>
             {t("A")}:
           </span>
-          <Form.Item name="been_in_us" rules={[{ required: true, message: "Please select an option" }]}>
-              <Radio.Group onChange={(e) => setRadioState((prevState) => ({ ...prevState, telecodesurnames: e.target.value }))}>
+          <Form.Item name="telecodesurnames" rules={[{ required: true, message: "Please select an option" }]}>
+              <Radio.Group onChange={(e) => setRadioStateTravel((prevState) => ({ ...prevState, telecodesurnames: e.target.value }))}>
                 <Radio value="yes">Yes</Radio>
                 <Radio value="no">No</Radio>
               </Radio.Group>
@@ -49,8 +49,8 @@ const TravelNew = ({ setRadioState, radioState }) => {
           <span className="question" style={{ margin: "0 5px 20px 0" }}>
             {t("A")}:
           </span>
-          <Form.Item name="drivers_license" rules={[{ required: true, message: "Please select an option" }]}>
-              <Radio.Group onChange={(e) => setRadioState((prevState) => ({ ...prevState, issuedUSVisa: e.target.value }))}>
+          <Form.Item name="Telecoderepresents" rules={[{ required: true, message: "Please select an option" }]}>
+              <Radio.Group onChange={(e) => setRadioStateTravel((prevState) => ({ ...prevState, Telecoderepresents: e.target.value }))}>
                 <Radio value="yes">Yes</Radio>
                 <Radio value="no">No</Radio>
               </Radio.Group>
@@ -70,8 +70,8 @@ const TravelNew = ({ setRadioState, radioState }) => {
           <span className="question" style={{ margin: "0 5px 20px 0" }}>
             {t("A")}:
           </span>
-          <Form.Item name="issued_us_visa" rules={[{ required: true, message: "Please select an option" }]}>
-              <Radio.Group onChange={(e) => setRadioState((prevState) => ({ ...prevState, passportNumber: e.target.value }))}>
+          <Form.Item name="passportNumber" rules={[{ required: true, message: "Please select an option" }]}>
+              <Radio.Group onChange={(e) => setRadioStateTravel((prevState) => ({ ...prevState, passportNumber: e.target.value }))}>
                 <Radio value="yes">Yes</Radio>
                 <Radio value="no">No</Radio>
               </Radio.Group>
@@ -91,8 +91,8 @@ const TravelNew = ({ setRadioState, radioState }) => {
           <span className="question" style={{ margin: "0 5px 20px 0" }}>
             {t("A")}:
           </span>
-          <Form.Item name="visa_lost_stolen" rules={[{ required: true, message: "Please select an option" }]}>
-              <Radio.Group onChange={(e) => setRadioState((prevState) => ({ ...prevState, permanentResident: e.target.value }))}>
+          <Form.Item name="permanentResident" rules={[{ required: true, message: "Please select an option" }]}>
+              <Radio.Group onChange={(e) => setRadioStateTravel((prevState) => ({ ...prevState, permanentResident: e.target.value }))}>
                 <Radio value="yes">Yes</Radio>
                 <Radio value="no">No</Radio>
               </Radio.Group>
@@ -108,8 +108,8 @@ const TravelNew = ({ setRadioState, radioState }) => {
           <span className="question" style={{ margin: "0 5px 20px 0" }}>
           {t("A")}:
           </span>
-          <Form.Item name="visa_cancelled_revoked" rules={[{ required: true, message: "Please select an option" }]}>
-              <Radio.Group onChange={(e) => setRadioState((prevState) => ({ ...prevState, specificTravel: e.target.value }))}>
+          <Form.Item name="specificTravel" rules={[{ required: true, message: "Please select an option" }]}>
+              <Radio.Group onChange={(e) => setRadioStateTravel((prevState) => ({ ...prevState, specificTravel: e.target.value }))}>
                 <Radio value="yes">Yes</Radio>
                 <Radio value="no">No</Radio>
               </Radio.Group>
@@ -137,7 +137,7 @@ const TravelNew = ({ setRadioState, radioState }) => {
           <Form.Item name="us_permanent_resident" rules={[{ required: true, message: "Please select an option" }]}>
             <Radio.Group
               onChange={(e) => handleRadioChange(e, "permanentResident")}
-              value={radioState.permanentResident}
+              value={radioStateTravel.permanentResident}
             >
               <Radio value="yes">Yes</Radio>
               <Radio value="no">No</Radio>
@@ -157,7 +157,7 @@ const TravelNew = ({ setRadioState, radioState }) => {
           </span>
           <Form.Item name="refused_visa" rules={[{ required: true, message: "Please select an option" }]}>
             <Radio.Group
-             onChange={(e) => setRadioState((prevState) => ({ ...prevState, travelWithPerson: e.target.value }))}
+             onChange={(e) => setRadioStateTravel((prevState) => ({ ...prevState, travelWithPerson: e.target.value }))}
             >
               <Radio value="yes">Yes</Radio>
               <Radio value="no">No</Radio>

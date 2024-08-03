@@ -28,6 +28,7 @@ const Stepper = () => {
   const formData = useSelector((state) => state.form.formData);
   const { t } = useTranslation();
   const [radioState, setRadioState] = useState({});
+  const [radioStateTravel, setRadioStateTravel] = useState({});
 
   useEffect(() => {
     form.setFieldsValue(formData);
@@ -35,7 +36,7 @@ const Stepper = () => {
 
   const steps = [
     {
-      title: t("Step 1"),
+      title: t("Step "),
       content: <PersonalInfo form={form} />,
     },
     // {
@@ -43,12 +44,12 @@ const Stepper = () => {
     //   content: <TravelInfo form={form} />,
     // },
     {
-      title: t("Step 2"),
-      content: <TravelNew form={form} radioState={radioState} setRadioState={setRadioState} />,
+      title: t("Step "),
+      content: <TravelNew form={form} radioStateTravel={radioStateTravel} setRadioStateTravel={setRadioStateTravel} />,
     },
     {
-      title: t("Step 3"),
-      content: <TravelCompanionsNew form={form} radioState={radioState} />,
+      title: t("Step "),
+      content: <TravelCompanionsNew form={form} radioStateTravel={radioStateTravel} />,
     },
 
     // {
@@ -56,31 +57,31 @@ const Stepper = () => {
     //   content: <Travel form={form} />,
     // },
     {
-      title: t("Step 4"),
+      title: t("Step "),
       content: <PreviousUSTravel radioState={radioState} setRadioState={setRadioState} />,
     },
     {
-      title: t("Step 5"),
+      title: t("Step "),
       content: <AddressAndPhone radioState={radioState} />,
     },
     {
-      title: t("Step 6"),
+      title: t("Step "),
       content: <Passport inputData={formData} />,
     },
     {
-      title: t("Step 7"),
+      title: t("Step "),
       content: <USContact form={form} />,
     },
     {
-      title: t("Step 8"),
+      title: t("Step "),
       content: <Family form={form} />,
     },
     {
-      title: t("Step 9"),
+      title: t("Step "),
       content: <WorkEducationTraining form={form} />,
     },
     {
-      title: t("Step 10"),
+      title: t("Step "),
       content: <SecurityAndBackground form={form} />,
     },
   ];

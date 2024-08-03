@@ -1,5 +1,5 @@
-import React from 'react';
-import { Form, Input, Select, Checkbox, DatePicker, Typography } from 'antd';
+import React, { useState } from 'react';
+import { Form, Input, Select, Button, DatePicker, Typography } from 'antd';
 import moment from 'moment';
 
 const { Option } = Select;
@@ -7,6 +7,28 @@ const { Title } = Typography;
 
 const PassportInformationForm = ({ inputData }) => {
   const [form] = Form.useForm();
+  const [disabledInputs, setDisabledInputs] = useState({});
+
+  const toggleDisabled = (fieldName) => {
+    setDisabledInputs({
+      ...disabledInputs,
+      [fieldName]: !disabledInputs[fieldName],
+    });
+  };
+
+  const disabledButtonStyle = {
+    backgroundColor: 'red',
+    borderColor: 'red',
+    color: 'white',
+    height: '40px',
+    width: '80px',
+  };
+
+  const buttonStyle = {
+    marginLeft: '10px',
+    height: '40px',
+    width: '80px',
+  };
 
   return (
     <Form layout="vertical" form={form}>
@@ -17,8 +39,25 @@ const PassportInformationForm = ({ inputData }) => {
         </Select>
       </Form.Item>
       <Form.Item label="Passport/Travel Document Number">
-        <Input disabled={false} />
-        <Checkbox>Does Not Apply</Checkbox>
+        <div style={{ display: 'flex', alignItems: 'center' }}>
+          <Input
+            disabled={disabledInputs.passportNumber}
+            style={{
+              flex: 1,
+              backgroundColor: disabledInputs.passportNumber ? '#e6e6e6' : 'white',
+            }}
+          />
+          <Button
+            type="primary"
+            style={{
+              ...buttonStyle,
+              ...(disabledInputs.passportNumber ? disabledButtonStyle : {}),
+            }}
+            onClick={() => toggleDisabled('passportNumber')}
+          >
+            {disabledInputs.passportNumber ? 'Enable' : 'Disable'}
+          </Button>
+        </div>
       </Form.Item>
       <Form.Item label="Country/Authority that Issued Passport/Travel Document">
         <Select defaultValue="">
@@ -47,61 +86,157 @@ const PassportInformationForm = ({ inputData }) => {
         <DatePicker format="DD-MMM-YYYY" />
       </Form.Item>
       <Form.Item label="Expiration Date">
-        <DatePicker format="DD-MMM-YYYY" disabled={false} />
-        <Checkbox style={{ marginTop: '10px' }}>No Expiration</Checkbox>
+        <div style={{ display: 'flex', alignItems: 'center' }}>
+          <DatePicker
+            format="DD-MMM-YYYY"
+            disabled={disabledInputs.expirationDate}
+            style={{
+              flex: 1,
+              backgroundColor: disabledInputs.expirationDate ? '#e6e6e6' : 'white',
+            }}
+          />
+          <Button
+            type="primary"
+            style={{
+              ...buttonStyle,
+              ...(disabledInputs.expirationDate ? disabledButtonStyle : {}),
+            }}
+            onClick={() => toggleDisabled('expirationDate')}
+          >
+            {disabledInputs.expirationDate ? 'Enable' : 'Disable'}
+          </Button>
+        </div>
       </Form.Item>
-      
+
       <div>
-        <h2 style={{ textAlign: 'left' }}>Address and Phone Information</h2>
         <Form layout="vertical">
           <Form.Item label="Street Address (Line 1)">
-            <Input value={inputData.home_street1} />
+            <Input value={inputData.home_street1} disabled={disabledInputs.home_street1} />
           </Form.Item>
           <Form.Item label="Street Address (Line 2) *Optional">
-            <Input value={inputData.home_street2} />
+            <Input value={inputData.home_street2} disabled={disabledInputs.home_street2} />
           </Form.Item>
           <Form.Item label="City">
-            <Input value={inputData.home_city} />
+            <Input value={inputData.home_city} disabled={disabledInputs.home_city} />
           </Form.Item>
           <Form.Item label="State/Province">
-            <Input value={inputData.home_state} />
-            <Checkbox>Does Not Apply</Checkbox>
+            <div style={{ display: 'flex', alignItems: 'center' }}>
+              <Input
+                value={inputData.home_state}
+                style={{
+                  flex: 1,
+                  backgroundColor: disabledInputs.home_state ? '#e6e6e6' : 'white',
+                }}
+                disabled={disabledInputs.home_state}
+              />
+              <Button
+                type="primary"
+                style={{
+                  ...buttonStyle,
+                  ...(disabledInputs.home_state ? disabledButtonStyle : {}),
+                }}
+                onClick={() => toggleDisabled('home_state')}
+              >
+                {disabledInputs.home_state ? 'Enable' : 'Disable'}
+              </Button>
+            </div>
           </Form.Item>
           <Form.Item label="Postal Zone/ZIP Code">
-            <Input value={inputData.home_postal} />
-            <Checkbox>Does Not Apply</Checkbox>
+            <div style={{ display: 'flex', alignItems: 'center' }}>
+              <Input
+                value={inputData.home_postal}
+                style={{
+                  flex: 1,
+                  backgroundColor: disabledInputs.home_postal ? '#e6e6e6' : 'white',
+                }}
+                disabled={disabledInputs.home_postal}
+              />
+              <Button
+                type="primary"
+                style={{
+                  ...buttonStyle,
+                  ...(disabledInputs.home_postal ? disabledButtonStyle : {}),
+                }}
+                onClick={() => toggleDisabled('home_postal')}
+              >
+                {disabledInputs.home_postal ? 'Enable' : 'Disable'}
+              </Button>
+            </div>
           </Form.Item>
           <Form.Item label="Country/Region">
-            <Select placeholder="-SELECT ONE-" value={inputData.home_country}>
+            <Select
+              placeholder="-SELECT ONE-"
+              value={inputData.home_country}
+              disabled={disabledInputs.home_country}
+            >
               <Option value="usa">USA</Option>
               <Option value="canada">Canada</Option>
             </Select>
           </Form.Item>
         </Form>
 
-        <h2 style={{ textAlign: 'left' }}>Mailing Address</h2>
         <Form layout="vertical">
           {inputData.mail_same === "no" && (
             <>
               <Form.Item label="Street Address (Line 1)">
-                <Input value={inputData.mail_street1} />
+                <Input value={inputData.mail_street1} disabled={disabledInputs.mail_street1} />
               </Form.Item>
               <Form.Item label="Street Address (Line 2) *Optional">
-                <Input value={inputData.mail_street2} />
+                <Input value={inputData.mail_street2} disabled={disabledInputs.mail_street2} />
               </Form.Item>
               <Form.Item label="City">
-                <Input value={inputData.mail_city} />
+                <Input value={inputData.mail_city} disabled={disabledInputs.mail_city} />
               </Form.Item>
               <Form.Item label="State/Province">
-                <Input value={inputData.mail_state} />
-                <Checkbox>Does Not Apply</Checkbox>
+                <div style={{ display: 'flex', alignItems: 'center' }}>
+                  <Input
+                    value={inputData.mail_state}
+                    style={{
+                      flex: 1,
+                      backgroundColor: disabledInputs.mail_state ? '#e6e6e6' : 'white',
+                    }}
+                    disabled={disabledInputs.mail_state}
+                  />
+                  <Button
+                    type="primary"
+                    style={{
+                      ...buttonStyle,
+                      ...(disabledInputs.mail_state ? disabledButtonStyle : {}),
+                    }}
+                    onClick={() => toggleDisabled('mail_state')}
+                  >
+                    {disabledInputs.mail_state ? 'Enable' : 'Disable'}
+                  </Button>
+                </div>
               </Form.Item>
               <Form.Item label="Postal Zone/ZIP Code">
-                <Input value={inputData.mail_postal} />
-                <Checkbox>Does Not Apply</Checkbox>
+                <div style={{ display: 'flex', alignItems: 'center' }}>
+                  <Input
+                    value={inputData.mail_postal}
+                    style={{
+                      flex: 1,
+                      backgroundColor: disabledInputs.mail_postal ? '#e6e6e6' : 'white',
+                    }}
+                    disabled={disabledInputs.mail_postal}
+                  />
+                  <Button
+                    type="primary"
+                    style={{
+                      ...buttonStyle,
+                      ...(disabledInputs.mail_postal ? disabledButtonStyle : {}),
+                    }}
+                    onClick={() => toggleDisabled('mail_postal')}
+                  >
+                    {disabledInputs.mail_postal ? 'Enable' : 'Disable'}
+                  </Button>
+                </div>
               </Form.Item>
               <Form.Item label="Country/Region">
-                <Select placeholder="-SELECT ONE-" value={inputData.mail_country}>
+                <Select
+                  placeholder="-SELECT ONE-"
+                  value={inputData.mail_country}
+                  disabled={disabledInputs.mail_country}
+                >
                   <Option value="usa">USA</Option>
                   <Option value="canada">Canada</Option>
                 </Select>
@@ -110,25 +245,59 @@ const PassportInformationForm = ({ inputData }) => {
           )}
         </Form>
 
-        <h2 style={{ textAlign: 'left' }}>Phone</h2>
         <Form layout="vertical">
           <Form.Item label="Primary Phone Number">
-            <Input value={inputData.primary_phone} />
+            <Input value={inputData.primary_phone} disabled={disabledInputs.primary_phone} />
           </Form.Item>
           <Form.Item label="Secondary Phone Number">
-            <Input value={inputData.secondary_phone} />
-            <Checkbox>Does Not Apply</Checkbox>
+            <div style={{ display: 'flex', alignItems: 'center' }}>
+              <Input
+                value={inputData.secondary_phone}
+                style={{
+                  flex: 1,
+                  backgroundColor: disabledInputs.secondary_phone ? '#e6e6e6' : 'white',
+                }}
+                disabled={disabledInputs.secondary_phone}
+              />
+              <Button
+                type="primary"
+                style={{
+                  ...buttonStyle,
+                  ...(disabledInputs.secondary_phone ? disabledButtonStyle : {}),
+                }}
+                onClick={() => toggleDisabled('secondary_phone')}
+              >
+                {disabledInputs.secondary_phone ? 'Enable' : 'Disable'}
+              </Button>
+            </div>
           </Form.Item>
           <Form.Item label="Work Phone Number">
-            <Input value={inputData.work_phone} />
-            <Checkbox>Does Not Apply</Checkbox>
+            <div style={{ display: 'flex', alignItems: 'center' }}>
+              <Input
+                value={inputData.work_phone}
+                style={{
+                  flex: 1,
+                  backgroundColor: disabledInputs.work_phone ? '#e6e6e6' : 'white',
+                }}
+                disabled={disabledInputs.work_phone}
+              />
+              <Button
+                type="primary"
+                style={{
+                  ...buttonStyle,
+                  ...(disabledInputs.work_phone ? disabledButtonStyle : {}),
+                }}
+                onClick={() => toggleDisabled('work_phone')}
+              >
+                {disabledInputs.work_phone ? 'Enable' : 'Disable'}
+              </Button>
+            </div>
           </Form.Item>
         </Form>
 
-        <h2 style={{ textAlign: 'left' }}>Email Address</h2>
         <Form layout="vertical">
           <Form.Item label="Email Address">
-            <Input value={inputData.email} />
+            <Input value={inputData.email} disabled={disabledInputs.email} />
           </Form.Item>
         </Form>
       </div>

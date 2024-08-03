@@ -5,11 +5,10 @@ import "jspdf-autotable";
 import "./Stepper.scss";
 import { useTranslation } from "react-i18next";
 import { useDispatch, useSelector } from 'react-redux';
-import { saveFormData } from "../../redux/formSlice/FormSlice"; 
+import { saveFormData } from "../../redux/formSlice/FormSlice";
 import PersonalInfo from "./PersonalInformation/PersonalInfo";
 import Travel from "./Travel/Travel";
 import PreviousUSTravel from "./PreviousUsTravel/PrevioususTravel"; // Correct case
-
 import AddressAndPhone from "./AddressAndPhone/AddressAndPhone";
 import Passport from "./Passport/Passport";
 import USContact from "./USConatct/USContact";
@@ -55,7 +54,7 @@ const Stepper = () => {
     },
     {
       title: t("Step 6"),
-      content: <Passport form={form} />,
+      content: <Passport inputData={formData} />,
     },
     {
       title: t("Step 7"),

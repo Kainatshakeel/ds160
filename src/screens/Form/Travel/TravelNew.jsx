@@ -30,7 +30,7 @@ const TravelNew = ({ setRadioState, radioState }) => {
             {t("A")}:
           </span>
           <Form.Item name="been_in_us" rules={[{ required: true, message: "Please select an option" }]}>
-              <Radio.Group onChange={(e) => setRadioState((prevState) => ({ ...prevState, driversLicense: e.target.value }))}>
+              <Radio.Group onChange={(e) => setRadioState((prevState) => ({ ...prevState, telecodesurnames: e.target.value }))}>
                 <Radio value="yes">Yes</Radio>
                 <Radio value="no">No</Radio>
               </Radio.Group>

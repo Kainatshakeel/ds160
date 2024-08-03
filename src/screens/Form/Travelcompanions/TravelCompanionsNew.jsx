@@ -42,7 +42,7 @@ const TravelCompanionsNew = ({ radioState }) => {
     <>
 
     <div>
-    {radioState.driversLicense === "yes" &&
+    {radioState.telecodesurnames === "yes" &&
       telecodeInputs.map((input, index) => (
         <div className="additional-input-row" key={input.id}>
           <div className="form-row">
@@ -125,7 +125,6 @@ const TravelCompanionsNew = ({ radioState }) => {
  {/* 5th */}
  {radioState.specificTravel === 'yes' && (
           <div className="additional-input-row">
-            <p>{t('Provide a complete itinerary for your travel to the U.S.:')}</p>
             <div className="form-row" style={{ display: 'block' }}>
               <div style={{ display: 'flex', gap: '20px' }}>
                 <Form.Item
@@ -203,7 +202,6 @@ const TravelCompanionsNew = ({ radioState }) => {
                   <Input placeholder={t('Departure City')} />
                 </Form.Item>
               </div>
-              <p>{t('Provide The Location you plan to visit in US')}</p>
               {locations.map((location) => (
                 <Form.Item
                   label={t('Location')}
@@ -234,8 +232,7 @@ const TravelCompanionsNew = ({ radioState }) => {
                 )}
               </div>
 
-              <p>{t('Addresses where you will stay in the US')}</p>
-              <div style={{ display: 'flex', gap: '20px' }}>
+              <div style={{ display: 'flex', gap: '20px', marginTop:"60px" }}>
                 <Form.Item
                   label={t('Street Address Line 1')}
                   name="streetAddress"
@@ -419,7 +416,7 @@ const TravelCompanionsNew = ({ radioState }) => {
 
        {radioState.issuedUSVisa === "yes" &&
         additionalInputsInfo2.map((input, index) => (
-          <div className="additional-input-row" key={input.id} style={{marginTop:"32px"}}>
+          <div className="additional-input-row" key={input.id} >
             <div className="form-row" style={{ display: "block" }}>
               <Form.Item
                 label={t("Other Country/Region of Origin (Nationality)")}
@@ -461,7 +458,7 @@ const TravelCompanionsNew = ({ radioState }) => {
 {/* 3rd */}
 
       {radioState.passportNumber === "yes" && (
-        <div className="form-row" style={{ display: "block" }}>
+        <div className="form-row" style={{ display: "block", marginTop:"60px" }}>
             <Form.Item label="Passport Number ">
               <Input placeholder="Enter your Passport Number" />
             </Form.Item>

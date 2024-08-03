@@ -16,6 +16,8 @@ import Family from "./Family/Family";
 import WorkEducationTraining from "./WorkEducationTraining/WorkEducationTraining";
 import SecurityAndBackground from "./SecurityAndBackground/SecurityAndBackground";
 import TravelInfo from "./Travel/TravelInfo";
+import TravelNew from "./Travel/TravelNew";
+import TravelCompanionsNew from "./Travelcompanions/TravelCompanionsNew";
 
 const { Step } = Steps;
 
@@ -36,14 +38,23 @@ const Stepper = () => {
       title: t("Step 1"),
       content: <PersonalInfo form={form} />,
     },
+    // {
+    //   title: t("Step 2"),
+    //   content: <TravelInfo form={form} />,
+    // },
     {
       title: t("Step 2"),
-      content: <TravelInfo form={form} />,
+      content: <TravelNew form={form} radioState={radioState} setRadioState={setRadioState} />,
     },
     {
       title: t("Step 3"),
-      content: <Travel form={form} />,
+      content: <TravelCompanionsNew form={form} radioState={radioState} />,
     },
+
+    // {
+    //   title: t("Step 3"),
+    //   content: <Travel form={form} />,
+    // },
     {
       title: t("Step 4"),
       content: <PreviousUSTravel radioState={radioState} setRadioState={setRadioState} />,

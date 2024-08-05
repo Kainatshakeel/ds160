@@ -26,7 +26,6 @@ const PersonalInfo = ({ form }) => {
     <>
       <div className="form-row">
         <Form.Item
-          className="form-item"
           label={t("Sur Names")}
           name="surnames"
           placeholder={t("(e.g., FERNANDEZ GARCIA)")}
@@ -40,7 +39,6 @@ const PersonalInfo = ({ form }) => {
           <Input placeholder={t("(e.g., FERNANDEZ GARCIA)")} />
         </Form.Item>
         <Form.Item
-          className="form-item"
           label={t("Given Names")}
           name="givenNames"
           rules={[{ required: true, message: t("Given name is required") }]}
@@ -48,42 +46,47 @@ const PersonalInfo = ({ form }) => {
           <Input placeholder={t("(e.g., JUAN MIGUEL)")} />
         </Form.Item>
       </div>
-      <div className="form-row">
-        <Form.Item
-          className="form-item"
-          label={t(" Write Full Name in Native Alphabet")}
-          name="fullNameInNative"
-          rules={[
-            {
-              required: !isDisabled,
-              message: t("U.S. Taxpayer ID Number is required"),
-            },
-          ]}
-        >
-          <Input
-            placeholder={t("(e.g John Doe in Native Alphabet)")}
-            disabled={isDisabled}
+      <div className="form-row" style={{ display: "flex" }}>
+        <div style={{ width: "50%" }}>
+          <Form.Item
+            label={t(" Write Full Name in Native Alphabet")}
+            name="fullNameInNative"
+            rules={[
+              {
+                required: !isDisabled,
+                message: t("U.S. Taxpayer ID Number is required"),
+              },
+            ]}
+          >
+            <Input
+              placeholder={t("(e.g John Doe in Native Alphabet)")}
+              disabled={isDisabled}
+              style={{
+                backgroundColor: isDisabled ? "#d9d9d9" : "white",
+              }}
+            />
+          </Form.Item>
+        </div>
+        <div style={{ width: "50%" }}>
+          <Button
+            className="disable-button"
+            type="primary"
+            onClick={handleDisableClick}
             style={{
-              backgroundColor: isDisabled ? "#d9d9d9" : "white",
+              backgroundColor: isDisabled ? "#f5222d" : "#1890ff",
+              borderColor: isDisabled ? "#f5222d" : "#1890ff",
+              marginBottom: "30px",
+              width: "100%",
+              marginTop: "30px",
+              height: "40px",
             }}
-          />
-        </Form.Item>
-        <Button
-          className="disable-button"
-          type="primary"
-          onClick={handleDisableClick}
-          style={{
-            backgroundColor: isDisabled ? "#f5222d" : "#1890ff",
-            borderColor: isDisabled ? "#f5222d" : "#1890ff",
-          }}
-        >
-          {isDisabled ? t("I have Full name") : t("I don't have Full Name")}
-        </Button>
+          >
+            {isDisabled ? t("I have Full name") : t("I don't have Full Name")}
+          </Button>
+        </div>
       </div>
-
-      <div className="form-row">
+      <div className="form-row" style={{ width: "100%", marginTop: "1px" }}>
         <Form.Item
-          className="form-item"
           label={t("Sex")}
           name="sex"
           rules={[{ required: true, message: t("Sex is required") }]}
@@ -97,7 +100,6 @@ const PersonalInfo = ({ form }) => {
           </Select>
         </Form.Item>
         <Form.Item
-          className="form-item"
           label={t("Marital Status")}
           name="maritalStatus"
           rules={[{ required: true, message: t("Marital Status is required") }]}
@@ -113,7 +115,6 @@ const PersonalInfo = ({ form }) => {
       </div>
       <div className="form-row">
         <Form.Item
-          className="form-item"
           label={t("DOB")}
           name="dob"
           rules={[{ required: true, message: t("DOB is required") }]}
@@ -121,7 +122,6 @@ const PersonalInfo = ({ form }) => {
           <DatePicker style={{ width: "100%" }} />
         </Form.Item>
         <Form.Item
-          className="form-item"
           label={t("City")}
           name="City"
           rules={[{ required: true, message: t("City name is required") }]}
@@ -130,30 +130,34 @@ const PersonalInfo = ({ form }) => {
         </Form.Item>
       </div>
       <div className="form-row">
-        <Form.Item
-          className="form-item"
-          label={t("State/Province")}
-          name="stateProvince"
-        >
-          <Input
-            placeholder={t("Enter State/Province")}
-            disabled={isDisabledState}
+        <div style={{ display: "block", width: "50%" }}>
+          <Form.Item label={t("State/Province")} name="stateProvince">
+            <Input
+              placeholder={t("Enter State/Province")}
+              disabled={isDisabledState}
+              style={{
+                backgroundColor: isDisabledState ? "#d9d9d9" : "white",
+              }}
+            />
+          </Form.Item>
+        </div>
+        <div style={{ display: "block", width: "50%" }}>
+          <Button
+            className="disable-button"
+            type="primary"
+            onClick={handleDisableStateClick}
             style={{
-              backgroundColor: isDisabledState ? "#d9d9d9" : "white",
+              backgroundColor: isDisabledState ? "#f5222d" : "#1890ff",
+              borderColor: isDisabledState ? "#f5222d" : "#1890ff",
+              marginBottom: "30px",
+              width: "100%",
+              marginTop: "30px",
+              height: "40px",
             }}
-          />
-        </Form.Item>
-        <Button
-          className="disable-button"
-          type="primary"
-          onClick={handleDisableStateClick}
-          style={{
-            backgroundColor: isDisabledState ? "#f5222d" : "#1890ff",
-            borderColor: isDisabledState ? "#f5222d" : "#1890ff",
-          }}
-        >
-          {isDisabledState ? t("Know State/Province") : t("Don't know State/Province")}
-        </Button>
+          >
+            {isDisabledState ? t("Know State/Province") : t("Don't know State/Province")}
+          </Button>
+        </div>
       </div>
       <PersonalInfo2 form={form} />
     </>

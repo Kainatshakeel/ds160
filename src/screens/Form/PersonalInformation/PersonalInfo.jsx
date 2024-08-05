@@ -47,7 +47,8 @@ const PersonalInfo = ({ form }) => {
         </Form.Item>
       </div>
       <div className="form-row" style={{ display: "flex" }}>
-        <div style={{ width: "50%" }}>
+      <div style={{width:"50%"}}>
+
           <Form.Item
             label={t(" Write Full Name in Native Alphabet")}
             name="fullNameInNative"
@@ -62,12 +63,12 @@ const PersonalInfo = ({ form }) => {
               placeholder={t("(e.g John Doe in Native Alphabet)")}
               disabled={isDisabled}
               style={{
-                backgroundColor: isDisabled ? "#d9d9d9" : "white",
-              }}
+              backgroundColor: isDisabled ? "#d9d9d9" : "white",
+            }}
             />
           </Form.Item>
-        </div>
-        <div style={{ width: "50%" }}>
+      </div>
+      <div style={{width:"50%"}}>
           <Button
             className="disable-button"
             type="primary"
@@ -75,23 +76,21 @@ const PersonalInfo = ({ form }) => {
             style={{
               backgroundColor: isDisabled ? "#f5222d" : "#1890ff",
               borderColor: isDisabled ? "#f5222d" : "#1890ff",
-              marginBottom: "30px",
-              width: "100%",
-              marginTop: "30px",
-              height: "40px",
+              marginBottom: "30px", width: "100%",marginTop:"30px", height:"40px"
             }}
           >
             {isDisabled ? t("I have Full name") : t("I don't have Full Name")}
           </Button>
-        </div>
       </div>
+      </div>
+
       <div className="form-row" style={{ width: "100%", marginTop: "1px" }}>
         <Form.Item
           label={t("Sex")}
           name="sex"
           rules={[{ required: true, message: t("Sex is required") }]}
         >
-          <Select placeholder={t("Select Male/Female")} style={{ height: "40px" }}>
+          <Select placeholder={t("Select Male/Female")} style={{height:"40px"}}>
             {sexOptions.map((option) => (
               <Option key={option.value} value={option.value}>
                 {option.label}
@@ -104,7 +103,7 @@ const PersonalInfo = ({ form }) => {
           name="maritalStatus"
           rules={[{ required: true, message: t("Marital Status is required") }]}
         >
-          <Select placeholder={t("Select Marital Status")} style={{ height: "40px" }}>
+          <Select placeholder={t("Select Marital Status")} style={{height:"40px"}}>
             {maritalStatusOptions.map((option) => (
               <Option key={option.value} value={option.value}>
                 {option.label}
@@ -136,23 +135,20 @@ const PersonalInfo = ({ form }) => {
               placeholder={t("Enter State/Province")}
               disabled={isDisabledState}
               style={{
-                backgroundColor: isDisabledState ? "#d9d9d9" : "white",
-              }}
+              backgroundColor: isDisabledState ? "#d9d9d9" : "white",
+            }}
             />
-          </Form.Item>
+          </Form.Item>       
         </div>
         <div style={{ display: "block", width: "50%" }}>
-          <Button
+        <Button
             className="disable-button"
             type="primary"
             onClick={handleDisableStateClick}
             style={{
               backgroundColor: isDisabledState ? "#f5222d" : "#1890ff",
               borderColor: isDisabledState ? "#f5222d" : "#1890ff",
-              marginBottom: "30px",
-              width: "100%",
-              marginTop: "30px",
-              height: "40px",
+              marginBottom: "30px", width: "100%",marginTop:"30px", height:"40px"
             }}
           >
             {isDisabledState ? t("Know State/Province") : t("Don't know State/Province")}

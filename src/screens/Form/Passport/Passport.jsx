@@ -1,9 +1,7 @@
 import React, { useState } from 'react';
-import { Form, Input, Select, Button, DatePicker, Typography } from 'antd';
-import moment from 'moment';
+import { Form, Input, Select, Button, DatePicker } from 'antd';
 
 const { Option } = Select;
-const { Title } = Typography;
 
 const PassportInformationForm = ({ inputData }) => {
   const [form] = Form.useForm();
@@ -17,115 +15,132 @@ const PassportInformationForm = ({ inputData }) => {
   };
 
   const disabledButtonStyle = {
-    backgroundColor: 'red',
-    borderColor: 'red',
+    backgroundColor: 'blue',
+    borderColor: 'blue',
     color: 'white',
-    height: '40px',
-    width: '80px',
   };
 
   const buttonStyle = {
     marginLeft: '10px',
-    height: '40px',
-    width: '80px',
+  };
+
+  const gridStyle = {
+    display: 'flex',
+    flexWrap: 'wrap',
+    gap: '20px',
+  };
+
+  const halfItemStyle = {
+    display: 'flex',
+    alignItems: 'center',
+    width: 'calc(50% - 10px)',
+  };
+
+  const fullWidthStyle = {
+    width: '100%',
   };
 
   return (
     <Form layout="vertical" form={form}>
-      <Form.Item label="Passport/Travel Document Type">
-        <Select placeholder="-SELECT ONE-" defaultValue="">
-          <Option value="passport">Passport</Option>
-          <Option value="travelDocument">Travel Document</Option>
-        </Select>
-      </Form.Item>
-      <Form.Item label="Passport/Travel Document Number">
-        <div style={{ display: 'flex', alignItems: 'center' }}>
-          <Input
-            disabled={disabledInputs.passportNumber}
-            style={{
-              flex: 1,
-              backgroundColor: disabledInputs.passportNumber ? '#e6e6e6' : 'white',
-            }}
-          />
-          <Button
-            type="primary"
-            style={{
-              ...buttonStyle,
-              ...(disabledInputs.passportNumber ? disabledButtonStyle : {}),
-            }}
-            onClick={() => toggleDisabled('passportNumber')}
-          >
-            {disabledInputs.passportNumber ? 'Enable' : 'Disable'}
-          </Button>
+      <div style={gridStyle}>
+        <div style={halfItemStyle}>
+          <Form.Item label="Passport/Travel Document Type" style={fullWidthStyle}>
+            <Select placeholder="-SELECT ONE-" style={{ width: '100%' }}>
+              <Option value="passport">Passport</Option>
+              <Option value="travelDocument">Travel Document</Option>
+            </Select>
+          </Form.Item>
         </div>
-      </Form.Item>
-      <Form.Item label="Country/Authority that Issued Passport/Travel Document">
-        <Select defaultValue="">
-          <Option value="PAKISTAN">Pakistan</Option>
-          <Option value="OTHER">Other</Option>
-        </Select>
-      </Form.Item>
-      <Form.Item label="Where was the Passport/Travel Document Issued?">
-        <Title level={5} style={{ marginTop: '20px' }}>City</Title>
-        <Form.Item style={{ marginBottom: 0 }}>
-          <Input />
-        </Form.Item>
-        <Title level={5} style={{ marginTop: '20px' }}>State/Province *If shown on passport</Title>
-        <Form.Item style={{ marginBottom: 0 }}>
-          <Input />
-        </Form.Item>
-        <Title level={5} style={{ marginTop: '20px' }}>Country/Region</Title>
-        <Form.Item style={{ marginBottom: 0 }}>
-          <Select defaultValue="">
-            <Option value="PAKISTAN">Pakistan</Option>
-            <Option value="OTHER">Other</Option>
-          </Select>
-        </Form.Item>
-      </Form.Item>
-      <Form.Item label="Issuance Date">
-        <DatePicker format="DD-MMM-YYYY" />
-      </Form.Item>
-      <Form.Item label="Expiration Date">
-        <div style={{ display: 'flex', alignItems: 'center' }}>
-          <DatePicker
-            format="DD-MMM-YYYY"
-            disabled={disabledInputs.expirationDate}
-            style={{
-              flex: 1,
-              backgroundColor: disabledInputs.expirationDate ? '#e6e6e6' : 'white',
-            }}
-          />
-          <Button
-            type="primary"
-            style={{
-              ...buttonStyle,
-              ...(disabledInputs.expirationDate ? disabledButtonStyle : {}),
-            }}
-            onClick={() => toggleDisabled('expirationDate')}
-          >
-            {disabledInputs.expirationDate ? 'Enable' : 'Disable'}
-          </Button>
+        <div style={halfItemStyle}>
+          <Form.Item label="Passport/Travel Document Number" style={fullWidthStyle}>
+            <div style={{ display: 'flex', alignItems: 'center' }}>
+              <Input
+                disabled={disabledInputs.passportNumber}
+                style={{
+                  flex: 1,
+                  backgroundColor: disabledInputs.passportNumber ? '#e6e6e6' : 'white',
+                  marginRight: '10px',
+                }}
+              />
+              <Button
+                type="primary"
+                style={{
+                  ...buttonStyle,
+                  ...(disabledInputs.passportNumber ? disabledButtonStyle : {}),
+                }}
+                onClick={() => toggleDisabled('passportNumber')}
+              >
+                {disabledInputs.passportNumber ? 'Enable' : 'Disable'}
+              </Button>
+            </div>
+          </Form.Item>
         </div>
-      </Form.Item>
 
-      <div>
-        <Form layout="vertical">
-          <Form.Item label="Street Address (Line 1)">
+        <div style={{ display: 'flex', alignItems: 'center', width: '100%' }}>
+          <Form.Item label="Country/Authority that Issued Passport/Travel Document" style={fullWidthStyle}>
+            <Select defaultValue="" style={{ width: '100%' }}>
+              <Option value="PAKISTAN">Pakistan</Option>
+              <Option value="OTHER">Other</Option>
+            </Select>
+          </Form.Item>
+        </div>
+
+        <div style={halfItemStyle}>
+          <Form.Item label="Issuance Date" style={fullWidthStyle}>
+            <DatePicker format="DD-MMM-YYYY" style={{ width: '100%' }} />
+          </Form.Item>
+        </div>
+        <div style={halfItemStyle}>
+          <Form.Item label="Expiration Date" style={fullWidthStyle}>
+            <div style={{ display: 'flex', alignItems: 'center' }}>
+              <DatePicker
+                format="DD-MMM-YYYY"
+                disabled={disabledInputs.expirationDate}
+                style={{
+                  flex: 1,
+                  backgroundColor: disabledInputs.expirationDate ? '#e6e6e6' : 'white',
+                  marginRight: '10px',
+                }}
+              />
+              <Button
+                type="primary"
+                style={{
+                  ...buttonStyle,
+                  ...(disabledInputs.expirationDate ? disabledButtonStyle : {}),
+                }}
+                onClick={() => toggleDisabled('expirationDate')}
+              >
+                {disabledInputs.expirationDate ? 'Enable' : 'Disable'}
+              </Button>
+            </div>
+          </Form.Item>
+        </div>
+
+        <div style={halfItemStyle}>
+          <Form.Item label="Street Address (Line 1)" style={fullWidthStyle}>
             <Input value={inputData.home_street1} disabled={disabledInputs.home_street1} />
           </Form.Item>
-          <Form.Item label="Street Address (Line 2) *Optional">
+        </div>
+        <div style={halfItemStyle}>
+          <Form.Item label="Street Address (Line 2) *Optional" style={fullWidthStyle}>
             <Input value={inputData.home_street2} disabled={disabledInputs.home_street2} />
           </Form.Item>
-          <Form.Item label="City">
+        </div>
+
+        <div style={halfItemStyle}>
+          <Form.Item label="City" style={fullWidthStyle}>
             <Input value={inputData.home_city} disabled={disabledInputs.home_city} />
           </Form.Item>
-          <Form.Item label="State/Province">
+        </div>
+        <div style={halfItemStyle}>
+          <Form.Item label="State/Province" style={fullWidthStyle}>
             <div style={{ display: 'flex', alignItems: 'center' }}>
               <Input
                 value={inputData.home_state}
                 style={{
                   flex: 1,
                   backgroundColor: disabledInputs.home_state ? '#e6e6e6' : 'white',
+                  marginRight: '10px',
                 }}
                 disabled={disabledInputs.home_state}
               />
@@ -141,59 +156,59 @@ const PassportInformationForm = ({ inputData }) => {
               </Button>
             </div>
           </Form.Item>
-          <Form.Item label="Postal Zone/ZIP Code">
-            <div style={{ display: 'flex', alignItems: 'center' }}>
-              <Input
-                value={inputData.home_postal}
-                style={{
-                  flex: 1,
-                  backgroundColor: disabledInputs.home_postal ? '#e6e6e6' : 'white',
-                }}
-                disabled={disabledInputs.home_postal}
-              />
-              <Button
-                type="primary"
-                style={{
-                  ...buttonStyle,
-                  ...(disabledInputs.home_postal ? disabledButtonStyle : {}),
-                }}
-                onClick={() => toggleDisabled('home_postal')}
-              >
-                {disabledInputs.home_postal ? 'Enable' : 'Disable'}
-              </Button>
-            </div>
+        </div>
+
+        <div style={halfItemStyle}>
+          <Form.Item label="Postal Zone/ZIP Code" style={fullWidthStyle}>
+            <Input
+              value={inputData.home_postal}
+              style={{
+                backgroundColor: disabledInputs.home_postal ? '#e6e6e6' : 'white',
+              }}
+              disabled={disabledInputs.home_postal}
+            />
           </Form.Item>
-          <Form.Item label="Country/Region">
+        </div>
+        <div style={halfItemStyle}>
+          <Form.Item label="Country/Region" style={fullWidthStyle}>
             <Select
               placeholder="-SELECT ONE-"
               value={inputData.home_country}
               disabled={disabledInputs.home_country}
+              style={{ width: '100%' }}
             >
               <Option value="usa">USA</Option>
               <Option value="canada">Canada</Option>
             </Select>
           </Form.Item>
-        </Form>
+        </div>
 
-        <Form layout="vertical">
-          {inputData.mail_same === "no" && (
-            <>
-              <Form.Item label="Street Address (Line 1)">
+        {inputData.mail_same === "no" && (
+          <>
+            <div style={halfItemStyle}>
+              <Form.Item label="Street Address (Line 1)" style={fullWidthStyle}>
                 <Input value={inputData.mail_street1} disabled={disabledInputs.mail_street1} />
               </Form.Item>
-              <Form.Item label="Street Address (Line 2) *Optional">
+            </div>
+            <div style={halfItemStyle}>
+              <Form.Item label="Street Address (Line 2) *Optional" style={fullWidthStyle}>
                 <Input value={inputData.mail_street2} disabled={disabledInputs.mail_street2} />
               </Form.Item>
-              <Form.Item label="City">
+            </div>
+            <div style={halfItemStyle}>
+              <Form.Item label="City" style={fullWidthStyle}>
                 <Input value={inputData.mail_city} disabled={disabledInputs.mail_city} />
               </Form.Item>
-              <Form.Item label="State/Province">
+            </div>
+            <div style={halfItemStyle}>
+              <Form.Item label="State/Province" style={fullWidthStyle}>
                 <div style={{ display: 'flex', alignItems: 'center' }}>
                   <Input
                     value={inputData.mail_state}
                     style={{
                       flex: 1,
                       backgroundColor: disabledInputs.mail_state ? '#e6e6e6' : 'white',
+                      marginRight: '10px',
                     }}
                     disabled={disabledInputs.mail_state}
                   />
@@ -209,53 +224,48 @@ const PassportInformationForm = ({ inputData }) => {
                   </Button>
                 </div>
               </Form.Item>
-              <Form.Item label="Postal Zone/ZIP Code">
-                <div style={{ display: 'flex', alignItems: 'center' }}>
-                  <Input
-                    value={inputData.mail_postal}
-                    style={{
-                      flex: 1,
-                      backgroundColor: disabledInputs.mail_postal ? '#e6e6e6' : 'white',
-                    }}
-                    disabled={disabledInputs.mail_postal}
-                  />
-                  <Button
-                    type="primary"
-                    style={{
-                      ...buttonStyle,
-                      ...(disabledInputs.mail_postal ? disabledButtonStyle : {}),
-                    }}
-                    onClick={() => toggleDisabled('mail_postal')}
-                  >
-                    {disabledInputs.mail_postal ? 'Enable' : 'Disable'}
-                  </Button>
-                </div>
+            </div>
+            <div style={halfItemStyle}>
+              <Form.Item label="Postal Zone/ZIP Code" style={fullWidthStyle}>
+                <Input
+                  value={inputData.mail_postal}
+                  style={{
+                    backgroundColor: disabledInputs.mail_postal ? '#e6e6e6' : 'white',
+                  }}
+                  disabled={disabledInputs.mail_postal}
+                />
               </Form.Item>
-              <Form.Item label="Country/Region">
+            </div>
+            <div style={halfItemStyle}>
+              <Form.Item label="Country/Region" style={fullWidthStyle}>
                 <Select
                   placeholder="-SELECT ONE-"
                   value={inputData.mail_country}
                   disabled={disabledInputs.mail_country}
+                  style={{ width: '100%' }}
                 >
                   <Option value="usa">USA</Option>
                   <Option value="canada">Canada</Option>
                 </Select>
               </Form.Item>
-            </>
-          )}
-        </Form>
+            </div>
+          </>
+        )}
 
-        <Form layout="vertical">
-          <Form.Item label="Primary Phone Number">
+        <div style={halfItemStyle}>
+          <Form.Item label="Primary Phone Number" style={fullWidthStyle}>
             <Input value={inputData.primary_phone} disabled={disabledInputs.primary_phone} />
           </Form.Item>
-          <Form.Item label="Secondary Phone Number">
+        </div>
+        <div style={halfItemStyle}>
+          <Form.Item label="Secondary Phone Number" style={fullWidthStyle}>
             <div style={{ display: 'flex', alignItems: 'center' }}>
               <Input
                 value={inputData.secondary_phone}
                 style={{
                   flex: 1,
                   backgroundColor: disabledInputs.secondary_phone ? '#e6e6e6' : 'white',
+                  marginRight: '10px',
                 }}
                 disabled={disabledInputs.secondary_phone}
               />
@@ -271,13 +281,17 @@ const PassportInformationForm = ({ inputData }) => {
               </Button>
             </div>
           </Form.Item>
-          <Form.Item label="Work Phone Number">
+        </div>
+
+        <div style={halfItemStyle}>
+          <Form.Item label="Work Phone Number" style={fullWidthStyle}>
             <div style={{ display: 'flex', alignItems: 'center' }}>
               <Input
                 value={inputData.work_phone}
                 style={{
                   flex: 1,
                   backgroundColor: disabledInputs.work_phone ? '#e6e6e6' : 'white',
+                  marginRight: '10px',
                 }}
                 disabled={disabledInputs.work_phone}
               />
@@ -293,13 +307,16 @@ const PassportInformationForm = ({ inputData }) => {
               </Button>
             </div>
           </Form.Item>
-        </Form>
-
-        <Form layout="vertical">
-          <Form.Item label="Email Address">
-            <Input value={inputData.email} disabled={disabledInputs.email} />
+        </div>
+        <div style={halfItemStyle}>
+          <Form.Item label="Email Address" style={fullWidthStyle}>
+            <Input
+              value={inputData.email}
+              disabled={disabledInputs.email}
+              style={{ backgroundColor: disabledInputs.email ? '#e6e6e6' : 'white' }}
+            />
           </Form.Item>
-        </Form>
+        </div>
       </div>
     </Form>
   );

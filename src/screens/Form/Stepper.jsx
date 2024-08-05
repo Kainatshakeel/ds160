@@ -29,6 +29,7 @@ const Stepper = () => {
   const { t } = useTranslation();
   const [radioState, setRadioState] = useState({});
   const [radioStateTravel, setRadioStateTravel] = useState({});
+  const [radioStateUsContact, setRadioStateUsContact] = useState({});
 
   useEffect(() => {
     form.setFieldsValue(formData);
@@ -60,6 +61,7 @@ const Stepper = () => {
       title: t("Step "),
       content: <PreviousUSTravel radioState={radioState} setRadioState={setRadioState} />,
     },
+    
     {
       title: t("Step "),
       content: <AddressAndPhone radioState={radioState} />,
@@ -68,21 +70,24 @@ const Stepper = () => {
       title: t("Step "),
       content: <Passport inputData={formData} />,
     },
+
+    // step 7
     {
       title: t("Step "),
-      content: <USContact form={form} />,
+      content: <USContact form={form}   />,
+    },
+    // step 8
+    {
+      title: t("Step "),
+      content: <Family form={form}  radioStateUsContact={radioStateUsContact} setRadioStateUsContact={setRadioStateUsContact}/>,
     },
     {
       title: t("Step "),
-      content: <Family form={form} />,
+      content: <WorkEducationTraining form={form} radioStateUsContact={radioStateUsContact}/>,
     },
     {
       title: t("Step "),
-      content: <WorkEducationTraining form={form} />,
-    },
-    {
-      title: t("Step "),
-      content: <SecurityAndBackground form={form} />,
+      content: <SecurityAndBackground form={form} radioStateUsContact={radioStateUsContact}/>,
     },
   ];
 

@@ -214,6 +214,15 @@ export const countries = [
     { value: 'male', label: 'Male' },
     { value: 'female', label: 'Female' },
   ];
+  export const relationshipToYou = [
+    { value: 'relative', label: 'Relative' },
+    { value: 'spouse', label: 'Spouse' },
+    { value: 'Friend', label: 'Friend' },
+    { value: 'bussinessAssociate', label: 'Bussiness Associate' },
+    { value: 'employer', label: 'Employer' },
+    { value: 'schoolOfficial', label: 'School Official' },
+    { value: 'other', label: 'Other' },
+  ];
   
 
   export const purposeOfGoing = [
@@ -639,3 +648,50 @@ export const countries = [
     "DAY(S)",
     "LESS THAN 24 HOURS"
   ];
+
+  export const fatherStatus =[
+    { value: 'US', label: 'US Citizen' },
+    { value: 'legal', label: 'US Legal Permanent Resident (LPR)' },
+    { value: 'non', label: 'Non-Immigrant' },
+    { value: 'other', label: "Other/ Don't know" },
+  ]
+  export const relationShip =[
+    { value: 'Spouse', label: 'Spouse' },
+    { value: 'fiance', label: 'Fiance/Fiancee' },
+    { value: 'child', label: 'Child' },
+    { value: 'sibling', label: "Sibling" },
+  ]
+
+  export const spouseAddress =[
+    { value: 'Spouse', label: 'Same as home address' },
+    { value: 'Spouse', label: 'Same as mailing address' },
+    { value: 'Spouse', label: 'Same as US contact address' },
+    { value: 'fiance', label: 'Do not know' },
+    { value: 'fiance', label: 'Other (Specify address)' },
+  ]
+
+  export const currentOccupation = [
+    { value: 'AGRICULTURE', label: 'AGRICULTURE' },
+    { value: 'ARTIST/PERFORMER', label: 'ARTIST/PERFORMER' },
+    { value: 'BUSINESS', label: 'BUSINESS' },
+    { value: 'COMMUNICATIONS', label: 'COMMUNICATIONS' },
+    { value: 'COMPUTER SCIENCE', label: 'COMPUTER SCIENCE' },
+    { value: 'CULINARY/FOOD SERVICES', label: 'CULINARY/FOOD SERVICES' },
+    { value: 'EDUCATION', label: 'EDUCATION' },
+    { value: 'ENGINEERING', label: 'ENGINEERING' },
+    { value: 'GOVERNMENT', label: 'GOVERNMENT' },
+    { value: 'HOMEMAKER', label: 'HOMEMAKER' },
+    { value: 'LEGAL PROFESSION', label: 'LEGAL PROFESSION' },
+    { value: 'MEDICAL/HEALTH', label: 'MEDICAL/HEALTH' },
+    { value: 'MILITARY', label: 'MILITARY' },
+    { value: 'NATURAL SCIENCE', label: 'NATURAL SCIENCE' },
+    { value: 'NOT EMPLOYED', label: 'NOT EMPLOYED' },
+    { value: 'PHYSICAL SCIENCES', label: 'PHYSICAL SCIENCES' },
+    { value: 'RELIGIOUS VOCATION', label: 'RELIGIOUS VOCATION' },
+    { value: 'RESEARCH', label: 'RESEARCH' },
+    { value: 'RETIRED', label: 'RETIRED' },
+    { value: 'SOCIAL SCIENCE', label: 'SOCIAL SCIENCE' },
+    { value: 'STUDENT', label: 'STUDENT' },
+    { value: 'OTHER', label: 'OTHER' },
+  ];
+  

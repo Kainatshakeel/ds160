@@ -75,7 +75,7 @@ const PersonalInfo2 = ({ form }) => {
       <div className="form-row">
         <div className="form-row" style={{ display: "flex", width: "50%" }}>
           <Form.Item
-            label={t("State/U.S. Social Security Number")}
+            label={t("U.S Social Security No")}
             name="State/U.S.SocialSecurityNumber"
             rules={[
               {

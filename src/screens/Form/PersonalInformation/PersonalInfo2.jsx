@@ -98,7 +98,7 @@ const PersonalInfo2 = ({ form }) => {
             style={{
               backgroundColor: isDisabledStateInfo2 ? "#f5222d" : "#1890ff",
               borderColor: isDisabledStateInfo2 ? "#f5222d" : "#1890ff",
-              marginBottom: "30px",marginTop:"30px", height:"40px"
+              marginBottom: "30px",marginTop:"35px", height:"40px"
             }}
           >
             {isDisabledStateInfo2 ? t("Enable") : t("Disable ")}
@@ -132,7 +132,7 @@ const PersonalInfo2 = ({ form }) => {
             style={{
               backgroundColor: isDisabledIdNumberInfo2 ? "#f5222d" : "#1890ff",
               borderColor: isDisabledIdNumberInfo2 ? "#f5222d" : "#1890ff",
-              marginBottom: "30px",marginTop:"30px", height:"40px"
+              marginBottom: "30px",marginTop:"35px", height:"40px"
             }}
           >
             {isDisabledIdNumberInfo2 ? t("Enable ") : t("Disable ")}

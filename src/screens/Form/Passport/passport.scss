@@ -1,0 +1,103 @@
+// /* Main grid style for the form rows */
+// .form-row {
+//     display: flex;
+//     flex-wrap: wrap;
+//     gap: 20px;
+//     margin-bottom: 16px;
+//   }
+  
+//   /* Flex style for half-width items */
+//   .half-item {
+//     display: flex;
+//     align-items: center;
+//     width: calc(50% - 10px);
+//   }
+  
+//   /* Full width style for items */
+//   .full-width {
+//     width: 100%;
+//   }
+  
+//   /* Button styles */
+//   .disabled-button {
+//     background-color: red;
+//     border-color: blue;
+//     color: white;
+//     height: 40px;
+//     margin-left: 10px;
+//   }
+  
+//   .default-button {
+//     height: 40px;
+//     margin-left: 10px;
+//   }
+  
+//   /* Responsive adjustments for mobile view */
+//   @media (max-width: 768px) {
+//     .form-row {
+//       flex-direction: column;
+//     }
+  
+//     .half-item {
+//       width: 100%;
+//       margin-right: 0;
+//     }
+  
+//     .form-row .ant-form-item {
+//       margin-right: 0;
+//       margin-bottom: 16px;
+//     }
+  
+//     .form-row .ant-form-item:last-child {
+//       margin-bottom: 0;
+//     }
+//   }
+  
+//   @media (max-width: 480px) {
+//     .form-row {
+//       flex-direction: column;
+//     }
+  
+//     .half-item {
+//       width: 100%;
+//     }
+  
+//     .full-width {
+//       width: 100%;
+//     }
+  
+//     .form-row .ant-form-item {
+//       margin-right: 0;
+//       margin-bottom: 16px;
+//     }
+  
+//     .form-row .ant-form-item:last-child {
+//       margin-bottom: 0;
+//     }
+  
+//     .default-button,
+//     .disabled-button {
+//       width: auto;
+//       justify-content: center;
+//     }
+  
+//     .input-with-button {
+//       display: flex;
+//       align-items: center;
+//       flex-direction: column;
+//     }
+  
+//     .input-with-button .ant-input,
+//     .input-with-button .ant-select,
+//     .input-with-button .ant-picker {
+//       width: 100%;
+//       margin-right: 0;
+//       margin-bottom: 10px;
+//     }
+  
+//     .input-with-button .ant-btn {
+//       width: 100%;
+//       margin-left: 0;
+//     }
+//   }
+  

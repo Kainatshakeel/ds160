@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Form, Input, Select, Button, DatePicker } from 'antd';
+import "./passport.scss"
 
 const { Option } = Select;
 
@@ -15,13 +16,16 @@ const PassportInformationForm = ({ inputData }) => {
   };
 
   const disabledButtonStyle = {
-    backgroundColor: 'blue',
+    backgroundColor: 'red',
     borderColor: 'blue',
     color: 'white',
+    
   };
 
   const buttonStyle = {
     marginLeft: '10px',
+     height: '40px'
+     
   };
 
   const gridStyle = {
@@ -38,6 +42,7 @@ const PassportInformationForm = ({ inputData }) => {
 
   const fullWidthStyle = {
     width: '100%',
+  
   };
 
   return (
@@ -45,7 +50,7 @@ const PassportInformationForm = ({ inputData }) => {
       <div style={gridStyle}>
         <div style={halfItemStyle}>
           <Form.Item label="Passport/Travel Document Type" style={fullWidthStyle}>
-            <Select placeholder="-SELECT ONE-" style={{ width: '100%' }}>
+            <Select placeholder="-SELECT ONE-" style={{ width: '100%'   }}>
               <Option value="passport">Passport</Option>
               <Option value="travelDocument">Travel Document</Option>
             </Select>
@@ -60,14 +65,16 @@ const PassportInformationForm = ({ inputData }) => {
                   flex: 1,
                   backgroundColor: disabledInputs.passportNumber ? '#e6e6e6' : 'white',
                   marginRight: '10px',
+                  marginTop: '10px',
                 }}
               />
               <Button
                 type="primary"
-                style={{
+                style={{marginTop: '6px',
                   ...buttonStyle,
                   ...(disabledInputs.passportNumber ? disabledButtonStyle : {}),
                 }}
+                
                 onClick={() => toggleDisabled('passportNumber')}
               >
                 {disabledInputs.passportNumber ? 'Enable' : 'Disable'}
@@ -78,7 +85,7 @@ const PassportInformationForm = ({ inputData }) => {
 
         <div style={{ display: 'flex', alignItems: 'center', width: '100%' }}>
           <Form.Item label="Country/Authority that Issued Passport/Travel Document" style={fullWidthStyle}>
-            <Select defaultValue="" style={{ width: '100%' }}>
+            <Select defaultValue="" style={{ width: '86%' }}>
               <Option value="PAKISTAN">Pakistan</Option>
               <Option value="OTHER">Other</Option>
             </Select>

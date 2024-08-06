@@ -12,6 +12,30 @@ import PersonalInfo2 from "./PersonalInfo2";
 
 const { Option } = Select;
 
+const validateAlphabets = (_, value) => {
+  const regex = /^[A-Za-z\s]*$/;
+  if (!value || regex.test(value)) {
+    return Promise.resolve();
+  }
+  return Promise.reject(new Error("Only alphabetic characters are allowed"));
+};
+
+const validateAlphanumeric = (_, value) => {
+  const regex = /^[A-Za-z0-9\s]*$/;
+  if (!value || regex.test(value)) {
+    return Promise.resolve();
+  }
+  return Promise.reject(new Error("Only alphanumeric characters are allowed"));
+};
+
+const validateNumbers = (_, value) => {
+  const regex = /^[0-9]*$/;
+  if (!value || regex.test(value)) {
+    return Promise.resolve();
+  }
+  return Promise.reject(new Error("Only numeric characters are allowed"));
+};
+
 const PersonalInfo = ({ form }) => {
   const { t } = useTranslation();
 
@@ -28,12 +52,12 @@ const PersonalInfo = ({ form }) => {
         <Form.Item
           label={t("Sur Names")}
           name="surnames"
-          placeholder={t("(e.g., FERNANDEZ GARCIA)")}
           rules={[
             {
               required: true,
               message: `${t("Sur Names")} ${t("is required")}`,
             },
+            { validator: validateAlphabets },
           ]}
         >
           <Input placeholder={t("(e.g., FERNANDEZ GARCIA)")} />
@@ -41,7 +65,13 @@ const PersonalInfo = ({ form }) => {
         <Form.Item
           label={t("Given Names")}
           name="givenNames"
-          rules={[{ required: true, message: t("Given name is required") }]}
+          rules={[
+            {
+              required: true,
+              message: t("Given name is required"),
+            },
+            { validator: validateAlphabets },
+          ]}
         >
           <Input placeholder={t("(e.g., JUAN MIGUEL)")} />
         </Form.Item>
@@ -57,6 +87,7 @@ const PersonalInfo = ({ form }) => {
                 required: !isDisabled,
                 message: t("Full Name in Native Alphabet is required"),
               },
+              { validator: validateAlphabets },
             ]}
           >
             <Input
@@ -127,7 +158,10 @@ const PersonalInfo = ({ form }) => {
         <Form.Item
           label={t("City")}
           name="City"
-          rules={[{ required: true, message: t("City name is required") }]}
+          rules={[
+            { required: true, message: t("City name is required") },
+            { validator: validateAlphabets },
+          ]}
         >
           <Input placeholder={t("Enter City")} />
         </Form.Item>
@@ -135,7 +169,11 @@ const PersonalInfo = ({ form }) => {
 
       <div className="form-row">
         <div style={{ width: "50%" }}>
-          <Form.Item label={t("State/Province")} name="stateProvince">
+          <Form.Item
+            label={t("State/Province")}
+            name="stateProvince"
+            rules={[{ validator: validateAlphabets }]}
+          >
             <Input
               placeholder={t("Enter State/Province")}
               disabled={isDisabledState}

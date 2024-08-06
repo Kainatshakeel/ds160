@@ -293,24 +293,6 @@ const WorkEducationTraining = ({ radioStateUsContact }) => {
           </div>
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
           <div className="form-row">
           <Form.Item
               label={t("Spouse City")}
@@ -342,35 +324,71 @@ const WorkEducationTraining = ({ radioStateUsContact }) => {
       ))}
 
 
-
-
-
-{/* 4th */}
-      {/* {radioStateUsContact.permanentResident === "yes" && (
-        <div>
-        <Form.Item
-                label={t("Permanent resident of a country/region other than your country/region of origin (nationality) indicated above?")}
-                name="countryRegion"
-                rules={[
-                  {
-                    required: true,
-                    message: t("Country/region is required"),
-                  },
-                ]}
-              >
-                <Select placeholder={t("-SELECT ONE-")}>
-                  {countries.map((country) => (
-                    <Option key={country.value} value={country.value}>
-                      {country.label}
-                    </Option>
-                  ))}
-                </Select>
-              </Form.Item>
+{/* 5th */}
+<h1>clan Tribe</h1>
+{radioStateUsContact.clanTribe === "yes" &&
+      telecodeInputs.map((input, index) => (
+        <div className="additional-input-row" key={input.id}>
+          <div className="form-row">
+            <Form.Item
+              label={t("Tribe or Clan language Name")}
+              name={`FatherSurname${input.id}`}
+              rules={[
+                {
+                  required: true,
+                  message: t("Tribe or Clan language Name is required"),
+                },
+              ]}
+            >
+              <Input placeholder={t("Enter Tribe or Clan language Name")} />
+            </Form.Item>
+            <Form.Item
+              label={t("Father Given Names")}
+              name={`FatherGivenName${input.id}`}
+              rules={[
+                {
+                  required: true,
+                  message: t("Father given name is required"),
+                },
+              ]}
+            >
+              <Input placeholder={t("Enter Father given names")} />
+            </Form.Item>         
+          </div>
         </div>
-      )} */}
-
-
-
+      ))}
+      {/* 6th */}
+{radioStateUsContact.traveledCountries === "yes" &&
+      telecodeInputs.map((input, index) => (
+        <div className="additional-input-row" key={input.id}>
+          <div className="form-row">
+            <Form.Item
+              label={t("Tribe or Clan language Name")}
+              name={`FatherSurname${input.id}`}
+              rules={[
+                {
+                  required: true,
+                  message: t("Tribe or Clan language Name is required"),
+                },
+              ]}
+            >
+              <Input placeholder={t("Enter Tribe or Clan language Name")} />
+            </Form.Item>
+            <Form.Item
+              label={t("Father Given Names")}
+              name={`FatherGivenName${input.id}`}
+              rules={[
+                {
+                  required: true,
+                  message: t("Father given name is required"),
+                },
+              ]}
+            >
+              <Input placeholder={t("Enter Father given names")} />
+            </Form.Item>         
+          </div>
+        </div>
+      ))}
 
 
    

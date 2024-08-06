@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import moment from 'moment';
 import { Button, DatePicker, Form, Input, Select } from "antd";
 import { useTranslation } from "react-i18next";
 import "./personalinformation.css";
@@ -7,7 +8,7 @@ import usePersonalInfo from "../../../Hooks/usepersonalInfo";
 import PersonalInfo2 from "./PersonalInfo2";
 import { useDispatch, useSelector } from "react-redux";
 import { saveFormData } from "../../../redux/formSlice/FormSlice";
-import moment from "moment";
+
 
 const { Option } = Select;
 

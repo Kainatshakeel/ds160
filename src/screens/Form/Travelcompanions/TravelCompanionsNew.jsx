@@ -255,13 +255,7 @@ const TravelCompanionsNew = ({ radioStateTravel }) => {
                 <Form.Item
                   label={t('Street Address Line 1')}
                   name="streetAddress1"
-                  rules={[
-                    {
-                      required: true,
-                      message: t('Street Address Line 1 is required'),
-                    },
-                    { validator: validateAlphabets },
-                  ]}
+
                 >
                   <Input placeholder={t('Street Address Line 1')} />
                 </Form.Item>
@@ -363,7 +357,7 @@ const TravelCompanionsNew = ({ radioStateTravel }) => {
                     required: true,
                     message: t('Street Address Line 1 is required'),
                   },
-                  { validator: validateAlphabets },
+            
                 ]}
               >
                 <Input placeholder={t('Street Address Line 1')} />

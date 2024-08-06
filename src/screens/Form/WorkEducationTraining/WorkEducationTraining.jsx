@@ -11,6 +11,22 @@ import TextArea from "antd/es/input/TextArea";
 
 const { Option } = Select;
 
+const validateAlphabets = (_, value) => {
+  const regex = /^[A-Za-z\s]*$/;
+  if (!value || regex.test(value)) {
+    return Promise.resolve();
+  }
+  return Promise.reject(new Error("Please enter a valid alphabet"));
+};
+
+const validateNumbers = (_, value) => {
+  const regex = /^[0-9]*$/;
+  if (!value || regex.test(value)) {
+    return Promise.resolve();
+  }
+  return Promise.reject(new Error("Please enter a valid numeric value"));
+};
+
 const WorkEducationTraining = ({ radioStateUsContact }) => {
   const { t } = useTranslation();
   const [telecodeInputs, setTelecodeInputs] = useState([{ id: 1 }]);
@@ -30,6 +46,7 @@ const WorkEducationTraining = ({ radioStateUsContact }) => {
                       required: true,
                       message: t("Father surname is required"),
                     },
+                    { validator: validateAlphabets },
                   ]}
                 >
                   <Input placeholder={t("Enter Father surnames")} />
@@ -42,6 +59,7 @@ const WorkEducationTraining = ({ radioStateUsContact }) => {
                       required: true,
                       message: t("Father given name is required"),
                     },
+                    { validator: validateAlphabets },
                   ]}
                 >
                   <Input placeholder={t("Enter Father given names")} />
@@ -62,13 +80,13 @@ const WorkEducationTraining = ({ radioStateUsContact }) => {
                 </Form.Item>
                 <Form.Item
                   label={t("Father Status")}
-                  name="fatherStatus"
+                  name={`fatherStatus${input.id}`}
                   rules={[
-                    { required: true, message: t("fatherStatus is required") },
+                    { required: true, message: t("Father Status is required") },
                   ]}
                 >
                   <Select
-                    placeholder={t("Select father Status")}
+                    placeholder={t("Select Father Status")}
                     style={{ height: "40px" }}
                   >
                     {fatherStatus.map((option) => (
@@ -95,6 +113,7 @@ const WorkEducationTraining = ({ radioStateUsContact }) => {
                       required: true,
                       message: t("Mother surname is required"),
                     },
+                    { validator: validateAlphabets },
                   ]}
                 >
                   <Input placeholder={t("Enter Mother surnames")} />
@@ -107,6 +126,7 @@ const WorkEducationTraining = ({ radioStateUsContact }) => {
                       required: true,
                       message: t("Mother given name is required"),
                     },
+                    { validator: validateAlphabets },
                   ]}
                 >
                   <Input placeholder={t("Enter Mother given names")} />
@@ -127,13 +147,13 @@ const WorkEducationTraining = ({ radioStateUsContact }) => {
                 </Form.Item>
                 <Form.Item
                   label={t("Mother Status")}
-                  name="motherStatus"
+                  name={`motherStatus${input.id}`}
                   rules={[
                     { required: true, message: t("Mother Status is required") },
                   ]}
                 >
                   <Select
-                    placeholder={t("Select father Status")}
+                    placeholder={t("Select Mother Status")}
                     style={{ height: "40px" }}
                   >
                     {fatherStatus.map((option) => (
@@ -160,6 +180,7 @@ const WorkEducationTraining = ({ radioStateUsContact }) => {
                       required: true,
                       message: t("Immediate Relatives surname is required"),
                     },
+                    { validator: validateAlphabets },
                   ]}
                 >
                   <Input
@@ -168,23 +189,24 @@ const WorkEducationTraining = ({ radioStateUsContact }) => {
                 </Form.Item>
                 <Form.Item
                   label={t("Immediate Relatives Given Names")}
-                  name={`immediateRelatives${input.id}`}
+                  name={`immediateRelativesGivenName${input.id}`}
                   rules={[
                     {
                       required: true,
                       message: t("Immediate Relatives given name is required"),
                     },
+                    { validator: validateAlphabets },
                   ]}
                 >
                   <Input
-                    placeholder={t("Immediate Relatives Father given names")}
+                    placeholder={t("Enter Immediate Relatives given names")}
                   />
                 </Form.Item>
               </div>
               <div className="form-row">
                 <Form.Item
                   label={t("Relationship To you")}
-                  name="relationship"
+                  name={`relationship${input.id}`}
                   rules={[
                     {
                       required: true,
@@ -205,7 +227,7 @@ const WorkEducationTraining = ({ radioStateUsContact }) => {
                 </Form.Item>
                 <Form.Item
                   label={t("Relative Status")}
-                  name="relativeStatus"
+                  name={`relativeStatus${input.id}`}
                   rules={[
                     {
                       required: true,
@@ -229,34 +251,35 @@ const WorkEducationTraining = ({ radioStateUsContact }) => {
           ))}
 
         {/* 4th */}
-
         {radioStateUsContact.spouse === "yes" &&
           telecodeInputs.map((input, index) => (
             <div className="additional-input-row" key={input.id}>
               <div className="form-row">
                 <Form.Item
                   label={t("Spouse Surnames")}
-                  name={`spouse${input.id}`}
+                  name={`spouseSurname${input.id}`}
                   rules={[
                     {
                       required: true,
                       message: t("Spouse surname is required"),
                     },
+                    { validator: validateAlphabets },
                   ]}
                 >
-                  <Input placeholder={t("Spouse  surnames")} />
+                  <Input placeholder={t("Enter Spouse surnames")} />
                 </Form.Item>
                 <Form.Item
                   label={t("Spouse Given Names")}
-                  name={`Spouse${input.id}`}
+                  name={`spouseGivenName${input.id}`}
                   rules={[
                     {
                       required: true,
                       message: t("Spouse given name is required"),
                     },
+                    { validator: validateAlphabets },
                   ]}
                 >
-                  <Input placeholder={t("Spouses given names")} />
+                  <Input placeholder={t("Enter Spouse given names")} />
                 </Form.Item>
               </div>
               <div className="form-row">
@@ -270,13 +293,11 @@ const WorkEducationTraining = ({ radioStateUsContact }) => {
                     },
                   ]}
                 >
-                  <DatePicker
-                    placeholder={t("Spouse date of birth surnames")}
-                  />
+                  <DatePicker placeholder={t("Enter Spouse date of birth")} />
                 </Form.Item>
                 <Form.Item
                   label={t("Spouse Country/region of origin (Nationality)")}
-                  name="SpouseCountries"
+                  name={`spouseCountry${input.id}`}
                   rules={[
                     {
                       required: true,
@@ -304,19 +325,20 @@ const WorkEducationTraining = ({ radioStateUsContact }) => {
               <div className="form-row">
                 <Form.Item
                   label={t("Spouse City")}
-                  name={`SpouseCity${input.id}`}
+                  name={`spouseCity${input.id}`}
                   rules={[
                     {
                       required: true,
                       message: t("Spouse City name is required"),
                     },
+                    { validator: validateAlphabets },
                   ]}
                 >
-                  <Input placeholder={t("Spouse City")} />
+                  <Input placeholder={t("Enter Spouse City")} />
                 </Form.Item>
                 <Form.Item
                   label={t("Spouse Address")}
-                  name="spouseAddress"
+                  name={`spouseAddress${input.id}`}
                   rules={[
                     {
                       required: true,
@@ -343,7 +365,7 @@ const WorkEducationTraining = ({ radioStateUsContact }) => {
         {radioStateUsContact.clanTribe === "yes" &&
           telecodeInputs.map((input, index) => (
             <div className="additional-input-row" key={input.id}>
-        <h1>Clan Tribe</h1>
+              <h1>Clan Tribe</h1>
               <div className="form-row">
                 <Form.Item
                   label={t("Tribe or Clan Name")}
@@ -353,18 +375,20 @@ const WorkEducationTraining = ({ radioStateUsContact }) => {
                       required: true,
                       message: t("Tribe or Clan Name is required"),
                     },
+                    { validator: validateAlphabets },
                   ]}
                 >
                   <Input placeholder={t("Enter Tribe or Clan Name")} />
                 </Form.Item>
                 <Form.Item
                   label={t(" Tribe or Clan Language Name")}
-                  name={`languageName${input.id}`}
+                  name={`clanLanguageName${input.id}`}
                   rules={[
                     {
                       required: true,
                       message: t("Language Name is required"),
                     },
+                    { validator: validateAlphabets },
                   ]}
                 >
                   <Input placeholder={t("Enter Language Name")} />
@@ -380,11 +404,11 @@ const WorkEducationTraining = ({ radioStateUsContact }) => {
               telecodeInputs.map((input, index) => (
                 <Form.Item
                   label={t("Traveled Country/region ")}
-                  name="travelCountries"
+                  name={`traveledCountry${input.id}`}
                   rules={[
                     {
                       required: true,
-                      message: t("Travel Country/region  is required"),
+                      message: t("Traveled Country/region  is required"),
                     },
                   ]}
                 >
@@ -405,7 +429,7 @@ const WorkEducationTraining = ({ radioStateUsContact }) => {
               telecodeInputs.map((input, index) => (
                 <Form.Item
                   label={t("Organization Name")}
-                  name={`OrganizationName${input.id}`}
+                  name={`organizationName${input.id}`}
                   rules={[
                     {
                       required: true,
@@ -424,11 +448,11 @@ const WorkEducationTraining = ({ radioStateUsContact }) => {
       {radioStateUsContact.servedMilitary === "yes" &&
         telecodeInputs.map((input, index) => (
           <div className="additional-input-row" key={input.id}>
-      <h1>Served Military </h1>
+            <h1>Served Military </h1>
             <div className="form-row">
               <Form.Item
                 label={t("Military Country/region ")}
-                name="MilitaryCountries"
+                name={`militaryCountry${input.id}`}
                 rules={[
                   {
                     required: true,
@@ -449,15 +473,16 @@ const WorkEducationTraining = ({ radioStateUsContact }) => {
               </Form.Item>
               <Form.Item
                 label={t(" Branch of Service")}
-                name={`languageName${input.id}`}
+                name={`branchService${input.id}`}
                 rules={[
                   {
                     required: true,
-                    message: t("Language Name is required"),
+                    message: t("Branch of Service is required"),
                   },
+                  { validator: validateAlphabets },
                 ]}
               >
-                <Input placeholder={t("Enter Language Name")} />
+                <Input placeholder={t("Enter Branch of Service")} />
               </Form.Item>
             </div>
             <div className="form-row">
@@ -469,6 +494,7 @@ const WorkEducationTraining = ({ radioStateUsContact }) => {
                     required: true,
                     message: t("Rank/Position is required"),
                   },
+                  { validator: validateAlphabets },
                 ]}
               >
                 <Input placeholder={t("Enter Rank/Position")} />
@@ -481,6 +507,7 @@ const WorkEducationTraining = ({ radioStateUsContact }) => {
                     required: true,
                     message: t("Military Specialty is required"),
                   },
+                  { validator: validateAlphabets },
                 ]}
               >
                 <Input placeholder={t("Enter Military Specialty")} />
@@ -542,7 +569,7 @@ const WorkEducationTraining = ({ radioStateUsContact }) => {
             <div className="form-row">
               <Form.Item
                 label={t(" Explain your other served Skills")}
-                name={`specializedSkills${input.id}`}
+                name={`otherServedSkills${input.id}`}
                 rules={[
                   {
                     required: true,

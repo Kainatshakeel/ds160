@@ -1,113 +1,261 @@
-import React from 'react';
-import { Form, Input, Button, Select, Checkbox } from 'antd';
-import useContactForm from '../../../Hooks/useContact';
+import React, { useState } from "react";
+import { Button, Form, Input, Select } from "antd";
+import { useTranslation } from "react-i18next";
+import "../Stepper.scss";
+import { relationshipToYou, usStates } from "../../../assets/StaticData";
 
 const { Option } = Select;
 
-const USContactForm = () => {
-  const [form] = Form.useForm();
-  const {
-    showAdditionalFields,
-    handleRelationshipChange,
-    disableSurname,
-    setDisableSurname,
-    disableGivenNames,
-    setDisableGivenNames,
-    disableOrganizationName,
-    setDisableOrganizationName,
-    disableEmailAddress,
-    setDisableEmailAddress,
-    onFormValuesChange,
-  } = useContactForm(form);
+const USContact = ({ form }) => {
+  const { t } = useTranslation();
+  const [isDisabled, setIsDisabled] = useState(false);
+  const [isDisabledState, setIsDisabledState] = useState(false);
+  const [isDisabledStateEmail, setIsDisabledStateEmail] = useState(false);
 
-  const onFinish = (values) => {
-    console.log('Form Values:', values);
+  const handleDisableClick = () => {
+    setIsDisabled(!isDisabled);
+  };
+
+  const handleDisableStateClick = () => {
+    setIsDisabledState(!isDisabledState);
+  };
+
+  const handleDisableStateEmailClick = () => {
+    setIsDisabledStateEmail(!isDisabledStateEmail);
   };
 
   return (
-    <div>
-      <h2 style={{ color: 'black', textAlign: 'left' }}>U.S. Point of Contact Information</h2>
-      <Form
-        layout="vertical"
-        form={form}
-        onFinish={onFinish}
-        onValuesChange={onFormValuesChange}
-      >
-        <Form.Item label="Surnames" name="surnames">
-          <Input disabled={disableSurname} />
+    <>
+      <h1>Contact Person or Organization in the United States</h1>
+      <div className="form-row">
+        <Form.Item
+          label={t("Contact Person Surname")}
+          name="contactPersonName"
+          placeholder={t("(e.g., )")}
+          rules={[
+            {
+              required: true,
+              message: `${t("Sur Names")} ${t("is required")}`,
+            },
+          ]}
+        >
+          <Input placeholder={t("(e.g., FERNANDEZ GARCIA)")} />
         </Form.Item>
-        <Form.Item name="doNotKnowSurname" valuePropName="checked">
-          <Checkbox onChange={(e) => setDisableSurname(e.target.checked)}>Do Not Know</Checkbox>
+        <Form.Item
+          label={t(" Contact Person Given Name")}
+          name="contactPersonGivenNames"
+          rules={[{ required: true, message: t("Given name is required") }]}
+        >
+          <Input placeholder={t("(e.g., JUAN MIGUEL)")} />
         </Form.Item>
+      </div>
+      <div className="form-row" style={{ display: "flex" }}>
+        <div style={{ width: "50%" }}>
+          <Form.Item
+            label={t("Organization Name")}
+            name="organizationName"
+            rules={[
+              {
+                required: !isDisabled,
+                message: t("Organization Name  is required"),
+              },
+            ]}
+          >
+            <Input
+              placeholder={t("(e.g Reliance Industries)")}
+              disabled={isDisabled}
+              style={{
+              backgroundColor: isDisabled ? "#d9d9d9" : "white",
+            }}
+            />
+          </Form.Item>
+        </div>
+        <div style={{ width: "50%" }}>
+          <Button
+            className="disable-button"
+            type="primary"
+            onClick={handleDisableClick}
+            style={{
+              backgroundColor: isDisabled ? "#f5222d" : "#1890ff",
+              borderColor: isDisabled ? "#f5222d" : "#1890ff",
+              marginBottom: "30px",
+              width: "100%",
+              marginTop: "30px",
+              height: "40px",
+            }}
+          >
+            {isDisabled
+              ? t("I have Organization Name ")
+              : t("I don't know Organization Name ")}
+          </Button>
+        </div>
+      </div>
 
-        <Form.Item label="Given Names" name="givenNames">
-          <Input disabled={disableGivenNames} />
+      <div className="form-row" style={{ width: "100%", marginTop: "1px" }}>
+        <Form.Item
+          label={t("Relationship to You")}
+          name="relationshipToYou"
+          rules={[
+            { required: true, message: t("Relationship To You Is required") },
+          ]}
+        >
+          <Select
+            placeholder={t("Select Relationship To You ")}
+            style={{ height: "40px" }}
+          >
+            {relationshipToYou.map((option) => (
+              <Option key={option.value} value={option.value}>
+                {option.label}
+              </Option>
+            ))}
+          </Select>
         </Form.Item>
-        <Form.Item name="doNotKnowGivenNames" valuePropName="checked">
-          <Checkbox onChange={(e) => setDisableGivenNames(e.target.checked)}>Do Not Know</Checkbox>
+        <Form.Item
+          label={t("US street address (Line 1)")}
+          name="relationaddress1"
+          rules={[
+            {
+              required: !isDisabled,
+              message: t("US street address (Line 1)  is required"),
+            },
+          ]}
+        >
+          <Input
+            placeholder={t("Enter US street address (Line 1)")}
+            disabled={isDisabled}
+            style={{
+              backgroundColor: isDisabled ? "#d9d9d9" : "white",
+            }}
+          />
         </Form.Item>
+      </div>
 
-        <Form.Item label="Organization Name" name="organizationName">
-          <Input disabled={disableOrganizationName} />
-        </Form.Item>
-        <Form.Item name="doNotKnowOrganizationName" valuePropName="checked">
-          <Checkbox onChange={(e) => setDisableOrganizationName(e.target.checked)}>Do Not Know</Checkbox>
+      <div className="form-row">
+        <Form.Item
+          label={t("US street address (Line 2)")}
+          name="relationaddress2"
+          rules={[
+            {
+              required: true,
+              message: t("US street address (Line 2) is required"),
+            },
+          ]}
+        >
+          <Input
+            placeholder=" Enter US street address (Line 2)"
+            style={{ width: "100%" }}
+          />
         </Form.Item>
 
         <Form.Item
-          name="relationship"
-          label="Relationship to You"
-          rules={[{ required: true, message: 'Please select your relationship!' }]}
+          label={t("City")}
+          name="City"
+          rules={[{ required: true, message: t("City name is required") }]}
         >
-          <Select placeholder="- SELECT ONE -" onChange={handleRelationshipChange}>
-            <Option value="relative">RELATIVE</Option>
-            <Option value="spouse">SPOUSE</Option>
-            <Option value="friend">FRIEND</Option>
-            <Option value="businessAssociate">BUSINESS ASSOCIATE</Option>
-            <Option value="employer">EMPLOYER</Option>
-            <Option value="schoolOfficial">SCHOOL OFFICIAL</Option>
-            <Option value="other">OTHER</Option>
-          </Select>
+          <Input placeholder={t(" Enter City")} />
+        </Form.Item>
+      </div>
+
+      <div className="form-row">
+        <div style={{ display: "block", width: "50%" }}>
+          <Form.Item
+            label={t("State/Province of contact Person")}
+            name="stateProvince"
+          >
+            <Select
+              placeholder={t("Select State/Province Contact Person ")}
+              disabled={isDisabledState}
+              style={{ height: "40px" }}
+            >
+              {usStates.map((option) => (
+                <Option key={option.value} value={option.value}>
+                  {option.label}
+                </Option>
+              ))}
+            </Select>
+          </Form.Item>
+        </div>
+
+        <div style={{ display: "block", width: "50%" }}>
+          <Button
+            className="disable-button"
+            type="primary"
+            onClick={handleDisableStateClick}
+            style={{
+              backgroundColor: isDisabledState ? "#f5222d" : "#1890ff",
+              borderColor: isDisabledState ? "#f5222d" : "#1890ff",
+              marginBottom: "30px",
+              width: "100%",
+              marginTop: "30px",
+              height: "40px",
+            }}
+          >
+            {isDisabledState
+              ? t("Know State/Province")
+              : t("Don't know State/Province")}
+          </Button>
+        </div>
+      </div>
+      <div className="form-row">
+        <Form.Item
+          label={t("Zip Code if(known)")}
+          name="zipCodeContact"
+          rules={[{ required: true, message: t("Zip Code is required") }]}
+        >
+          <Input
+            placeholder="(e.g 55555 or 55555/55555)"
+            style={{ width: "100%" }}
+          />
         </Form.Item>
 
-        {showAdditionalFields && (
-          <>
-            <h3 style={{ color: 'black', textAlign: 'left' }}>Address and Phone Number of Point of Contact</h3>
-            <Form.Item label="U.S. Street Address (Line 1)" name="streetAddress1">
-              <Input />
-            </Form.Item>
-            <Form.Item label="U.S. Street Address (Line 2) *Optional" name="streetAddress2">
-              <Input />
-            </Form.Item>
-            <Form.Item label="City" name="city">
-              <Input />
-            </Form.Item>
-            <Form.Item label="State" name="state">
-              <Select placeholder="- SELECT ONE -">
-                <Option value="state1">State 1</Option>
-                <Option value="state2">State 2</Option>
-                <Option value="state3">State 3</Option>
-               
-              </Select>
-            </Form.Item>
-            <Form.Item label="ZIP Code (if known)" name="zipCode">
-              <Input placeholder="e.g., 55555 or 55555-5555" />
-            </Form.Item>
-            <Form.Item label="Phone Number" name="phoneNumber">
-              <Input placeholder="e.g., 5555555555" />
-            </Form.Item>
-            <Form.Item label="Email Address" name="email">
-              <Input placeholder="e.g., emailaddress@example.com" disabled={disableEmailAddress} />
-            </Form.Item>
-            <Form.Item name="doesNotApplyEmail" valuePropName="checked">
-              <Checkbox onChange={(e) => setDisableEmailAddress(e.target.checked)}>Does Not Apply</Checkbox>
-            </Form.Item>
-          </>
-        )}
-        
-      </Form>
-    </div>
+        <Form.Item
+          label={t("Phone Number")}
+          name="phoneNumberContact"
+          rules={[{ required: true, message: t("Phone Number is required") }]}
+        >
+          <Input placeholder={t("(e.g 55555555555555)")} />
+        </Form.Item>
+      </div>
+      <div className="form-row">
+        <div style={{ display: "block", width: "50%" }}>
+          <Form.Item
+            label={t("Email Address")}
+            name="emailAddressContact"
+            rules={[
+              { required: !isDisabledStateEmail, message: t("Email Address is required") },
+            ]}
+          >
+            <Input
+              placeholder="(e.g emailAddress2gmail.com)"
+              style={{
+              backgroundColor: isDisabledStateEmail ? "#d9d9d9" : "white",
+            }}
+             
+            />
+          </Form.Item>
+        </div>
+        <div style={{ display: "block", width: "50%" }}>
+          <Button
+            className="disable-button"
+            type="primary"
+            onClick={handleDisableStateEmailClick}
+            style={{
+             backgroundColor: isDisabledStateEmail ? "#f5222d" : "#1890ff",
+              borderColor: isDisabledStateEmail ? "#f5222d" : "#1890ff",
+              marginBottom: "30px",
+              width: "100%",
+              marginTop: "30px",
+              height: "40px",
+            }}
+          >
+            {isDisabledStateEmail
+              ? t("I know Email Address")
+              : t("I don't know Email Address")}
+          </Button>
+        </div>
+      </div>
+    </>
   );
 };
 
-export default USContactForm;
+export default USContact;

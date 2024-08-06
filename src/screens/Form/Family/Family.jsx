@@ -256,19 +256,18 @@ const Family = ({ setRadioStateUsContact, radioStateUsContact }) => {
 
 
 
-    {/* 6 */}
+    {/* 7 */}
     <div className="qna-section" style={{ display: "block" }}>
         <div className="question">
-          Q: Do you have current Work/Education/Training? 
+          Q: Where you previously employed? 
         </div>
         <div className="answer">
           <span className="question" style={{ margin: "0 5px 20px 0" }}>
             A:
           </span>
-          <Form.Item name="us_permanent_resident" rules={[{ required: true, message: "Please select an option" }]}>
+          <Form.Item name="previouslyEmployed" rules={[{ required: true, message: "Please select an option" }]}>
             <Radio.Group
-              onChange={(e) => handleRadioChange(e, "permanentResident")}
-              value={radioStateUsContact.permanentResident}
+             onChange={(e) => setRadioStateUsContact((prevState) => ({ ...prevState, previouslyEmployed : e.target.value }))}
             >
               <Radio value="yes">Yes</Radio>
               <Radio value="no">No</Radio>
@@ -277,18 +276,57 @@ const Family = ({ setRadioStateUsContact, radioStateUsContact }) => {
         </div>
       </div>
 
-      {/* 7 */}
+      {/* 8 */}
       <div className="qna-section">
         <div className="question">
-          {t("Q: Are you traveling as part of a group or organization?")}
+          {t("Q: Have you attended any educational institutions at a secondary level or above?")}
         </div>
         <div className="answer">
           <span className="question" style={{ margin: "0 5px 20px 0" }}>
             {t("A")}:
           </span>
-          <Form.Item name="refused_visa" rules={[{ required: true, message: "Please select an option" }]}>
+          <Form.Item name="attendedEducation" rules={[{ required: true, message: "Please select an option" }]}>
             <Radio.Group
-             onChange={(e) => setRadioStateUsContact((prevState) => ({ ...prevState, travelWithPerson: e.target.value }))}
+             onChange={(e) => setRadioStateUsContact((prevState) => ({ ...prevState,attendedEducation : e.target.value }))}
+            >
+              <Radio value="yes">Yes</Radio>
+              <Radio value="no">No</Radio>
+            </Radio.Group>
+          </Form.Item>
+        </div>
+      </div>
+
+       {/* 8 */}
+       <div className="qna-section">
+        <div className="question">
+          {t("Q: Do you belong to a tribe or a clan?")}
+        </div>
+        <div className="answer">
+          <span className="question" style={{ margin: "0 5px 20px 0" }}>
+            {t("A")}:
+          </span>
+          <Form.Item name="clanTribe" rules={[{ required: true, message: "Please select an option" }]}>
+            <Radio.Group
+             onChange={(e) => setRadioStateUsContact((prevState) => ({ ...prevState, clanTribe : e.target.value }))}
+            >
+              <Radio value="yes">Yes</Radio>
+              <Radio value="no">No</Radio>
+            </Radio.Group>
+          </Form.Item>
+        </div>
+      </div>
+          {/* 8 */}
+          <div className="qna-section">
+        <div className="question">
+          {t("Q: Have you traveled to any countries/regions within the last five years?")}
+        </div>
+        <div className="answer">
+          <span className="question" style={{ margin: "0 5px 20px 0" }}>
+            {t("A")}:
+          </span>
+          <Form.Item name="traveledCountries" rules={[{ required: true, message: "Please select an option" }]}>
+            <Radio.Group
+             onChange={(e) => setRadioStateUsContact((prevState) => ({ ...prevState, traveledCountries : e.target.value }))}
             >
               <Radio value="yes">Yes</Radio>
               <Radio value="no">No</Radio>

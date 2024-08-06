@@ -7,6 +7,7 @@ import {
     stayOfLength,
     usStates,
   } from "../../../assets/StaticData";
+  import"./TravelCompanionsnew.scss"
 
 const { Option } = Select;
 
@@ -102,7 +103,7 @@ const TravelCompanionsNew = ({ radioStateTravel }) => {
 {/* 4th */}
       {radioStateTravel.permanentResident === "yes" && (
         <div>
-        <Form.Item
+        <Form.Item style={{ marginTop: "50px", width: "100%" }}
                 label={t("Permanent resident of a country/region other than your country/region of origin (nationality) indicated above?")}
                 name="countryRegion"
                 rules={[

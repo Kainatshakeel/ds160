@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { Form, Input, Select, DatePicker, Button } from "antd";
 import "./adressandphone.css";
+import { PlusOutlined } from "@ant-design/icons";
 
 const { Option } = Select;
 
@@ -51,13 +52,12 @@ const AddressAndPhoneInformation = ({ radioState }) => {
     <div>
       {radioState.beenInUS === "yes" && (
         <div>
-          <h2 style={{ textAlign: "left" }}>U.S. Visit Information</h2>
           <Form layout="vertical">
-            <div className="form-row">
-              <Form.Item label="Date Arrived">
+            <div className="form-row" style={{ display: 'flex' }}>
+              <Form.Item label="Date Arrived" style={{ flex: 1 ,marginTop:"5px"}}>
                 <DatePicker placeholder="Select Date" format="YYYY-MM-DD" />
               </Form.Item>
-              <Form.Item label="Length of Stay">
+              <Form.Item label="Length of Stay" style={{ flex: 1 }}>
                 <Select placeholder="-SELECT ONE-">
                   <Option value="less_than_a_month">Less than a month</Option>
                   <Option value="1-3_months">1-3 months</Option>
@@ -72,10 +72,9 @@ const AddressAndPhoneInformation = ({ radioState }) => {
 
       {radioState.driversLicense === "yes" && (
         <div>
-          <h2 style={{ textAlign: "left" }}>Driver’s License Information</h2>
           <Form layout="vertical">
-            <div className="form-row">
-              <Form.Item label="Driver's License Number">
+            <div className="form-row" style={{ display: 'flex' }}>
+              <Form.Item label="Driver's License Number" style={{ flex: 1 }}>
                 <div style={{ display: 'flex', alignItems: 'center' }}>
                   <Input
                     placeholder="Driver's License Number"
@@ -97,7 +96,7 @@ const AddressAndPhoneInformation = ({ radioState }) => {
                   </Button>
                 </div>
               </Form.Item>
-              <Form.Item label="State of Driver's License">
+              <Form.Item label="State of Driver's License" style={{ flex: 1 }}>
                 <Select placeholder="-SELECT ONE-">
                   <Option value="california">California</Option>
                   <Option value="texas">Texas</Option>
@@ -110,13 +109,12 @@ const AddressAndPhoneInformation = ({ radioState }) => {
 
       {radioState.issuedUSVisa === "yes" && (
         <div>
-          <h2 style={{ textAlign: "left" }}>U.S. Visa Information</h2>
           <Form layout="vertical">
-            <div className="form-row">
-              <Form.Item label="Date Last Visa Was Issued" required>
+            <div className="form-row" style={{ display: 'flex' }}>
+              <Form.Item label="Date Last Visa Was Issued" required style={{ flex: 1 }}>
                 <DatePicker placeholder="Select Date" format="YYYY-MM-DD" />
               </Form.Item>
-              <Form.Item label="Visa Number">
+              <Form.Item label="Visa Number" style={{ flex: 1 }}>
                 <div style={{ display: 'flex', alignItems: 'center' }}>
                   <Input
                     placeholder="Visa Number"
@@ -145,13 +143,12 @@ const AddressAndPhoneInformation = ({ radioState }) => {
 
       {radioState.lostVisa === "yes" && (
         <div>
-          <h2 style={{ textAlign: "left" }}>Lost U.S. Visa Information</h2>
           <Form layout="vertical">
-            <div className="form-row">
-              <Form.Item label="Enter year visa was lost or stolen:">
+            <div className="form-row" style={{ display: 'flex' }}>
+              <Form.Item label="Enter year visa was lost or stolen:" style={{ flex: 1 }}>
                 <Input placeholder="Year" />
               </Form.Item>
-              <Form.Item label="Explain">
+              <Form.Item label="Explain" style={{ flex: 1 }}>
                 <Input.TextArea placeholder="Explain" />
               </Form.Item>
             </div>
@@ -161,10 +158,12 @@ const AddressAndPhoneInformation = ({ radioState }) => {
 
       {radioState.revokedVisa === "yes" && (
         <div>
-          <h2 style={{ textAlign: "left" }}>Revoked U.S. Visa Information</h2>
           <Form layout="vertical">
-            <div className="form-row">
-              <Form.Item label="Explain">
+            <div className="form-row" style={{ display: 'flex' }}>
+              <Form.Item label="Explain Revoked U.S. Visa Information" style={{ flex: 1 }}>
+                <Input.TextArea placeholder="Explain" />
+              </Form.Item>
+              <Form.Item label="Explain Refused U.S. Visa Information" style={{ flex: 1 }}>
                 <Input.TextArea placeholder="Explain" />
               </Form.Item>
             </div>
@@ -174,10 +173,12 @@ const AddressAndPhoneInformation = ({ radioState }) => {
 
       {radioState.refusedVisa === "yes" && (
         <div>
-          <h2 style={{ textAlign: "left" }}>Refused U.S. Visa Information</h2>
           <Form layout="vertical">
-            <div className="form-row">
-              <Form.Item label="Explain">
+            <div className="form-row" style={{ display: 'flex' }}>
+              <Form.Item label="Explain Refused U.S. Visa Information" style={{ flex: 1 }}>
+                <Input.TextArea placeholder="Explain" />
+              </Form.Item>
+              <Form.Item label="Explain Revoked U.S. Visa Information" style={{ flex: 1 }}>
                 <Input.TextArea placeholder="Explain" />
               </Form.Item>
             </div>
@@ -187,10 +188,12 @@ const AddressAndPhoneInformation = ({ radioState }) => {
 
       {radioState.permanentResident === "yes" && (
         <div>
-          <h2 style={{ textAlign: "left" }}>Permanent Resident Information</h2>
           <Form layout="vertical">
-            <div className="form-row">
-              <Form.Item label="Explain">
+            <div className="form-row" style={{ display: 'flex' }}>
+              <Form.Item label="Explain Permanent Resident Information" style={{ flex: 1 }}>
+                <Input.TextArea placeholder="Explain" />
+              </Form.Item>
+              <Form.Item label="Explain Immigrant Petition Information" style={{ flex: 1 }}>
                 <Input.TextArea placeholder="Explain" />
               </Form.Item>
             </div>
@@ -200,10 +203,12 @@ const AddressAndPhoneInformation = ({ radioState }) => {
 
       {radioState.immigrantPetition === "yes" && (
         <div>
-          <h2 style={{ textAlign: "left" }}>Immigrant Petition Information</h2>
           <Form layout="vertical">
-            <div className="form-row">
-              <Form.Item label="Explain">
+            <div className="form-row" style={{ display: 'flex' }}>
+              <Form.Item label="Explain Immigrant Petition Information" style={{ flex: 1 }}>
+                <Input.TextArea placeholder="Explain" />
+              </Form.Item>
+              <Form.Item label="Explain Permanent Resident Information" style={{ flex: 1 }}>
                 <Input.TextArea placeholder="Explain" />
               </Form.Item>
             </div>
@@ -213,13 +218,12 @@ const AddressAndPhoneInformation = ({ radioState }) => {
 
       {radioState.mailingAddressSame === "yes" && (
         <div>
-          <h2 style={{ textAlign: "left" }}>Phone</h2>
           <Form layout="vertical">
-            <div className="form-row">
-              <Form.Item label="Primary Phone Number">
+            <div className="form-row" style={{ display: 'flex' }}>
+              <Form.Item label="Primary Phone Number" style={{ flex: 1 }}>
                 <Input placeholder="Primary Phone Number" />
               </Form.Item>
-              <Form.Item label="Secondary Phone Number">
+              <Form.Item label="Secondary Phone Number" style={{ flex: 1 }}>
                 <div style={{ display: 'flex', alignItems: 'center' }}>
                   <Input
                     placeholder="Secondary Phone Number"
@@ -242,8 +246,8 @@ const AddressAndPhoneInformation = ({ radioState }) => {
                 </div>
               </Form.Item>
             </div>
-            <div className="form-row">
-              <Form.Item label="Work Phone Number">
+            <div className="form-row" style={{ display: 'flex' }}>
+              <Form.Item label="Work Phone Number" style={{ flex: 1 }}>
                 <div style={{ display: 'flex', alignItems: 'center' }}>
                   <Input
                     placeholder="Work Phone Number"
@@ -272,21 +276,20 @@ const AddressAndPhoneInformation = ({ radioState }) => {
 
       {radioState.mailingAddressSame === "no" && (
         <div>
-          <h2 style={{ textAlign: "left" }}>Provide your mailing address:</h2>
           <Form layout="vertical">
-            <div className="form-row">
-              <Form.Item label="Street Address (Line 1)">
+            <div className="form-row" style={{ display: 'flex' }}>
+              <Form.Item label="Street Address (Line 1)" style={{ flex: 1 }}>
                 <Input placeholder="Street Address (Line 1)" />
               </Form.Item>
-              <Form.Item label="Street Address (Line 2) *Optional">
+              <Form.Item label="Street Address (Line 2) *Optional" style={{ flex: 1 }}>
                 <Input placeholder="Street Address (Line 2)" />
               </Form.Item>
             </div>
-            <div className="form-row">
-              <Form.Item label="City">
+            <div className="form-row" style={{ display: 'flex' }}>
+              <Form.Item label="City" style={{ flex: 1 }}>
                 <Input placeholder="City" />
               </Form.Item>
-              <Form.Item label="State/Province">
+              <Form.Item label="State/Province" style={{ flex: 1 }}>
                 <div style={{ display: 'flex', alignItems: 'center' }}>
                   <Input
                     placeholder="State/Province"
@@ -309,8 +312,8 @@ const AddressAndPhoneInformation = ({ radioState }) => {
                 </div>
               </Form.Item>
             </div>
-            <div className="form-row">
-              <Form.Item label="Postal Zone/ZIP Code">
+            <div className="form-row" style={{ display: 'flex' }}>
+              <Form.Item label="Postal Zone/ZIP Code" style={{ flex: 1 }}>
                 <div style={{ display: 'flex', alignItems: 'center' }}>
                   <Input
                     placeholder="Postal Zone/ZIP Code"
@@ -332,7 +335,7 @@ const AddressAndPhoneInformation = ({ radioState }) => {
                   </Button>
                 </div>
               </Form.Item>
-              <Form.Item label="Country/Region">
+              <Form.Item label="Country/Region" style={{ flex: 1 }}>
                 <Select defaultValue="PAKISTAN">
                   <Option value="PAKISTAN">PAKISTAN</Option>
                   {/* Add more options as needed */}
@@ -345,7 +348,6 @@ const AddressAndPhoneInformation = ({ radioState }) => {
 
       {radioState.otherPhoneNumbers === "yes" && (
         <div>
-          <h2 style={{ textAlign: "left" }}>Additional Phone Numbers</h2>
           <Form layout="vertical">
             {phoneNumbers.map((phoneNumber, index) => (
               <div key={index} style={{ marginBottom: 16 }}>
@@ -353,13 +355,14 @@ const AddressAndPhoneInformation = ({ radioState }) => {
                   value={phoneNumber}
                   onChange={(e) => handlePhoneNumberChange(index, e.target.value)}
                   placeholder="Additional Phone Number"
-                  style={{ width: "calc(100% - 32px)", marginRight: 8 }}
+                  style={{ width: "calc(100% - 89px)", marginRight: 8 }}
                 />
-                <Button
-                  type="primary"
+                 <Button
+                  className="add-another-button"
                   onClick={addPhoneNumber}
-                  style={{ marginRight: 8, ...addAnotherButtonStyle }}
+                  style={{ marginRight: 8,marginTop:"15px" }}
                 >
+                  <PlusOutlined className="add-another-button-icon" />
                   Add Another
                 </Button>
                 {phoneNumbers.length > 1 && (

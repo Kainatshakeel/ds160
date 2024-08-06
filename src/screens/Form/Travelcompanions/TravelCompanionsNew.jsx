@@ -223,7 +223,8 @@ const TravelCompanionsNew = ({ radioStateTravel }) => {
                 <Form.Item
                   label={t('Location')}
                   key={location.id}
-                  name={`location${location.id}`}
+                  name={`location`}
+                  // name={`location${location.id}`}
                   rules={[
                     {
                       required: true,
@@ -253,7 +254,7 @@ const TravelCompanionsNew = ({ radioStateTravel }) => {
               <div style={{ display: 'flex', gap: '20px', marginTop: "60px" }}>
                 <Form.Item
                   label={t('Street Address Line 1')}
-                  name="streetAddress"
+                  name="streetAddress1"
                   rules={[
                     {
                       required: true,
@@ -287,7 +288,7 @@ const TravelCompanionsNew = ({ radioStateTravel }) => {
               <div style={{ display: 'flex', gap: '20px' }}>
                 <Form.Item
                   label={t('State')}
-                  name="state"
+                  name="stateTravel"
                   rules={[
                     {
                       required: true,

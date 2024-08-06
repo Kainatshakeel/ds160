@@ -1,137 +1,12 @@
-// import React from 'react';
-// import { Form, Input, Button, Select, Checkbox } from 'antd';
-// import useContactForm from '../../../Hooks/useContact';
-
-// const { Option } = Select;
-
-// const USContactForm = () => {
-//   const [form] = Form.useForm();
-//   const {
-//     showAdditionalFields,
-//     handleRelationshipChange,
-//     disableSurname,
-//     setDisableSurname,
-//     disableGivenNames,
-//     setDisableGivenNames,
-//     disableOrganizationName,
-//     setDisableOrganizationName,
-//     disableEmailAddress,
-//     setDisableEmailAddress,
-//     onFormValuesChange,
-//   } = useContactForm(form);
-
-//   const onFinish = (values) => {
-//     console.log('Form Values:', values);
-//   };
-
-//   return (
-//     <div>
-//       <h2 style={{ color: 'black', textAlign: 'left' }}>U.S. Point of Contact Information</h2>
-//       <Form
-//         layout="vertical"
-//         form={form}
-//         onFinish={onFinish}
-//         onValuesChange={onFormValuesChange}
-//       >
-//         <Form.Item label="Surnames" name="surnames">
-//           <Input disabled={disableSurname} />
-//         </Form.Item>
-//         <Form.Item name="doNotKnowSurname" valuePropName="checked">
-//           <Checkbox onChange={(e) => setDisableSurname(e.target.checked)}>Do Not Know</Checkbox>
-//         </Form.Item>
-
-//         <Form.Item label="Given Names" name="givenNames">
-//           <Input disabled={disableGivenNames} />
-//         </Form.Item>
-//         <Form.Item name="doNotKnowGivenNames" valuePropName="checked">
-//           <Checkbox onChange={(e) => setDisableGivenNames(e.target.checked)}>Do Not Know</Checkbox>
-//         </Form.Item>
-
-//         <Form.Item label="Organization Name" name="organizationName">
-//           <Input disabled={disableOrganizationName} />
-//         </Form.Item>
-//         <Form.Item name="doNotKnowOrganizationName" valuePropName="checked">
-//           <Checkbox onChange={(e) => setDisableOrganizationName(e.target.checked)}>Do Not Know</Checkbox>
-//         </Form.Item>
-
-//         <Form.Item
-//           name="relationship"
-//           label="Relationship to You"
-//           rules={[{ required: true, message: 'Please select your relationship!' }]}
-//         >
-//           <Select placeholder="- SELECT ONE -" onChange={handleRelationshipChange}>
-//             <Option value="relative">RELATIVE</Option>
-//             <Option value="spouse">SPOUSE</Option>
-//             <Option value="friend">FRIEND</Option>
-//             <Option value="businessAssociate">BUSINESS ASSOCIATE</Option>
-//             <Option value="employer">EMPLOYER</Option>
-//             <Option value="schoolOfficial">SCHOOL OFFICIAL</Option>
-//             <Option value="other">OTHER</Option>
-//           </Select>
-//         </Form.Item>
-
-//         {showAdditionalFields && (
-//           <>
-//             <h3 style={{ color: 'black', textAlign: 'left' }}>Address and Phone Number of Point of Contact</h3>
-//             <Form.Item label="U.S. Street Address (Line 1)" name="streetAddress1">
-//               <Input />
-//             </Form.Item>
-//             <Form.Item label="U.S. Street Address (Line 2) *Optional" name="streetAddress2">
-//               <Input />
-//             </Form.Item>
-//             <Form.Item label="City" name="city">
-//               <Input />
-//             </Form.Item>
-//             <Form.Item label="State" name="state">
-//               <Select placeholder="- SELECT ONE -">
-//                 <Option value="state1">State 1</Option>
-//                 <Option value="state2">State 2</Option>
-//                 <Option value="state3">State 3</Option>
-               
-//               </Select>
-//             </Form.Item>
-//             <Form.Item label="ZIP Code (if known)" name="zipCode">
-//               <Input placeholder="e.g., 55555 or 55555-5555" />
-//             </Form.Item>
-//             <Form.Item label="Phone Number" name="phoneNumber">
-//               <Input placeholder="e.g., 5555555555" />
-//             </Form.Item>
-//             <Form.Item label="Email Address" name="email">
-//               <Input placeholder="e.g., emailaddress@example.com" disabled={disableEmailAddress} />
-//             </Form.Item>
-//             <Form.Item name="doesNotApplyEmail" valuePropName="checked">
-//               <Checkbox onChange={(e) => setDisableEmailAddress(e.target.checked)}>Does Not Apply</Checkbox>
-//             </Form.Item>
-//           </>
-//         )}
-        
-//       </Form>
-//     </div>
-//   );
-// };
-
-// export default USContactForm;
-
-import React, { useState } from "react";
-import { Button, Form, Radio, DatePicker, Input, Checkbox, Select } from "antd";
-import { PlusOutlined, MinusOutlined } from "@ant-design/icons";
-import useUSTravelInfo from "../../../Hooks/useUSTravelInfo";
-import { states, lengthOfStayOptions } from "../../../assets/StaticData";
+import React from "react";
+import {  Form, Radio } from "antd";
 import "../../../screens/Form/Stepper.scss";
 import { useTranslation } from "react-i18next";
 
 
-const { Option } = Select;
 
 const Family = ({ setRadioStateUsContact, radioStateUsContact }) => {
   const { t } = useTranslation();
-  
-
-  const handleRadioChange = (e, field) => {
-    setRadioStateUsContact((prevState) => ({ ...prevState, [field]: e.target.value }));
-  };
-
-
 
   return (
     <>
@@ -327,6 +202,86 @@ const Family = ({ setRadioStateUsContact, radioStateUsContact }) => {
           <Form.Item name="traveledCountries" rules={[{ required: true, message: "Please select an option" }]}>
             <Radio.Group
              onChange={(e) => setRadioStateUsContact((prevState) => ({ ...prevState, traveledCountries : e.target.value }))}
+            >
+              <Radio value="yes">Yes</Radio>
+              <Radio value="no">No</Radio>
+            </Radio.Group>
+          </Form.Item>
+        </div>
+      </div>
+
+
+        {/* 9 */}
+        <div className="qna-section">
+        <div className="question">
+          {t("Q: Have you belonged to, contributed to, or worked for any professional, social or charitable organization?")}
+        </div>
+        <div className="answer">
+          <span className="question" style={{ margin: "0 5px 20px 0" }}>
+            {t("A")}:
+          </span>
+          <Form.Item name="contributedOrganization" rules={[{ required: true, message: "Please select an option" }]}>
+            <Radio.Group
+             onChange={(e) => setRadioStateUsContact((prevState) => ({ ...prevState, contributedOrganization : e.target.value }))}
+            >
+              <Radio value="yes">Yes</Radio>
+              <Radio value="no">No</Radio>
+            </Radio.Group>
+          </Form.Item>
+        </div>
+      </div>
+           {/* 10*/}
+           <div className="qna-section">
+        <div className="question">
+          {t("Q: Have you ever served in the military?")}
+        </div>
+        <div className="answer">
+          <span className="question" style={{ margin: "0 5px 20px 0" }}>
+            {t("A")}:
+          </span>
+          <Form.Item name="servedMilitary" rules={[{ required: true, message: "Please select an option" }]}>
+            <Radio.Group
+             onChange={(e) => setRadioStateUsContact((prevState) => ({ ...prevState,  servedMilitary: e.target.value }))}
+            >
+              <Radio value="yes">Yes</Radio>
+              <Radio value="no">No</Radio>
+            </Radio.Group>
+          </Form.Item>
+        </div>
+      </div>
+
+           {/* 11*/}
+           <div className="qna-section">
+        <div className="question">
+          {t("Q: Do you have any specialized skills oe training, such as firearms, explosives, nuclear, biological or chemical experience?")}
+        </div>
+        <div className="answer">
+          <span className="question" style={{ margin: "0 5px 20px 0" }}>
+            {t("A")}:
+          </span>
+          <Form.Item name="specializedSkills" rules={[{ required: true, message: "Please select an option" }]}>
+            <Radio.Group
+             onChange={(e) => setRadioStateUsContact((prevState) => ({ ...prevState,  specializedSkills: e.target.value }))}
+            >
+              <Radio value="yes">Yes</Radio>
+              <Radio value="no">No</Radio>
+            </Radio.Group>
+          </Form.Item>
+        </div>
+      </div>
+
+         {/* 12*/}
+         <div className="qna-section">
+        <div className="question">
+          {t("Q: Have you ever served in, been a member of, or been involved with a paramilitary unit, vigilante unit, rebel group, guerrilla group, insurgent organization?  ?")}
+        </div>
+        <div className="answer">
+          <span className="question" style={{ margin: "0 5px 20px 0" }}>
+            {t("A")}:
+          </span>
+          <Form.Item name="involvedOther" rules={[{ required: true, message: "Please select an option" }]}>
+            <Radio.Group
+             onChange={(e) => setRadioStateUsContact((prevState) => ({ ...prevState,  involvedOther: e.target.value }))}
             >
               <Radio value="yes">Yes</Radio>
               <Radio value="no">No</Radio>

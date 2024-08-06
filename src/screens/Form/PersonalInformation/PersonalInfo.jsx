@@ -1,14 +1,13 @@
-import React from "react";
+import React, { useState } from "react";
 import { Button, DatePicker, Form, Input, Select } from "antd";
 import { useTranslation } from "react-i18next";
 import "./personalinformation.css";
-import {
-  countries,
-  maritalStatusOptions,
-  sexOptions,
-} from "../../../assets/StaticData";
+import { maritalStatusOptions, sexOptions } from "../../../assets/StaticData";
 import usePersonalInfo from "../../../Hooks/usepersonalInfo";
 import PersonalInfo2 from "./PersonalInfo2";
+import { useDispatch, useSelector } from "react-redux";
+import { saveFormData } from "../../../redux/formSlice/FormSlice";
+import moment from "moment";
 
 const { Option } = Select;
 
@@ -38,6 +37,9 @@ const validateNumbers = (_, value) => {
 
 const PersonalInfo = ({ form }) => {
   const { t } = useTranslation();
+  const dispatch = useDispatch();
+  const formData = useSelector((state) => state.form.formData);
+  console.log(formData)
 
   const {
     isDisabled,
@@ -45,6 +47,14 @@ const PersonalInfo = ({ form }) => {
     handleDisableClick,
     handleDisableStateClick,
   } = usePersonalInfo(form);
+
+
+
+  const [dob, setDob] = useState(formData.dob || "");
+  const handleDobChange = (date, dateString) => {
+    setDob(dateString); // Update local state with date string
+    dispatch(saveFormData({ ...formData, dob: dateString })); // Dispatch to Redux
+  };
 
   return (
     <>
@@ -153,7 +163,12 @@ const PersonalInfo = ({ form }) => {
           name="dob"
           rules={[{ required: true, message: t("DOB is required") }]}
         >
-          <DatePicker style={{ width: "100%" }} />
+         <DatePicker 
+  style={{ width: "100%" }} 
+  // onChange={handleDobChange} 
+  // value={dob ? moment(dob, 'YYYY-MM-DD') : null}
+/>
+
         </Form.Item>
         <Form.Item
           label={t("City")}
@@ -183,7 +198,7 @@ const PersonalInfo = ({ form }) => {
             />
           </Form.Item>
         </div>
-        <div style={{ width: "50%" }}>
+        <div style={{ display: "block", width: "50%" }}>
           <Button
             className="disable-button"
             type="primary"
@@ -197,7 +212,9 @@ const PersonalInfo = ({ form }) => {
               height: "40px",
             }}
           >
-            {isDisabledState ? t("Know State/Province") : t("Don't know State/Province")}
+            {isDisabledState
+              ? t("Know State/Province")
+              : t("Don't know State/Province")}
           </Button>
         </div>
       </div>

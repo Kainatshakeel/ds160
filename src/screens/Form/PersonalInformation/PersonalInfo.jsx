@@ -1,7 +1,7 @@
 import React from "react";
 import { Button, DatePicker, Form, Input, Select } from "antd";
 import { useTranslation } from "react-i18next";
-import "../Stepper.scss";
+import "./personalinformation.css";
 import {
   countries,
   maritalStatusOptions,

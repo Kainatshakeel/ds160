@@ -33,7 +33,8 @@ $box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
   .form-row {
     display: flex;
     gap: 20px;
-    .check-box{
+
+    .check-box {
       float: right; 
       font-size: 12px; 
       font-weight: 400;
@@ -43,7 +44,8 @@ $box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
       flex: 1;
     }
   }
- .qna-section {
+
+  .qna-section {
     .question {
       font-weight: bold;
       margin-bottom: 5px;
@@ -59,6 +61,7 @@ $box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
       }
     }
   }
+
   .form-buttons {
     display: flex;
     justify-content: flex-end;
@@ -87,8 +90,7 @@ $box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
         }
 
         @media (max-width: 768px) {
-          width: 100%;
-          margin-bottom: 10px;
+          width: auto;
         }
       }
 
@@ -106,9 +108,11 @@ $box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
       font-weight: bold;
     }
   }
+
   .button-container {
     float: right;
-    Button{
+
+    Button {
       margin: 0 10px;
     }   
   }
@@ -145,6 +149,35 @@ $box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
     }
   }
 
+  .steps-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 20px;
+
+    .steps-container {
+      width: 100%;
+      margin: 10px;
+
+      &:last-child {
+        margin-bottom: 0;
+      }
+    }
+  }
+
+  .form-container .form-buttons .buttons-container .ant-btn:last-child:hover {
+    background: #295ef5;
+  }
+
+  .form-container .form-buttons .buttons-container .ant-btn:last-child {
+    background: #8cc6c7;
+  }
+
+  .form-container .form-buttons .buttons-container .ant-btn {
+    background: #8cc6c7;
+  }
+
+  // New styles for responsiveness
   @media (max-width: 768px) {
     .form-container {
       padding: 20px;
@@ -159,6 +192,35 @@ $box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
     .ant-btn-primary {
       height: 40px;
     }
+
+    .steps-wrapper {
+      align-items: center;
+
+      .steps-container {
+        display: flex;
+        justify-content: center;
+        margin: 5px 0;
+      }
+
+      .ant-steps-item {
+        flex: 1 0 auto;
+        max-width: 100%;
+        min-width: 100%;
+        margin: 0;
+        padding: 10px;
+        text-align: center;
+
+        .ant-steps-item-icon {
+          width: 24px;
+          height: 24px;
+          line-height: 24px;
+        }
+
+        .ant-steps-item-content {
+          display: none;
+        }
+      }
+    }
   }
 
   @media (max-width: 480px) {
@@ -171,33 +233,84 @@ $box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
     .ant-btn-primary {
       height: 35px;
     }
+
+    .steps-wrapper {
+      align-items: center;
+
+      .steps-container {
+        display: flex;
+        justify-content: center;
+        margin: 5px 0;
+      }
+
+      .ant-steps-item {
+        flex: 1 0 auto;
+        max-width: 100%;
+        min-width: 100%;
+        margin: 0;
+        padding: 5px;
+        text-align: center;
+
+        .ant-steps-item-icon {
+          width: 20px;
+          height: 20px;
+          line-height: 20px;
+        }
+
+        .ant-steps-item-content {
+          display: none;
+        }
+      }
+    }
   }
-}
 
-.steps-wrapper {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  margin: 20px ;
+  // New media query to fix button size between 370px and 785px
+  @media (max-width: 785px) and (min-width: 370px) {
+    .form-buttons .buttons-container .ant-btn {
+      width: auto;
+      margin-bottom: 10px;
+    }
+  }
 
-  .steps-container {
-    width: 100%;
-    margin: 10px;
+  // Additional media query for very small screens (down to 270px)
+  @media (max-width: 270px) {
+    .form-container {
+      padding: 10px;
+    }
 
-    &:last-child {
-      margin-bottom: 0;
+    .ant-input,
+    .ant-select-selector,
+    .ant-btn-primary {
+      height: 30px;
+    }
+
+    .steps-wrapper {
+      align-items: center;
+
+      .steps-container {
+        display: flex;
+        justify-content: center;
+        margin: 5px 0;
+      }
+
+      .ant-steps-item {
+        flex: 1 0 auto;
+        max-width: 100%;
+        min-width: 100%;
+        margin: 0;
+        padding: 5px;
+        text-align: center;
+
+        .ant-steps-item-icon {
+          width: 18px;
+          height: 18px;
+          line-height: 18px;
+        }
+
+        .ant-steps-item-content {
+          display: none;
+        }
+      }
     }
   }
 }
-
-
-.form-container .form-buttons .buttons-container .ant-btn:last-child:hover {
-  background: #295ef5;
-}
-.form-container .form-buttons .buttons-container .ant-btn:last-child {
-  background: #8cc6c7;
-}
-.form-container .form-buttons .buttons-container .ant-btn {
-  background: #8cc6c7;
-}
-

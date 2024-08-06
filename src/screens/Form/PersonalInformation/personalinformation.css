@@ -1,32 +1,125 @@
-/* Stepper.scss
+/* Stepper.scss */
 
-.form-row {
-    display: flex;
-    flex-wrap: wrap;
-    margin-bottom: 16px;
-  
-    @media (max-width: 270px) {
+/* Add styles for mobile view */
+@media (max-width: 768px) {
+    .form-row {
       flex-direction: column;
+      align-items: stretch;
     }
+  
+    .form-row > .ant-form-item {
+      width: 100%;
+    }
+  
+    .form-row > div {
+      width: 100%;
+    }
+  
+    .ant-form-item {
+      margin-bottom: 15px;
+    }
+  
+    .disable-button {
+      font-size: 14px;
+      height: 40px;
+      margin-bottom: 10px;
+    }
+  
+    .ant-select,
+    .ant-picker,
+    .ant-input {
+      width: 100%;
+    }
+  
+    .ant-form-item-label > label {
+      font-size: 14px;
+    }
+  
+    .ant-btn {
+      font-size: 14px;
+      height: 40px;
+    }
+  
+    /* Centering the stepper */
+    .ant-steps-horizontal {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+  
+      .ant-steps-item {
+        margin: 5px;
+        flex: 1 0 auto;
+        max-width: 100%;
+  
+        .ant-steps-item-icon {
+          width: 24px;
+          height: 24px;
+          line-height: 24px;
+        }
+  
+        .ant-steps-item-content {
+          display: none;
+        }
+      }
+    }
+  }
+  
+  /* General styles */
+  .form-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 24px;
   }
   
   .disable-button {
-    width: 100%;
+    font-size: 16px;
     height: 40px;
-    margin-top: 30px;
   }
   
-  .form-item {
+  .ant-form-item {
+    flex: 1;
+  }
+  
+  .ant-select,
+  .ant-picker,
+  .ant-input {
     width: 100%;
+  }
   
-    @media (min-width: 271px) {
-      width: calc(50% - 8px);
-      margin-right: 8px;
-    }
+  /* Adjust steps container for general styles */
+  .steps-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 20px;
   
-    @media (max-width: 270px) {
+    .steps-container {
       width: 100%;
-      margin-right: 0;
+      margin: 10px;
+  
+      &:last-child {
+        margin-bottom: 0;
+      }
     }
   }
-   */
+  
+  .form-container .form-buttons .buttons-container .ant-btn:last-child:hover {
+    background: #295ef5;
+  }
+  
+  .form-container .form-buttons .buttons-container .ant-btn:last-child {
+    background: #8cc6c7;
+  }
+  
+  .form-container .form-buttons .buttons-container .ant-btn {
+    background: #8cc6c7;
+  }
+  
+  /* New media query to fix button size between 370px and 785px */
+  @media (max-width: 785px) and (min-width: 370px) {
+    .form-buttons .buttons-container .ant-btn {
+      width: auto;
+      margin-bottom: 10px;
+    }
+  }
+  

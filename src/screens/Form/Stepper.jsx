@@ -40,10 +40,6 @@ const Stepper = () => {
       title: t("Step "),
       content: <PersonalInfo form={form} />,
     },
-    // {
-    //   title: t("Step 2"),
-    //   content: <TravelInfo form={form} />,
-    // },
     {
       title: t("Step "),
       content: <TravelNew form={form} radioStateTravel={radioStateTravel} setRadioStateTravel={setRadioStateTravel} />,
@@ -52,11 +48,6 @@ const Stepper = () => {
       title: t("Step "),
       content: <TravelCompanionsNew form={form} radioStateTravel={radioStateTravel} />,
     },
-
-    // {
-    //   title: t("Step 3"),
-    //   content: <Travel form={form} />,
-    // },
     {
       title: t("Step "),
       content: <PreviousUSTravel radioState={radioState} setRadioState={setRadioState} />,
@@ -110,7 +101,7 @@ const Stepper = () => {
 
     const doc = new jsPDF();
     doc.setFontSize(16);
-    doc.text(t("Form Data"), 10, 10);
+    // doc.text(t("Form Data"), 10, 10);
     const addSection = (title, data) => {
       doc.setFontSize(14);
       doc.text(title, 10, doc.autoTable.previous.finalY + 10 || 20);
@@ -123,18 +114,54 @@ const Stepper = () => {
       });
     };
 
-    addSection(t("Personal Information 1"), {
+    addSection(t(""), {
       [t("Sur Names")]: finalData.surnames,
       [t("Given Names")]: finalData.givenNames,
       [t("Full Name in Native Alphabet")]: finalData.fullNameInNative,
-      [t("Other Surnames Used")]: finalData.otherSurNames || (finalData.otherNames === 'yes' ? 'Yes' : 'No'),
-      [t("Telecode Surnames")]: finalData.telecodeSurNames || (finalData.telecode === 'yes' ? 'Yes' : 'No'),
+      // [t("Other Surnames Used")]: finalData.otherSurNames || (finalData.otherNames === 'yes' ? 'Yes' : 'No'),
+      // [t("Telecode Surnames")]: finalData.telecodeSurNames || (finalData.telecode === 'yes' ? 'Yes' : 'No'),
       [t("Sex")]: finalData.sex,
       [t("Marital Status")]: finalData.maritalStatus,
       [t("Date of Birth")]: finalData.dob,
-      [t("City of Birth")]: finalData.city,
+      [t("City of Birth")]: finalData.City,
       [t("State/Province of Birth")]: finalData.stateProvince,
-      [t("Country/Region of Birth")]: finalData.countryRegion,
+      [t("country Region By Nationality")]: finalData.countryRegionByNationality,
+      [t("National number")]: finalData.nationalnumber,
+      [t("State U.S. Social Security Number")]: finalData.StateUsSocialSecurityNumber,
+      [t("U.S. Taxpayer ID Number")]: finalData.usTaxPayerIdNumber,
+    });
+    addSection(t(""), {
+      [t("Tele Code SurNames")]: finalData.telecodeSurNames,
+      [t("Tele Code GivenNames")]: finalData.telecodeGivenNames,
+      [t("Permanent resident of a country/region other than your country/region of origin (nationality) indicated above")]: finalData.countryRegion,
+      // [t("Date of Arrival in U.S.")]: finalData.arrivalDate,
+      [t("Arrival Flight (if known)")]: finalData.arrivalFlight,
+      [t("Arrival City")]: finalData.arrivalCity,
+      [t("Date of Departure in U.S.")]: finalData.departureDate,
+      [t("Departure Flight (if known)")]: finalData.departureFlight,
+      [t("Departure City")]: finalData.departureCity,
+      [t("Location")]: finalData.location,
+      [t("Street Address Line 1")]: finalData.streetAddress1,
+      [t("Street Address Line 2 (optional)")]: finalData.streetAddress2,
+      [t("City")]: finalData.citystreetAddresss,
+      [t("State")]: finalData.stateTravel,
+      [t("ZIP Code (if known)")]: finalData.zipCodeTravel,
+      [t("Intended date of Arrival")]: finalData.intendedDate,
+      [t("Intended Length of Stay")]: finalData.intendedLengthOfStay,
+      [t("Length of Stay")]: finalData.lengthOfStay,
+      [t("Street Address Line 1")]: finalData.streetAddressStay,
+      [t("Street Address Line 2 (optional)")]: finalData.streetAddressTravel22,
+      [t("Stay City")]: finalData.stayCity,
+      [t("ZIP Code (if known)")]: finalData.zIPCodeStay,
+      [t("Other Country/Region of Origin (Nationality)")]: finalData.otherCountryRegionTravel,
+      [t("Passport Number")]: finalData.passportNumber,
+      [t("Enter the name of the group you are traveling with")]: finalData.nameOfGroupTravelling,
+      // [t("Stay State")]: finalData.stayState,
+      // [t("Stay State")]: finalData.stayState,
+      // [t("Stay State")]: finalData.stayState,
+      // [t("Stay State")]: finalData.stayState,
+      // [t("Stay State")]: finalData.stayState,
+      
     });
     doc.save("form-data.pdf");
   };

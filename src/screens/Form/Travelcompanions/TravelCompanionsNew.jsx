@@ -48,7 +48,8 @@ const TravelCompanionsNew = ({ radioStateTravel }) => {
           <div className="form-row">
             <Form.Item
               label={t("Telecode Surnames")}
-              name={`telecodeSurNames${input.id}`}
+              name={`telecodeSurNames`}
+              // name={`telecodeSurNames${input.id}`}
               rules={[
                 {
                   required: true,
@@ -60,7 +61,8 @@ const TravelCompanionsNew = ({ radioStateTravel }) => {
             </Form.Item>
             <Form.Item
               label={t("Telecode Given Names")}
-              name={`telecodeGivenNames${input.id}`}
+              name={`telecodeGivenNames`}
+              // name={`telecodeGivenNames${input.id}`}
               rules={[
                 {
                   required: true,
@@ -141,11 +143,11 @@ const TravelCompanionsNew = ({ radioStateTravel }) => {
                 </Form.Item>
                 <Form.Item
                   label={t('Arrival Flight (if known)')}
-                  name={`givenNamesUsed`}
+                  name={`arrivalFlight`}
                   rules={[
                     {
                       required: true,
-                      message: t('lastName is required'),
+                      message: t('Arrival Flight (if known) is required'),
                     },
                   ]}
                 >
@@ -153,11 +155,11 @@ const TravelCompanionsNew = ({ radioStateTravel }) => {
                 </Form.Item>
                 <Form.Item
                   label={t('Arrival City')}
-                  name={`givenNamesUsed`}
+                  name={`arrivalCity`}
                   rules={[
                     {
                       required: true,
-                      message: t('lastName is required'),
+                      message: t('Arrival City is required'),
                     },
                   ]}
                 >
@@ -179,11 +181,11 @@ const TravelCompanionsNew = ({ radioStateTravel }) => {
                 </Form.Item>
                 <Form.Item
                   label={t('Departure Flight (if known)')}
-                  name={`givenNamesUsed`}
+                  name={`departureFlight`}
                   rules={[
                     {
                       required: true,
-                      message: t('lastName is required'),
+                      message: t('Departure Flight (if known) is required'),
                     },
                   ]}
                 >
@@ -191,7 +193,7 @@ const TravelCompanionsNew = ({ radioStateTravel }) => {
                 </Form.Item>
                 <Form.Item
                   label={t('Departure City')}
-                  name={`givenNamesUsed`}
+                  name={`departureCity`}
                   rules={[
                     {
                       required: true,
@@ -206,11 +208,12 @@ const TravelCompanionsNew = ({ radioStateTravel }) => {
                 <Form.Item
                   label={t('Location')}
                   key={location.id}
-                  name={`location${location.id}`}
+                  name={`location`}
+                  // name={`location${location.id}`}
                   rules={[
                     {
                       required: true,
-                      message: t('lastName is required'),
+                      message: t('Location is required'),
                     },
                   ]}
                 >
@@ -235,11 +238,11 @@ const TravelCompanionsNew = ({ radioStateTravel }) => {
               <div style={{ display: 'flex', gap: '20px', marginTop:"60px" }}>
                 <Form.Item
                   label={t('Street Address Line 1')}
-                  name="streetAddress"
+                  name="streetAddress1"
                   rules={[
                     {
                       required: true,
-                      message: t('firstName is required'),
+                      message: t('Street Address Line 1 is required'),
                     },
                   ]}
                 >
@@ -247,17 +250,17 @@ const TravelCompanionsNew = ({ radioStateTravel }) => {
                 </Form.Item>
                 <Form.Item
                   label={t('Street Address Line 2 (optional)')}
-                  name={`givenNamesUsed`}
+                  name={`streetAddress2`}
                 >
                   <Input placeholder={t('Street Address Line 2 (optional)')} />
                 </Form.Item>
                 <Form.Item
                   label={t('City')}
-                  name={`givenNamesUsed`}
+                  name={`citystreetAddresss`}
                   rules={[
                     {
                       required: true,
-                      message: t('lastName is required'),
+                      message: t('city is required'),
                     },
                   ]}
                 >
@@ -267,11 +270,11 @@ const TravelCompanionsNew = ({ radioStateTravel }) => {
               <div style={{ display: 'flex', gap: '20px' }}>
                 <Form.Item
                   label={t('State')}
-                  name="state"
+                  name="stateTravel"
                   rules={[
                     {
                       required: true,
-                      message: t('country is required'),
+                      message: t('State is required'),
                     },
                   ]}
                 >
@@ -285,11 +288,11 @@ const TravelCompanionsNew = ({ radioStateTravel }) => {
                 </Form.Item>
                 <Form.Item
                   label={t('ZIP Code (if known)')}
-                  name={`givenNamesUsed`}
+                  name={`zipCodeTravel`}
                   rules={[
                     {
                       required: true,
-                      message: t('lastName is required'),
+                      message: t('ZIP Code (if known) is required'),
                     },
                   ]}
                 >
@@ -318,7 +321,7 @@ const TravelCompanionsNew = ({ radioStateTravel }) => {
             </Form.Item>
             <Form.Item
               label={t("Intended Length of Stay")}
-              name="additionalInput2"
+              name="intendedLengthOfStay"
               rules={[{ required: true, message: t("Intended Length of Stay is required") }]}
             >
               <Input placeholder={t("Intended Length of Stay")} />
@@ -344,11 +347,11 @@ const TravelCompanionsNew = ({ radioStateTravel }) => {
               <div style={{ display: 'flex', gap: '20px' }}>
                 <Form.Item
                   label={t('Street Address Line 1')}
-                  name="streetAddress"
+                  name="streetAddressStay"
                   rules={[
                     {
                       required: true,
-                      message: t('firstName is required'),
+                      message: t('Street Address Line 1 is required'),
                     },
                   ]}
                 >
@@ -356,13 +359,13 @@ const TravelCompanionsNew = ({ radioStateTravel }) => {
                 </Form.Item>
                 <Form.Item
                   label={t('Street Address Line 2 (optional)')}
-                  name={`givenNamesUsed`}
+                  name={`streetAddressTravel22`}
                 >
                   <Input placeholder={t('Street Address Line 2 (optional)')} />
                 </Form.Item>
                 <Form.Item
-                  label={t('City')}
-                  name={`givenNamesUsed`}
+                  label={t('Stay City')}
+                  name={`stayCity`}
                   rules={[
                     {
                       required: true,
@@ -375,8 +378,8 @@ const TravelCompanionsNew = ({ radioStateTravel }) => {
               </div>
               <div style={{ display: 'flex', gap: '20px' }}>
                 <Form.Item
-                  label={t('State')}
-                  name="state"
+                  label={t('Stay State')}
+                  name="stayState"
                   style={{width:"50%"}}
                   rules={[
                     {
@@ -395,12 +398,12 @@ const TravelCompanionsNew = ({ radioStateTravel }) => {
                 </Form.Item>
                 <Form.Item
                   label={t('ZIP Code (if known)')}
-                  name={`givenNamesUsed`}
+                  name={`zIPCodeStay`}
                   style={{width:"50%"}}
                   rules={[
                     {
                       required: true,
-                      message: t('lastName is required'),
+                      message: t('ZIP Code (if known) is required'),
                     },
                   ]}
                 >
@@ -420,7 +423,8 @@ const TravelCompanionsNew = ({ radioStateTravel }) => {
             <div className="form-row" style={{ display: "block" }}>
               <Form.Item
                 label={t("Other Country/Region of Origin (Nationality)")}
-                name={`otherSurNames${input.id}`}
+                // name={`otherSurNames${input.id}`}
+                name={`otherCountryRegionTravel`}
                 rules={[
                   {
                     required: true,
@@ -459,7 +463,9 @@ const TravelCompanionsNew = ({ radioStateTravel }) => {
 
       {radioStateTravel.passportNumber === "yes" && (
         <div className="form-row" style={{ display: "block", marginTop:"60px" }}>
-            <Form.Item label="Passport Number ">
+            <Form.Item label="Passport Number "
+            name={`passportNumber`}
+            >
               <Input placeholder="Enter your Passport Number" />
             </Form.Item>
         </div>
@@ -468,7 +474,9 @@ const TravelCompanionsNew = ({ radioStateTravel }) => {
       {/* 6 */}
       {radioStateTravel.travelWithPerson === "yes" && (
         <div className="form-row" style={{ display: "block" }}>
-            <Form.Item label="Enter the name of the group you are traveling with ">
+            <Form.Item label="Enter the name of the group you are traveling with "
+            name={`nameOfGroupTravelling`}
+            >
               <Input placeholder="Enter the name of the group you are traveling with" />
             </Form.Item>
         </div>

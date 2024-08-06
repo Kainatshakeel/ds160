@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { saveFormData } from "../redux/formSlice/FormSlice";
-import moment from "moment/moment";
+import moment from "moment";
 
 const usePersonalInfo = (form) => {
   const dispatch = useDispatch();
@@ -15,9 +15,10 @@ const usePersonalInfo = (form) => {
   useEffect(() => {
     const initialValues = { ...formData };
     if (initialValues.dob) {
-      initialValues.dob = initialValues.dob ? moment(initialValues.dob) : null;
+      initialValues.dob = moment(initialValues.dob, "YYYY-MM-DD");
     }
     form.setFieldsValue(initialValues);
+    console.log("Initial form values set:", initialValues);
   }, [form, formData]);
 
   useEffect(() => {
@@ -28,6 +29,7 @@ const usePersonalInfo = (form) => {
         isDisabledState,
       })
     );
+    console.log("Form data updated:", { ...formData, isDisabled, isDisabledState });
   }, [isDisabled, isDisabledState, dispatch]);
 
   const handleDisableClick = () => {

@@ -76,7 +76,7 @@ const PersonalInfo2 = ({ form }) => {
         <div className="form-row" style={{ display: "flex", width: "52%" }}>
           <Form.Item
             label={t("U.S Social Security Number")}
-            name="State/U.S.SocialSecurityNumber"
+            name="StateUsSocialSecurityNumber"
             rules={[
               {
                 required: !isDisabledStateInfo2,

@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { Steps, Button, Form } from "antd";
+import { Steps, Button, Form, notification } from "antd";
 import jsPDF from "jspdf";
 import "jspdf-autotable";
 import "./Stepper.scss";
@@ -7,7 +7,7 @@ import { useTranslation } from "react-i18next";
 import { useDispatch, useSelector } from 'react-redux';
 import { saveFormData } from "../../redux/formSlice/FormSlice";
 import PersonalInfo from "./PersonalInformation/PersonalInfo";
-import Travel from "./Travel/Travel";
+// import Travel from "./Travel/Travel";
 import PreviousUSTravel from "./PreviousUsTravel/PrevioususTravel"; // Correct case
 import AddressAndPhone from "./AddressAndPhone/AddressAndPhone";
 import Passport from "./Passport/Passport";
@@ -15,9 +15,11 @@ import USContact from "./USConatct/USContact";
 import Family from "./Family/Family";
 import WorkEducationTraining from "./WorkEducationTraining/WorkEducationTraining";
 import SecurityAndBackground from "./SecurityAndBackground/SecurityAndBackground";
-import TravelInfo from "./Travel/TravelInfo";
+// import TravelInfo from "./Travel/TravelInfo";
 import TravelNew from "./Travel/TravelNew";
 import TravelCompanionsNew from "./Travelcompanions/TravelCompanionsNew";
+import Stepper11 from "./Stepper11/Stepper11";
+import Stepper12 from "./Stepper12/Stepper12";
 
 const { Step } = Steps;
 
@@ -30,6 +32,7 @@ const Stepper = () => {
   const [radioState, setRadioState] = useState({});
   const [radioStateTravel, setRadioStateTravel] = useState({});
   const [radioStateUsContact, setRadioStateUsContact] = useState({});
+  const [radioStateUsWorkSecurity, setRadioStateUsWorkSerurity] = useState({});
 
   useEffect(() => {
     form.setFieldsValue(formData);
@@ -80,15 +83,38 @@ const Stepper = () => {
       title: t("Step "),
       content: <SecurityAndBackground form={form} radioStateUsContact={radioStateUsContact}/>,
     },
+    {
+      title: t("Step "),
+      content: <Stepper11 form={form}  radioStateUsWorkSecurity={radioStateUsWorkSecurity} setRadioStateUsWorkSerurity={setRadioStateUsWorkSerurity}/>,
+    },
+    {
+      title: t("Step "),
+      content: <Stepper12 form={form} radioStateUsWorkSecurity={radioStateUsWorkSecurity}/>,
+    },
   ];
-
   const next = () => {
-    form.validateFields().then((values) => {
-      dispatch(saveFormData({ ...formData, ...values }));
-      setCurrent(current + 1);
-      console.log("Current form data: ", { ...formData, ...values });
-    });
+    form.validateFields()
+      .then((values) => {
+        dispatch(saveFormData({ ...formData, ...values }));
+        setCurrent(current + 1);
+        console.log("Current form data: ", { ...formData, ...values });
+      })
+      .catch((errorInfo) => {
+        console.log("Validation Failed:", errorInfo);
+        notification.error({
+          message: t("Validation Error"),
+          description: t("Please ensure all required fields are filled correctly before proceeding to the next step."),
+        });
+      });
   };
+  
+  // const next = () => {
+  //   form.validateFields().then((values) => {
+  //     dispatch(saveFormData({ ...formData, ...values }));
+  //     setCurrent(current + 1);
+  //     console.log("Current form data: ", { ...formData, ...values });
+  //   });
+  // };
 
   const prev = () => {
     setCurrent(current - 1);
@@ -172,8 +198,8 @@ const Stepper = () => {
   return (
     <>
       <div>
-        <div className="steps-wrapper">
-          <div className="steps-container">
+        <div className="steps-wrapper" >
+          <div className="steps-container" style={{padding:"20px 20px 0 20px"}}>
             <Steps current={current < 5 ? current : -1}>
               {firstHalfSteps.map((item, index) => (
                 <Step
@@ -189,7 +215,7 @@ const Stepper = () => {
               ))}
             </Steps>
           </div>
-          <div className="steps-container">
+          <div className="steps-container" style={{padding:"20px 20px 0 20px"}}>
             <Steps current={current >= 5 ? current - 5 : -1}>
               {secondHalfSteps.map((item, index) => (
                 <Step

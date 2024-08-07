@@ -26,11 +26,11 @@ const PersonalInfo = ({ form }) => {
 
 
 
-  const [dob, setDob] = useState(formData.dob || "");
-  const handleDobChange = (date, dateString) => {
-    setDob(dateString); // Update local state with date string
-    dispatch(saveFormData({ ...formData, dob: dateString })); // Dispatch to Redux
-  };
+  // const [dob, setDob] = useState(formData.dob || "");
+  // const handleDobChange = (date, dateString) => {
+  //   setDob(dateString); // Update local state with date string
+  //   dispatch(saveFormData({ ...formData, dob: dateString })); // Dispatch to Redux
+  // };
 
   return (
     <>
@@ -78,7 +78,7 @@ const PersonalInfo = ({ form }) => {
             />
           </Form.Item>
         </div>
-        <div style={{ width: "50%" }}>
+        <div style={{ width: "50%", marginTop:"10px" }}>
           <Button
             className="disable-button"
             type="primary"
@@ -160,7 +160,7 @@ const PersonalInfo = ({ form }) => {
             />
           </Form.Item>
         </div>
-        <div style={{ display: "block", width: "50%" }}>
+        <div style={{ display: "block", width: "50%" , marginTop:"7px"}}>
           <Button
             className="disable-button"
             type="primary"

@@ -1,12 +1,8 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Form, Input, Select, DatePicker, Button } from 'antd';
 import { MinusOutlined, PlusOutlined } from '@ant-design/icons';
 import { useTranslation } from 'react-i18next';
-import {
-  countries,
-  stayOfLength,
-  usStates,
-} from "../../../assets/StaticData";
+import { countries, stayOfLength, usStates } from "../../../assets/StaticData";
 import "./TravelCompanionsnew.scss";
 
 const { Option } = Select;
@@ -34,6 +30,12 @@ const TravelCompanionsNew = ({ radioStateTravel }) => {
   const [locations, setLocations] = useState([{ id: 1 }]);
   const [ssnDisabled, setSsnDisabled] = useState(false);
   const [tinDisabled, setTinDisabled] = useState(false);
+
+  useEffect(() => {
+    setTelecodeInputs([{ id: 1 }]);
+    setAdditionalInputsInfo2([{ id: 1 }]);
+    setLocations([{ id: 1 }]);
+  }, [radioStateTravel]);
 
   const addTelecodeInput = () => {
     setTelecodeInputs([...telecodeInputs, { id: Date.now() }]);
@@ -223,8 +225,7 @@ const TravelCompanionsNew = ({ radioStateTravel }) => {
                 <Form.Item
                   label={t('Location')}
                   key={location.id}
-                  name={`location`}
-                  // name={`location${location.id}`}
+                  name={`location${location.id}`}
                   rules={[
                     {
                       required: true,
@@ -255,7 +256,6 @@ const TravelCompanionsNew = ({ radioStateTravel }) => {
                 <Form.Item
                   label={t('Street Address Line 1')}
                   name="streetAddress1"
-
                 >
                   <Input placeholder={t('Street Address Line 1')} />
                 </Form.Item>
@@ -357,7 +357,6 @@ const TravelCompanionsNew = ({ radioStateTravel }) => {
                     required: true,
                     message: t('Street Address Line 1 is required'),
                   },
-            
                 ]}
               >
                 <Input placeholder={t('Street Address Line 1')} />
@@ -514,7 +513,7 @@ const TravelCompanionsNew = ({ radioStateTravel }) => {
               >
                 <Input placeholder="Enter U.S. Social Security Number" disabled={ssnDisabled} />
               </Form.Item>
-              <Button type="primary"style={{height:"40px"}} onClick={() => setSsnDisabled(!ssnDisabled)}>
+              <Button type="primary" style={{ height: "40px" }} onClick={() => setSsnDisabled(!ssnDisabled)}>
                 {ssnDisabled ? "Enable" : "Disable"}
               </Button>
               <Form.Item
@@ -530,7 +529,7 @@ const TravelCompanionsNew = ({ radioStateTravel }) => {
               >
                 <Input placeholder="Enter U.S. Taxpayer ID Number" disabled={tinDisabled} />
               </Form.Item>
-              <Button type="primary" style={{height:"40px"}}onClick={() => setTinDisabled(!tinDisabled)}>
+              <Button type="primary" style={{ height: "40px" }} onClick={() => setTinDisabled(!tinDisabled)}>
                 {tinDisabled ? "Enable" : "Disable"}
               </Button>
             </div>

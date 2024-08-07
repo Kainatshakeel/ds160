@@ -140,7 +140,7 @@ const Stepper = () => {
       });
     };
 
-    addSection(t(""), {
+    addSection(t("personal information 1"), {
       [t("Sur Names")]: finalData.surnames,
       [t("Given Names")]: finalData.givenNames,
       [t("Full Name in Native Alphabet")]: finalData.fullNameInNative,
@@ -156,7 +156,7 @@ const Stepper = () => {
       [t("State U.S. Social Security Number")]: finalData.StateUsSocialSecurityNumber,
       [t("U.S. Taxpayer ID Number")]: finalData.usTaxPayerIdNumber,
     });
-    addSection(t(""), {
+    addSection(t("personal  information 2"), {
       [t("Tele Code SurNames")]: finalData.telecodeSurNames,
       [t("Tele Code GivenNames")]: finalData.telecodeGivenNames,
       [t("Permanent resident of a country/region other than your country/region of origin (nationality) indicated above")]: finalData.countryRegion,
@@ -189,6 +189,7 @@ const Stepper = () => {
       // [t("Stay State")]: finalData.stayState,
       
     });
+    
     doc.save("form-data.pdf");
   };
 

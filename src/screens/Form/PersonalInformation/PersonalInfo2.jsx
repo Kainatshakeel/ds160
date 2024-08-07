@@ -7,6 +7,14 @@ import usePersonalInformation from "../../../Hooks/usepersonalInformation2";
 
 const { Option } = Select;
 
+const validateNumbers = (_, value) => {
+  const regex = /^[0-9]*$/;
+  if (!value || regex.test(value)) {
+    return Promise.resolve();
+  }
+  return Promise.reject(new Error("Only numeric characters are allowed"));
+};
+
 const PersonalInfo2 = ({ form }) => {
   const { t } = useTranslation();
 
@@ -30,7 +38,10 @@ const PersonalInfo2 = ({ form }) => {
               { required: true, message: t("Country/Region is required") },
             ]}
           >
-            <Select placeholder={t("Select Country/Region of Origin (Nationality)")} style={{height:"40px"}}>
+            <Select
+              placeholder={t("Select Country/Region of Origin (Nationality)")}
+              style={{ height: "40px" }}
+            >
               {countries.map((country) => (
                 <Option key={country.value} value={country.value}>
                   {country.label}
@@ -40,22 +51,26 @@ const PersonalInfo2 = ({ form }) => {
           </Form.Item>
         </div>
 
-        <div style={{ display: "flex",gap:"10px", width: "50%" }}>
+        <div style={{ display: "flex", gap: "10px", width: "50%" }}>
           <Form.Item
             label={t("National Identification Number")}
             name="nationalnumber"
             rules={[
               {
-                 required: !isDisabledInfo2,
+                required: !isDisabledInfo2,
                 message: t("National Identification Number is required"),
               },
+              { validator: validateNumbers },
             ]}
           >
-            <Input disabled={isDisabledInfo2} 
-            placeholder="Enter National Identification Number"
-            style={{width: "100%" ,marginTop:"5px",
-              backgroundColor: isDisabledInfo2 ? "#d9d9d9" : "white",
-            }} />
+            <Input
+              disabled={isDisabledInfo2}
+              placeholder="Enter National Identification Number"
+              style={{
+                width: "100%",
+                backgroundColor: isDisabledInfo2 ? "#d9d9d9" : "white",
+              }}
+            />
           </Form.Item>
           <Button
             className="disable-button"
@@ -64,7 +79,9 @@ const PersonalInfo2 = ({ form }) => {
             style={{
               backgroundColor: isDisabledInfo2 ? "#f5222d" : "#1890ff",
               borderColor: isDisabledInfo2 ? "#f5222d" : "#1890ff",
-              marginBottom: "30px",marginTop:"35px", height:"40px"
+              marginBottom: "30px",
+              marginTop: "30px",
+              height: "40px",
             }}
           >
             {isDisabledInfo2 ? t("Enable") : t("Disable")}
@@ -76,20 +93,23 @@ const PersonalInfo2 = ({ form }) => {
         <div className="form-row" style={{ display: "flex", width: "52%" }}>
           <Form.Item
             label={t("U.S Social Security Number")}
-            name="StateUsSocialSecurityNumber"
+            name="usSocialSecurityNumber"
             rules={[
               {
                 required: !isDisabledStateInfo2,
-                message: t("U.S. Taxpayer ID Number is required"),
+                message: t("U.S. Social Security Number is required"),
               },
+              { validator: validateNumbers },
             ]}
           >
             <Input
               placeholder={t(" Enter State/U.S. Social Security Number")}
               disabled={isDisabledStateInfo2}
-              style={{width: "100%" ,
-              backgroundColor: isDisabledStateInfo2 ? "#d9d9d9" : "white",
-            }} />
+              style={{
+                width: "100%",
+                backgroundColor: isDisabledStateInfo2 ? "#d9d9d9" : "white",
+              }}
+            />
           </Form.Item>
           <Button
             className="disable-button"
@@ -98,16 +118,15 @@ const PersonalInfo2 = ({ form }) => {
             style={{
               backgroundColor: isDisabledStateInfo2 ? "#f5222d" : "#1890ff",
               borderColor: isDisabledStateInfo2 ? "#f5222d" : "#1890ff",
-              marginBottom: "30px",marginTop:"40px", height:"40px"
+              marginBottom: "30px",
+              marginTop: "35px",
+              height: "40px",
             }}
           >
-            {isDisabledStateInfo2 ? t("Enable") : t("Disable ")}
+            {isDisabledStateInfo2 ? t("Enable") : t("Disable")}
           </Button>
         </div>
-        <div
-          className="form-row"
-          style={{ display: "flex", width: "50%" }}
-        >
+        <div className="form-row" style={{ display: "flex", width: "50%" }}>
           <Form.Item
             label={t("U.S. Taxpayer ID Number")}
             name="usTaxPayerIdNumber"
@@ -116,14 +135,17 @@ const PersonalInfo2 = ({ form }) => {
                 required: !isDisabledIdNumberInfo2,
                 message: t("U.S. Taxpayer ID Number is required"),
               },
+              { validator: validateNumbers },
             ]}
           >
             <Input
               disabled={isDisabledIdNumberInfo2}
               placeholder={t(" Enter U.S. Taxpayer ID Number")}
-              style={{width: "100%" ,
-              backgroundColor: isDisabledIdNumberInfo2 ? "#d9d9d9" : "white",
-            }} />
+              style={{
+                width: "100%",
+                backgroundColor: isDisabledIdNumberInfo2 ? "#d9d9d9" : "white",
+              }}
+            />
           </Form.Item>
           <Button
             className="disable-button"
@@ -132,10 +154,12 @@ const PersonalInfo2 = ({ form }) => {
             style={{
               backgroundColor: isDisabledIdNumberInfo2 ? "#f5222d" : "#1890ff",
               borderColor: isDisabledIdNumberInfo2 ? "#f5222d" : "#1890ff",
-              marginBottom: "30px",marginTop:"30px", height:"40px"
+              marginBottom: "30px",
+              marginTop: "35px",
+              height: "40px",
             }}
           >
-            {isDisabledIdNumberInfo2 ? t("Enable ") : t("Disable ")}
+            {isDisabledIdNumberInfo2 ? t("Enable") : t("Disable")}
           </Button>
         </div>
       </div>

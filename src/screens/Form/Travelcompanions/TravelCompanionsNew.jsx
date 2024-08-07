@@ -1,132 +1,142 @@
 import React, { useState } from 'react';
-import { Form, Input, Select, DatePicker, Checkbox, Button } from 'antd';
+import { Form, Input, Select, DatePicker, Button } from 'antd';
 import { MinusOutlined, PlusOutlined } from '@ant-design/icons';
 import { useTranslation } from 'react-i18next';
 import {
-    countries,
-    stayOfLength,
-    usStates,
-  } from "../../../assets/StaticData";
-  import"./TravelCompanionsnew.scss"
+  countries,
+  stayOfLength,
+  usStates,
+} from "../../../assets/StaticData";
+import "./TravelCompanionsnew.scss";
 
 const { Option } = Select;
 
+const validateAlphabets = (_, value) => {
+  const regex = /^[A-Za-z\s]*$/;
+  if (!value || regex.test(value)) {
+    return Promise.resolve();
+  }
+  return Promise.reject(new Error("Only alphabetic characters are allowed"));
+};
+
+const validateNumbers = (_, value) => {
+  const regex = /^[0-9]*$/;
+  if (!value || regex.test(value)) {
+    return Promise.resolve();
+  }
+  return Promise.reject(new Error("Only numeric characters are allowed"));
+};
+
 const TravelCompanionsNew = ({ radioStateTravel }) => {
+  const { t } = useTranslation();
+  const [telecodeInputs, setTelecodeInputs] = useState([{ id: 1 }]);
+  const [additionalInputsInfo2, setAdditionalInputsInfo2] = useState([{ id: 1 }]);
+  const [locations, setLocations] = useState([{ id: 1 }]);
+  const [ssnDisabled, setSsnDisabled] = useState(false);
+  const [tinDisabled, setTinDisabled] = useState(false);
 
-    const { t } = useTranslation();
-    const [telecodeInputs, setTelecodeInputs] = useState([{ id: 1 }]);
-    const [additionalInputsInfo2, setAdditionalInputsInfo2] = useState([{ id: 1 }]);
-    const [locations, setLocations] = useState([{ id: 1 }]);
+  const addTelecodeInput = () => {
+    setTelecodeInputs([...telecodeInputs, { id: Date.now() }]);
+  };
 
-    const addTelecodeInput = () => {
-      setTelecodeInputs([...telecodeInputs, { id: Date.now() }]);
-    };
-  
-    const removeTelecodeInput = (id) => {
-      setTelecodeInputs(telecodeInputs.filter((input) => input.id !== id));
-    };
-    const addInputInfo2 = () => {
-        setAdditionalInputsInfo2([...additionalInputsInfo2, { id: Date.now() }]);
-      };
-    
-      const removeInputInfo2 = (id) => {
-        setAdditionalInputsInfo2(additionalInputsInfo2.filter((input) => input.id !== id));
-      };
-      const addLocation = () => {
-        setLocations([...locations, { id: Date.now() }]);
-      };
-    
-      const removeLocation = (id) => {
-        setLocations(locations.filter((location) => location.id !== id));
-      };
+  const removeTelecodeInput = (id) => {
+    setTelecodeInputs(telecodeInputs.filter((input) => input.id !== id));
+  };
+
+  const addInputInfo2 = () => {
+    setAdditionalInputsInfo2([...additionalInputsInfo2, { id: Date.now() }]);
+  };
+
+  const removeInputInfo2 = (id) => {
+    setAdditionalInputsInfo2(additionalInputsInfo2.filter((input) => input.id !== id));
+  };
+
+  const addLocation = () => {
+    setLocations([...locations, { id: Date.now() }]);
+  };
+
+  const removeLocation = (id) => {
+    setLocations(locations.filter((location) => location.id !== id));
+  };
+
   return (
     <>
-
-    <div>
-    {radioStateTravel.telecodesurnames === "yes" &&
-      telecodeInputs.map((input, index) => (
-        <div className="additional-input-row" key={input.id}>
-          <div className="form-row">
-            <Form.Item
-              label={t("Telecode Surnames")}
-              name={`telecodeSurNames`}
-              // name={`telecodeSurNames${input.id}`}
-              rules={[
-                {
-                  required: true,
-                  message: t("Telecode surname is required"),
-                },
-              ]}
-            >
-              <Input placeholder={t("Enter telecode surnames")} />
-            </Form.Item>
-            <Form.Item
-              label={t("Telecode Given Names")}
-              name={`telecodeGivenNames`}
-              // name={`telecodeGivenNames${input.id}`}
-              rules={[
-                {
-                  required: true,
-                  message: t("Telecode given name is required"),
-                },
-              ]}
-            >
-              <Input placeholder={t("Enter telecode given names")} />
-            </Form.Item>
-          </div>
-          {index === telecodeInputs.length - 1 && (
-            <div className="button-container">
-              <Button type="dashed" icon={<PlusOutlined />} onClick={addTelecodeInput}>
-                {t("Add Another")}
-              </Button>
-              {telecodeInputs.length > 1 && (
-                <Button
-                  type="dashed"
-                  icon={<MinusOutlined />}
-                  onClick={() => removeTelecodeInput(input.id)}
+      <div>
+        {radioStateTravel.telecodesurnames === "yes" &&
+          telecodeInputs.map((input, index) => (
+            <div className="additional-input-row" key={input.id}>
+              <div className="form-row">
+                <Form.Item
+                  label={t("Telecode Surnames")}
+                  name={`telecodeSurNames${input.id}`}
+                  rules={[
+                    {
+                      required: true,
+                      message: t("Telecode surname is required"),
+                    },
+                    { validator: validateAlphabets },
+                  ]}
                 >
-                  {t("Remove")}
-                </Button>
+                  <Input placeholder={t("Enter telecode surnames")} />
+                </Form.Item>
+                <Form.Item
+                  label={t("Telecode Given Names")}
+                  name={`telecodeGivenNames${input.id}`}
+                  rules={[
+                    {
+                      required: true,
+                      message: t("Telecode given name is required"),
+                    },
+                    { validator: validateAlphabets },
+                  ]}
+                >
+                  <Input placeholder={t("Enter telecode given names")} />
+                </Form.Item>
+              </div>
+              {index === telecodeInputs.length - 1 && (
+                <div className="button-container">
+                  <Button type="dashed" icon={<PlusOutlined />} onClick={addTelecodeInput}>
+                    {t("Add Another")}
+                  </Button>
+                  {telecodeInputs.length > 1 && (
+                    <Button
+                      type="dashed"
+                      icon={<MinusOutlined />}
+                      onClick={() => removeTelecodeInput(input.id)}
+                    >
+                      {t("Remove")}
+                    </Button>
+                  )}
+                </div>
               )}
             </div>
-          )}
-        </div>
-      ))}
+          ))}
 
+        {radioStateTravel.permanentResident === "yes" && (
+          <div>
+            <Form.Item
+              style={{ marginTop: "50px", width: "100%" }}
+              label={t("Permanent resident of a country/region other than your country/region of origin (nationality) indicated above?")}
+              name="countryRegion"
+              rules={[
+                {
+                  required: true,
+                  message: t("Country/region is required"),
+                },
+              ]}
+            >
+              <Select placeholder={t("-SELECT ONE-")}>
+                {countries.map((country) => (
+                  <Option key={country.value} value={country.value}>
+                    {country.label}
+                  </Option>
+                ))}
+              </Select>
+            </Form.Item>
+          </div>
+        )}
 
-     
-
-
-
-
-
-{/* 4th */}
-      {radioStateTravel.permanentResident === "yes" && (
-        <div>
-        <Form.Item style={{ marginTop: "50px", width: "100%" }}
-                label={t("Permanent resident of a country/region other than your country/region of origin (nationality) indicated above?")}
-                name="countryRegion"
-                rules={[
-                  {
-                    required: true,
-                    message: t("Country/region is required"),
-                  },
-                ]}
-              >
-                <Select placeholder={t("-SELECT ONE-")}>
-                  {countries.map((country) => (
-                    <Option key={country.value} value={country.value}>
-                      {country.label}
-                    </Option>
-                  ))}
-                </Select>
-              </Form.Item>
-        </div>
-      )}
-
-
- {/* 5th */}
- {radioStateTravel.specificTravel === 'yes' && (
+        {radioStateTravel.specificTravel === 'yes' && (
           <div className="additional-input-row">
             <div className="form-row" style={{ display: 'block' }}>
               <div style={{ display: 'flex', gap: '20px' }}>
@@ -136,7 +146,7 @@ const TravelCompanionsNew = ({ radioStateTravel }) => {
                   rules={[
                     {
                       required: true,
-                      message: t('firstName is required'),
+                      message: t('Date of Arrival is required'),
                     },
                   ]}
                 >
@@ -144,24 +154,26 @@ const TravelCompanionsNew = ({ radioStateTravel }) => {
                 </Form.Item>
                 <Form.Item
                   label={t('Arrival Flight (if known)')}
-                  name={`arrivalFlight`}
+                  name="arrivalFlight"
                   rules={[
                     {
                       required: true,
-                      message: t('Arrival Flight (if known) is required'),
+                      message: t('Arrival Flight is required'),
                     },
+                    { validator: validateAlphabets },
                   ]}
                 >
                   <Input placeholder={t('Arrival Flight (if known)')} />
                 </Form.Item>
                 <Form.Item
                   label={t('Arrival City')}
-                  name={`arrivalCity`}
+                  name="arrivalCity"
                   rules={[
                     {
                       required: true,
                       message: t('Arrival City is required'),
                     },
+                    { validator: validateAlphabets },
                   ]}
                 >
                   <Input placeholder={t('Arrival City')} />
@@ -174,7 +186,7 @@ const TravelCompanionsNew = ({ radioStateTravel }) => {
                   rules={[
                     {
                       required: true,
-                      message: t('firstName is required'),
+                      message: t('Date of Departure is required'),
                     },
                   ]}
                 >
@@ -182,24 +194,26 @@ const TravelCompanionsNew = ({ radioStateTravel }) => {
                 </Form.Item>
                 <Form.Item
                   label={t('Departure Flight (if known)')}
-                  name={`departureFlight`}
+                  name="departureFlight"
                   rules={[
                     {
                       required: true,
-                      message: t('Departure Flight (if known) is required'),
+                      message: t('Departure Flight is required'),
                     },
+                    { validator: validateAlphabets },
                   ]}
                 >
                   <Input placeholder={t('Departure Flight (if known)')} />
                 </Form.Item>
                 <Form.Item
                   label={t('Departure City')}
-                  name={`departureCity`}
+                  name="departureCity"
                   rules={[
                     {
                       required: true,
-                      message: t('lastName is required'),
+                      message: t('Departure City is required'),
                     },
+                    { validator: validateAlphabets },
                   ]}
                 >
                   <Input placeholder={t('Departure City')} />
@@ -216,6 +230,7 @@ const TravelCompanionsNew = ({ radioStateTravel }) => {
                       required: true,
                       message: t('Location is required'),
                     },
+                    { validator: validateAlphabets },
                   ]}
                 >
                   <Input placeholder={t('Provide The Location you plan to visit in US')} />
@@ -236,7 +251,7 @@ const TravelCompanionsNew = ({ radioStateTravel }) => {
                 )}
               </div>
 
-              <div style={{ display: 'flex', gap: '20px', marginTop:"60px" }}>
+              <div style={{ display: 'flex', gap: '20px', marginTop: "60px" }}>
                 <Form.Item
                   label={t('Street Address Line 1')}
                   name="streetAddress1"
@@ -245,24 +260,26 @@ const TravelCompanionsNew = ({ radioStateTravel }) => {
                       required: true,
                       message: t('Street Address Line 1 is required'),
                     },
+                    { validator: validateAlphabets },
                   ]}
                 >
                   <Input placeholder={t('Street Address Line 1')} />
                 </Form.Item>
                 <Form.Item
                   label={t('Street Address Line 2 (optional)')}
-                  name={`streetAddress2`}
+                  name="streetAddress2"
                 >
                   <Input placeholder={t('Street Address Line 2 (optional)')} />
                 </Form.Item>
                 <Form.Item
                   label={t('City')}
-                  name={`citystreetAddresss`}
+                  name="city"
                   rules={[
                     {
                       required: true,
-                      message: t('city is required'),
+                      message: t('City is required'),
                     },
+                    { validator: validateAlphabets },
                   ]}
                 >
                   <Input placeholder={t('City')} />
@@ -289,12 +306,13 @@ const TravelCompanionsNew = ({ radioStateTravel }) => {
                 </Form.Item>
                 <Form.Item
                   label={t('ZIP Code (if known)')}
-                  name={`zipCodeTravel`}
+                  name="zipCode"
                   rules={[
                     {
                       required: true,
-                      message: t('ZIP Code (if known) is required'),
+                      message: t('ZIP Code is required'),
                     },
+                    { validator: validateNumbers },
                   ]}
                 >
                   <Input placeholder={t('ZIP Code (if known)')} />
@@ -304,187 +322,227 @@ const TravelCompanionsNew = ({ radioStateTravel }) => {
           </div>
         )}
 
-
-
-
-{/* 5th no wala*/}
-
-
-{radioStateTravel.specificTravel === "no" && (
-    <div className="additional-input-row">
-    <div className="form-row">
-            <Form.Item
-              label={t("Intended date of Arrival")}
-              name="intendedDate"
-              rules={[{ required: true, message: t("Intended data is required") }]}
-            >
-              <DatePicker placeholder={t("Intended date of Arrival")} />
-            </Form.Item>
-            <Form.Item
-              label={t("Intended Length of Stay")}
-              name="intendedLengthOfStay"
-              rules={[{ required: true, message: t("Intended Length of Stay is required") }]}
-            >
-              <Input placeholder={t("Intended Length of Stay")} />
-            </Form.Item>
-            <Form.Item
-              label={t("Length of Stay")}
-              name="lengthOfStay"
-              rules={[{ required: true, message: t("Intended Length of Stay is required") }]}
-            >
-              <Select
-                placeholder={t("-SELECT ONE-")}
-                // onChange={handleNoOptionChange}
+        {radioStateTravel.specificTravel === "no" && (
+          <div className="additional-input-row">
+            <div className="form-row">
+              <Form.Item
+                label={t("Intended date of Arrival")}
+                name="intendedDate"
+                rules={[{ required: true, message: t("Intended date of Arrival is required") }]}
               >
-                {stayOfLength.map((option) => (
-                  <Option key={option.value} value={option.value}>
-                    {t(option.label)}
-                  </Option>
-                ))}
-              </Select>
-            </Form.Item>
+                <DatePicker placeholder={t("Intended date of Arrival")} />
+              </Form.Item>
+              <Form.Item
+                label={t("Intended Length of Stay")}
+                name="intendedLengthOfStay"
+                rules={[{ required: true, message: t("Intended Length of Stay is required") }]}
+              >
+                <Input placeholder={t("Intended Length of Stay")} />
+              </Form.Item>
+              <Form.Item
+                label={t("Length of Stay")}
+                name="lengthOfStay"
+                rules={[{ required: true, message: t("Length of Stay is required") }]}
+              >
+                <Select placeholder={t("-SELECT ONE-")}>
+                  {stayOfLength.map((option) => (
+                    <Option key={option.value} value={option.value}>
+                      {t(option.label)}
+                    </Option>
+                  ))}
+                </Select>
+              </Form.Item>
             </div>
             <p>{t('Addresses where you will stay in the US')}</p>
-              <div style={{ display: 'flex', gap: '20px' }}>
-                <Form.Item
-                  label={t('Street Address Line 1')}
-                  name="streetAddressStay"
-                  rules={[
-                    {
-                      required: true,
-                      message: t('Street Address Line 1 is required'),
-                    },
-                  ]}
-                >
-                  <Input placeholder={t('Street Address Line 1')} />
-                </Form.Item>
-                <Form.Item
-                  label={t('Street Address Line 2 (optional)')}
-                  name={`streetAddressTravel22`}
-                >
-                  <Input placeholder={t('Street Address Line 2 (optional)')} />
-                </Form.Item>
-                <Form.Item
-                  label={t('Stay City')}
-                  name={`stayCity`}
-                  rules={[
-                    {
-                      required: true,
-                      message: t('lastName is required'),
-                    },
-                  ]}
-                >
-                  <Input placeholder={t('City')} />
-                </Form.Item>
-              </div>
-              <div style={{ display: 'flex', gap: '20px' }}>
-                <Form.Item
-                  label={t('Stay State')}
-                  name="stayState"
-                  style={{width:"50%"}}
-                  rules={[
-                    {
-                      required: true,
-                      message: t('country is required'),
-                    },
-                  ]}
-                >
-                  <Select placeholder={t('-SELECT ONE-')}>
-                    {usStates.map((state) => (
-                      <Option key={state.value} value={state.value}>
-                        {t(state.label)}
-                      </Option>
-                    ))}
-                  </Select>
-                </Form.Item>
-                <Form.Item
-                  label={t('ZIP Code (if known)')}
-                  name={`zIPCodeStay`}
-                  style={{width:"50%"}}
-                  rules={[
-                    {
-                      required: true,
-                      message: t('ZIP Code (if known) is required'),
-                    },
-                  ]}
-                >
-                  <Input placeholder={t('ZIP Code (if known)')} />
-                </Form.Item>
-              </div>
-          </div>
-        
-          
-          
-      )}
-       {/* 2 */}
-
-       {radioStateTravel.Telecoderepresents === "yes" &&
-        additionalInputsInfo2.map((input, index) => (
-          <div className="additional-input-row" key={input.id} >
-            <div className="form-row" style={{ display: "block" }}>
+            <div style={{ display: 'flex', gap: '20px' }}>
               <Form.Item
-                label={t("Other Country/Region of Origin (Nationality)")}
-                // name={`otherSurNames${input.id}`}
-                name={`otherCountryRegionTravel`}
+                label={t('Street Address Line 1')}
+                name="streetAddress"
                 rules={[
                   {
                     required: true,
-                    message: `${t("firstName")} ${t("is required")}`,
+                    message: t('Street Address Line 1 is required'),
+                  },
+                  { validator: validateAlphabets },
+                ]}
+              >
+                <Input placeholder={t('Street Address Line 1')} />
+              </Form.Item>
+              <Form.Item
+                label={t('Street Address Line 2 (optional)')}
+                name="streetAddress2"
+              >
+                <Input placeholder={t('Street Address Line 2 (optional)')} />
+              </Form.Item>
+              <Form.Item
+                label={t('City')}
+                name="city"
+                rules={[
+                  {
+                    required: true,
+                    message: t('City is required'),
+                  },
+                  { validator: validateAlphabets },
+                ]}
+              >
+                <Input placeholder={t('City')} />
+              </Form.Item>
+            </div>
+            <div style={{ display: 'flex', gap: '20px' }}>
+              <Form.Item
+                label={t('State')}
+                name="state"
+                style={{ width: "50%" }}
+                rules={[
+                  {
+                    required: true,
+                    message: t('State is required'),
                   },
                 ]}
               >
-                <Input placeholder={t("(e.g., maiden, religious, professional, aliases, etc.)")} />
+                <Select placeholder={t('-SELECT ONE-')}>
+                  {usStates.map((state) => (
+                    <Option key={state.value} value={state.value}>
+                      {t(state.label)}
+                    </Option>
+                  ))}
+                </Select>
+              </Form.Item>
+              <Form.Item
+                label={t('ZIP Code (if known)')}
+                name="zipCode"
+                style={{ width: "50%" }}
+                rules={[
+                  {
+                    required: true,
+                    message: t('ZIP Code is required'),
+                  },
+                  { validator: validateNumbers },
+                ]}
+              >
+                <Input placeholder={t('ZIP Code (if known)')} />
               </Form.Item>
             </div>
-            {index === additionalInputsInfo2.length - 1 && (
-              <div className="button-container">
-                <Button
-                  type="dashed"
-                  icon={<PlusOutlined />}
-                  onClick={addInputInfo2}
+          </div>
+        )}
+
+        {radioStateTravel.Telecoderepresents === "yes" &&
+          additionalInputsInfo2.map((input, index) => (
+            <div className="additional-input-row" key={input.id}>
+              <div className="form-row" style={{ display: "block" }}>
+                <Form.Item
+                  label={t("Other Country/Region of Origin (Nationality)")}
+                  name={`otherSurNames${input.id}`}
+                  rules={[
+                    {
+                      required: true,
+                      message: `${t("Other Country/Region of Origin (Nationality)")} ${t("is required")}`,
+                    },
+                    { validator: validateAlphabets },
+                  ]}
                 >
-                  {t("Add Another")}
-                </Button>
-                {additionalInputsInfo2.length > 1 && (
+                  <Input placeholder={t("(e.g., maiden, religious, professional, aliases, etc.)")} />
+                </Form.Item>
+              </div>
+              {index === additionalInputsInfo2.length - 1 && (
+                <div className="button-container">
                   <Button
                     type="dashed"
-                    icon={<MinusOutlined />}
-                    onClick={() => removeInputInfo2(input.id)}
+                    icon={<PlusOutlined />}
+                    onClick={addInputInfo2}
                   >
-                    {t("Remove")}
+                    {t("Add Another")}
                   </Button>
-                )}
-              </div>
-            )}
-          </div>
-        ))}
-        
+                  {additionalInputsInfo2.length > 1 && (
+                    <Button
+                      type="dashed"
+                      icon={<MinusOutlined />}
+                      onClick={() => removeInputInfo2(input.id)}
+                    >
+                      {t("Remove")}
+                    </Button>
+                  )}
+                </div>
+              )}
+            </div>
+          ))}
 
-{/* 3rd */}
-
-      {radioStateTravel.passportNumber === "yes" && (
-        <div className="form-row" style={{ display: "block", marginTop:"60px" }}>
-            <Form.Item label="Passport Number "
-            name={`passportNumber`}
+        {radioStateTravel.passportNumber === "yes" && (
+          <div className="form-row" style={{ display: "block", marginTop: "60px" }}>
+            <Form.Item
+              label="Passport Number"
+              name="passportNumber"
+              rules={[
+                {
+                  required: true,
+                  message: "Passport Number is required",
+                },
+                { validator: validateNumbers },
+              ]}
             >
               <Input placeholder="Enter your Passport Number" />
             </Form.Item>
-        </div>
-      )}
+          </div>
+        )}
 
-      {/* 6 */}
-      {radioStateTravel.travelWithPerson === "yes" && (
-        <div className="form-row" style={{ display: "block" }}>
-            <Form.Item label="Enter the name of the group you are traveling with "
-            name={`nameOfGroupTravelling`}
+        {radioStateTravel.travelWithPerson === "yes" && (
+          <div className="form-row" style={{ display: "block" }}>
+            <Form.Item
+              label="Enter the name of the group you are traveling with"
+              name="travelGroupName"
+              rules={[
+                {
+                  required: true,
+                  message: "Group Name is required",
+                },
+                { validator: validateAlphabets },
+              ]}
             >
               <Input placeholder="Enter the name of the group you are traveling with" />
             </Form.Item>
-        </div>
-      )}
+          </div>
+        )}
 
-   
-    </div>
+        {/* Conditional Inputs based on new question */}
+        {radioStateTravel.validSSNandTIN === "yes" && (
+          <div className="additional-input-row">
+            <div className="form-row" style={{ display: "flex", gap: "20px", alignItems: "center", marginTop: "60px" }}>
+              <Form.Item
+                label="U.S. Social Security Number"
+                name="usSSN"
+                rules={[
+                  {
+                    required: true,
+                    message: "U.S. Social Security Number is required",
+                  },
+                  { validator: validateNumbers },
+                ]}
+              >
+                <Input placeholder="Enter U.S. Social Security Number" disabled={ssnDisabled} />
+              </Form.Item>
+              <Button type="primary"style={{height:"40px"}} onClick={() => setSsnDisabled(!ssnDisabled)}>
+                {ssnDisabled ? "Enable" : "Disable"}
+              </Button>
+              <Form.Item
+                label="U.S. Taxpayer ID Number"
+                name="usTIN"
+                rules={[
+                  {
+                    required: true,
+                    message: "U.S. Taxpayer ID Number is required",
+                  },
+                  { validator: validateNumbers },
+                ]}
+              >
+                <Input placeholder="Enter U.S. Taxpayer ID Number" disabled={tinDisabled} />
+              </Form.Item>
+              <Button type="primary" style={{height:"40px"}}onClick={() => setTinDisabled(!tinDisabled)}>
+                {tinDisabled ? "Enable" : "Disable"}
+              </Button>
+            </div>
+          </div>
+        )}
+      </div>
     </>
   );
 };

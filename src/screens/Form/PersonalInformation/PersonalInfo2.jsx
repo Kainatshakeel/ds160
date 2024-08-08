@@ -1,7 +1,7 @@
 import React from "react";
 import { Button, Form, Input, Select } from "antd";
 import { useTranslation } from "react-i18next";
-import "../Stepper.scss";
+import "./personalInformation2.scss"; 
 import { countries } from "../../../assets/StaticData";
 import usePersonalInformation from "../../../Hooks/usepersonalInformation2";
 
@@ -20,17 +20,13 @@ const PersonalInfo2 = ({ form }) => {
 
   const {
     isDisabledInfo2,
-    isDisabledStateInfo2,
-    isDisabledIdNumberInfo2,
     handleDisableInfo2Click,
-    handleDisableStateInfo2Click,
-    handleDisableIdNumberInfo2Click,
   } = usePersonalInformation(form);
 
   return (
     <>
-      <div className="form-row">
-        <div style={{ width: "50%" }}>
+      <div className="personal-info-form-row">
+        <div style={{ width: "100%" }}>
           <Form.Item
             label={t("Country/Region of Origin (Nationality)")}
             name="countryRegionByNationality"
@@ -51,13 +47,14 @@ const PersonalInfo2 = ({ form }) => {
           </Form.Item>
         </div>
 
-        <div style={{ display: "flex", gap: "10px", width: "50%" }}>
+        <div className="personal-info-form-row" >
+        <div className="personal-info-form-row-disabled">
+
           <Form.Item
             label={t("National Identification Number")}
             name="nationalnumber"
             rules={[
               {
-                required: !isDisabledInfo2,
                 message: t("National Identification Number is required"),
               },
               { validator: validateNumbers },
@@ -67,13 +64,15 @@ const PersonalInfo2 = ({ form }) => {
               disabled={isDisabledInfo2}
               placeholder="Enter National Identification Number"
               style={{
-                width: "100%",
                 backgroundColor: isDisabledInfo2 ? "#d9d9d9" : "white",
               }}
             />
           </Form.Item>
+          </div>
+          <div className="personal-info-form-row-disabled">
+
           <Button
-            className="disable-button"
+            className="personal-info-disable-button"
             type="primary"
             onClick={handleDisableInfo2Click}
             style={{
@@ -84,13 +83,11 @@ const PersonalInfo2 = ({ form }) => {
               height: "40px",
             }}
           >
-            {isDisabledInfo2 ? t("Enable") : t("Disable")}
+            {isDisabledInfo2 ? t("I Know NIN") : t("I Don't know NIN")}
           </Button>
         </div>
+        </div>
       </div>
-
-    
-  
     </>
   );
 };

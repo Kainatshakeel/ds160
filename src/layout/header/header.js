@@ -12,7 +12,7 @@ import { images } from "../../assets";
 const { Option } = Select;
 
 const languageFlags = {
-  en: images.flagEnglish,
+  en: images.flagUSAIcon,
   fr: images.flagFrench,
   es: images.flagSpanish,
   de: images.flagGerman,
@@ -65,7 +65,7 @@ export default function Headers() {
   };
 
   const handleLanguageChange = (value) => {
-    dispatch(dispatchlanguage(value));
+    // dispatch(dispatchlanguage(value));/
     i18n.changeLanguage(value);
     localStorage.setItem("selectedLanguage", value);
     navigate( { state: { language: value } });

@@ -1,16 +1,175 @@
-.responsive-row {
+$form-bg: #f0f2f5;
+$form-color: #333;
+$primary-color: #1890ff;
+$input-bg: #fff;
+$input-border: #d9d9d9;
+$input-focus-border: #40a9ff;
+$btn-bg: $primary-color;
+$btn-hover-bg: darken($primary-color, 10%);
+$btn-color: #fff;
+$btn-hover-color: #fff;
+$box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+
+
+
+ 
+
+ 
+
+  .personal-info-form-row {
     display: flex;
-    gap: 10px;
+    flex-wrap: wrap;
+    gap: 20px;
     width: 100%;
-    margin-top: 40px;
-  
+    .personal-info-form-row-disabled{
+      width: 48.5% !important;
+      @media only screen and (max-width: 768px) {
+          
+            width: 100% !important ;
+    }
+  }
+    
+
+    .ant-form-item {
+      flex: 1;
+      min-width: 200px; 
+    }
+
     @media (max-width: 768px) {
       flex-direction: column;
+    }
+
+    .personal-info-disable-button {
       width: 100%;
-  
-      .disable-button {
-        margin-top: 10px; // Adjust as needed for spacing
+      margin-top: 32px;
+      height: 40px;
+      background-color: $btn-bg;
+      color: $btn-color;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: bold;
+      transition: background-color 0.3s, color 0.3s;
+      @media only screen and (max-width: 768px) {
+        margin-top: 0px !important;
+      }
+
+      &:hover,
+      &:focus {
+        background: $btn-hover-bg;
+        color: $btn-hover-color;
       }
     }
   }
+
+  .personal-info-form-buttons {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+
+    .personal-info-buttons-container {
+      display: flex;
+      gap: 10px;
+      width: 100%;
+      justify-content: flex-end;
+
+      .ant-btn {
+        height: 45px;
+        background: $btn-bg;
+        color: $btn-color;
+        border: none;
+        border-radius: 8px;
+        font-size: 16px;
+        font-weight: bold;
+        transition: background-color 0.3s, color 0.3s;
+
+        &:hover,
+        &:focus {
+          background: $btn-hover-bg;
+          color: $btn-hover-color;
+        }
+
+        @media (max-width: 768px) {
+          width: auto;
+        }
+      }
+
+      .ant-btn:last-child {
+        width: auto;
+      }
+    }
+  }
+
+  .ant-form-item {
+    margin-bottom: 20px;
+    @media only screen and (max-width: 768px) {
+margin-bottom: 10px !important;
+  }
   
+
+    label {
+      color: $form-color;
+      font-weight: bold;
+    }
+  }
+
+  .personal-info-button-container {
+    float: right;
+
+    Button {
+      margin: 0 10px;
+    }   
+  }
+
+  .ant-input,
+  .ant-select-selector,
+  .ant-picker {
+    width: 100%;
+    height: 40px;
+    background: $input-bg;
+    border: 1px solid $input-border;
+    border-radius: 8px;
+    transition: border-color 0.3s;
+
+    &:focus,
+    &:hover {
+      border-color: $input-focus-border;
+    }
+  }
+
+  .ant-btn-primary {
+    background: $btn-bg;
+    color: $btn-color;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    transition: background-color 0.3s, color 0.3s;
+
+    &:hover,
+    &:focus {
+      background: $btn-hover-bg;
+      color: $btn-hover-color;
+    }
+  }
+
+  .personal-info-steps-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 20px;
+
+    .personal-info-steps-container {
+      width: 100%;
+      margin: 10px;
+
+      &:last-child {
+        margin-bottom: 0;
+      }
+    }
+  }
+
+
+ 
+
+

@@ -12,25 +12,25 @@ const usePersonalInfo = (form) => {
     formData.isDisabledState || false
   );
 
-  useEffect(() => {
-    const initialValues = { ...formData };
-    if (initialValues.dob) {
-      initialValues.dob = moment(initialValues.dob, "YYYY-MM-DD");
-    }
-    form.setFieldsValue(initialValues);
-    console.log("Initial form values set:", initialValues);
-  }, [form, formData]);
+  // useEffect(() => {
+  //   const initialValues = { ...formData };
+  //   if (initialValues.dob) {
+  //     initialValues.dob = moment(initialValues.dob, "YYYY-MM-DD");
+  //   }
+  //   form.setFieldsValue(initialValues);
+  //   console.log("Initial form values set:", initialValues);
+  // }, [form, formData]);
 
-  useEffect(() => {
-    dispatch(
-      saveFormData({
-        ...formData,
-        isDisabled,
-        isDisabledState,
-      })
-    );
-    console.log("Form data updated:", { ...formData, isDisabled, isDisabledState });
-  }, [isDisabled, isDisabledState, dispatch]);
+  // useEffect(() => {
+  //   dispatch(
+  //     saveFormData({
+  //       ...formData,
+  //       isDisabled,
+  //       isDisabledState,
+  //     })
+  //   );
+  //   console.log("Form data updated:", { ...formData, isDisabled, isDisabledState });
+  // }, [isDisabled, isDisabledState, dispatch]);
 
   const handleDisableClick = () => {
     setIsDisabled(!isDisabled);

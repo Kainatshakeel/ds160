@@ -39,6 +39,8 @@ const PersonalInfo = ({ form }) => {
     dispatch(saveFormData({ ...formData, dob: dateString }));
   };
 
+
+
   return (
     <>
       <div className="personal-info-form-row" >
@@ -127,6 +129,7 @@ const PersonalInfo = ({ form }) => {
               </Option>
             ))}
           </Select>
+          
         </Form.Item>
         <Form.Item
           label={t("Marital Status")}
@@ -160,7 +163,7 @@ const PersonalInfo = ({ form }) => {
             value={dob ? moment(dob) : null}
             format="DD-MM-YYYY"
             disabledDate={(current) =>
-              current && current > moment().subtract(18, "years")
+              current && current > moment().subtract(0, "years")
             }
             placeholder={t("Select date of birth")}
           />

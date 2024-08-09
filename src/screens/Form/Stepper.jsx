@@ -7,7 +7,6 @@ import { useTranslation } from "react-i18next";
 import { useDispatch, useSelector } from 'react-redux';
 import { saveFormData } from "../../redux/formSlice/FormSlice";
 import PersonalInfo from "./PersonalInformation/PersonalInfo";
-// import Travel from "./Travel/Travel";
 import PreviousUSTravel from "./PreviousUsTravel/PrevioususTravel"; // Correct case
 import AddressAndPhone from "./AddressAndPhone/AddressAndPhone";
 import Passport from "./Passport/Passport";
@@ -15,7 +14,6 @@ import USContact from "./USConatct/USContact";
 import Family from "./Family/Family";
 import WorkEducationTraining from "./WorkEducationTraining/WorkEducationTraining";
 import SecurityAndBackground from "./SecurityAndBackground/SecurityAndBackground";
-// import TravelInfo from "./Travel/TravelInfo";
 import TravelNew from "./Travel/TravelNew";
 import TravelCompanionsNew from "./Travelcompanions/TravelCompanionsNew";
 import Stepper11 from "./Stepper11/Stepper11";
@@ -32,7 +30,7 @@ const Stepper = () => {
   const [radioState, setRadioState] = useState({});
   const [radioStateTravel, setRadioStateTravel] = useState({});
   const [radioStateUsContact, setRadioStateUsContact] = useState({});
-  const [radioStateUsWorkSecurity, setRadioStateUsWorkSerurity] = useState({});
+  const [radioStateUsWorkSecurity, setRadioStateUsWorkSecurity] = useState({});
 
   useEffect(() => {
     form.setFieldsValue(formData);
@@ -40,58 +38,55 @@ const Stepper = () => {
 
   const steps = [
     {
-      title: t("Step "),
+      title: t("Step 1"),
       content: <PersonalInfo form={form} />,
     },
     {
-      title: t("Step "),
+      title: t("Step 2"),
       content: <TravelNew form={form} radioStateTravel={radioStateTravel} setRadioStateTravel={setRadioStateTravel} />,
     },
     {
-      title: t("Step "),
+      title: t("Step 3"),
       content: <TravelCompanionsNew form={form} radioStateTravel={radioStateTravel} />,
     },
     {
-      title: t("Step "),
+      title: t("Step 4"),
       content: <PreviousUSTravel radioState={radioState} setRadioState={setRadioState} />,
     },
-    
     {
-      title: t("Step "),
+      title: t("Step 5"),
       content: <AddressAndPhone radioState={radioState} />,
     },
     {
-      title: t("Step "),
+      title: t("Step 6"),
       content: <Passport inputData={formData} />,
     },
-
-    // step 7
     {
-      title: t("Step "),
-      content: <USContact form={form}   />,
-    },
-    // step 8
-    {
-      title: t("Step "),
-      content: <Family form={form}  radioStateUsContact={radioStateUsContact} setRadioStateUsContact={setRadioStateUsContact}/>,
+      title: t("Step 7"),
+      content: <USContact form={form} />,
     },
     {
-      title: t("Step "),
-      content: <WorkEducationTraining form={form} radioStateUsContact={radioStateUsContact}/>,
+      title: t("Step 8"),
+      content: <Family form={form} radioStateUsContact={radioStateUsContact} setRadioStateUsContact={setRadioStateUsContact} />,
     },
     {
-      title: t("Step "),
-      content: <SecurityAndBackground form={form} radioStateUsContact={radioStateUsContact}/>,
+      title: t("Step 9"),
+      content: <WorkEducationTraining form={form} radioStateUsContact={radioStateUsContact} />,
     },
     {
-      title: t("Step "),
-      content: <Stepper11 form={form}  radioStateUsWorkSecurity={radioStateUsWorkSecurity} setRadioStateUsWorkSerurity={setRadioStateUsWorkSerurity}/>,
+      title: t("Step 10"),
+      content: <SecurityAndBackground form={form} radioStateUsContact={radioStateUsContact} />,
     },
     {
-      title: t("Step "),
-      content: <Stepper12 form={form} radioStateUsWorkSecurity={radioStateUsWorkSecurity}/>,
+      title: t("Step 11"),
+      content: <Stepper11 form={form} radioStateUsWorkSecurity={radioStateUsWorkSecurity} setRadioStateUsWorkSecurity={setRadioStateUsWorkSecurity} />,
+    },
+    {
+      title: t("Step 12"),
+      content: <Stepper12 form={form} radioStateUsWorkSecurity={radioStateUsWorkSecurity} />,
     },
   ];
+
   const next = () => {
     form.validateFields()
       .then((values) => {
@@ -107,14 +102,6 @@ const Stepper = () => {
         });
       });
   };
-  
-  // const next = () => {
-  //   form.validateFields().then((values) => {
-  //     dispatch(saveFormData({ ...formData, ...values }));
-  //     setCurrent(current + 1);
-  //     console.log("Current form data: ", { ...formData, ...values });
-  //   });
-  // };
 
   const prev = () => {
     setCurrent(current - 1);
@@ -127,11 +114,14 @@ const Stepper = () => {
 
     const doc = new jsPDF();
     doc.setFontSize(16);
-    // doc.text(t("Form Data"), 10, 10);
+
     const addSection = (title, data) => {
+      const filteredData = Object.entries(data).filter(([key, value]) => value); // Filter out empty fields
+      if (filteredData.length === 0) return; // Skip if no data to show
+
       doc.setFontSize(14);
       doc.text(title, 10, doc.autoTable.previous.finalY + 10 || 20);
-      const rows = Object.entries(data).map(([key, value]) => [key, value]);
+      const rows = filteredData.map(([key, value]) => [key, value]);
       doc.autoTable({
         startY: doc.autoTable.previous.finalY + 15 || 25,
         head: [[t("Field"), t("Value")]],
@@ -140,56 +130,109 @@ const Stepper = () => {
       });
     };
 
-    addSection(t("personal information 1"), {
-      [t("Sur Names")]: finalData.surnames,
+    addSection(t("Personal Information 1"), {
+      [t("Surnames")]: finalData.surnames,
       [t("Given Names")]: finalData.givenNames,
-      [t("Full Name in Native Alphabet")]: finalData.fullNameInNative,
-      // [t("Other Surnames Used")]: finalData.otherSurNames || (finalData.otherNames === 'yes' ? 'Yes' : 'No'),
-      // [t("Telecode Surnames")]: finalData.telecodeSurNames || (finalData.telecode === 'yes' ? 'Yes' : 'No'),
+      [t("Full Name in Native Alphabet ")]: finalData.fullNameInNative,  
+      [t(" Have you ever used other names (i.e., maiden, religious, professional, alias, etc.)?")]: finalData.Telecoderepresents,
+      [t("Other Surnames Used")]: finalData.otherSurNames,
+      [t("Other Given Names Used")]: finalData.otherGivenNames,
+      [t("Do you have a telecode that represents your name?")]: finalData.telecodesurnames,
+      [t("Telecode Surnames Used")]: finalData.telecodeSurNames,
+      [t("Telecode Given Names Used")]: finalData.telecodeGivenNames,
       [t("Sex")]: finalData.sex,
       [t("Marital Status")]: finalData.maritalStatus,
       [t("Date of Birth")]: finalData.dob,
-      [t("City of Birth")]: finalData.City,
-      [t("State/Province of Birth")]: finalData.stateProvince,
-      [t("country Region By Nationality")]: finalData.countryRegionByNationality,
-      [t("National number")]: finalData.nationalnumber,
-      [t("State U.S. Social Security Number")]: finalData.StateUsSocialSecurityNumber,
-      [t("U.S. Taxpayer ID Number")]: finalData.usTaxPayerIdNumber,
+      [t("City")]: finalData.City,
+      [t("State/Province")]: finalData.stateProvince,
+      [t("Country/Region of Origin (Nationality)")]: finalData.countryRegionByNationality,
     });
-    addSection(t("personal  information 2"), {
-      [t("Tele Code SurNames")]: finalData.telecodeSurNames,
-      [t("Tele Code GivenNames")]: finalData.telecodeGivenNames,
-      [t("Permanent resident of a country/region other than your country/region of origin (nationality) indicated above")]: finalData.countryRegion,
-      // [t("Date of Arrival in U.S.")]: finalData.arrivalDate,
-      [t("Arrival Flight (if known)")]: finalData.arrivalFlight,
-      [t("Arrival City")]: finalData.arrivalCity,
-      [t("Date of Departure in U.S.")]: finalData.departureDate,
-      [t("Departure Flight (if known)")]: finalData.departureFlight,
-      [t("Departure City")]: finalData.departureCity,
-      [t("Location")]: finalData.location,
-      [t("Street Address Line 1")]: finalData.streetAddress1,
-      [t("Street Address Line 2 (optional)")]: finalData.streetAddress2,
-      [t("City")]: finalData.citystreetAddresss,
-      [t("State")]: finalData.stateTravel,
-      [t("ZIP Code (if known)")]: finalData.zipCodeTravel,
-      [t("Intended date of Arrival")]: finalData.intendedDate,
-      [t("Intended Length of Stay")]: finalData.intendedLengthOfStay,
-      [t("Length of Stay")]: finalData.lengthOfStay,
-      [t("Street Address Line 1")]: finalData.streetAddressStay,
-      [t("Street Address Line 2 (optional)")]: finalData.streetAddressTravel22,
-      [t("Stay City")]: finalData.stayCity,
-      [t("ZIP Code (if known)")]: finalData.zIPCodeStay,
-      [t("Other Country/Region of Origin (Nationality)")]: finalData.otherCountryRegionTravel,
-      [t("Passport Number")]: finalData.passportNumber,
-      [t("Enter the name of the group you are traveling with")]: finalData.nameOfGroupTravelling,
-      // [t("Stay State")]: finalData.stayState,
-      // [t("Stay State")]: finalData.stayState,
-      // [t("Stay State")]: finalData.stayState,
-      // [t("Stay State")]: finalData.stayState,
-      // [t("Stay State")]: finalData.stayState,
+
+    addSection(t("Personal Information 2"), {
+      [t("Country/Region by Nationality")]: finalData.countryRegionByNationality,
+      
+      [t("Do you hold or have you held any other nationality?")]: finalData.passportNumber2,
+        [t("Other Country/Region of Origin (Nationality)")]: finalData.countryRegion1,
+        
+         
+      
+        [t("Do you hold a passport for the other country/region of origin (nationality) indicated above?")]: finalData.passportNumber1,
+        [t("Passport Number")]: finalData.passportNumber,
+        [t("Are you a permanent resident of another country/region?")]: finalData.permanentResident,
+        [t("Input of Other Permanent Resident Country/Region")]: finalData.countryRegion,
+        [t("National Number")]: finalData.nationalnumber, 
+      [t("U.S. Social Security Number")]: finalData.usSSN,
+      [t("U.S. Taxpayer ID Number")]: finalData.usTIN,
       
     });
-    
+
+    addSection(t("Travel Information"), {
+      [t("Purpose of Trip to the U.S.")]: finalData.purposeOfTrip,
+      [t("Specify")]: finalData.specify,
+      [t("Have you made specific travel plans?")]: finalData.specificTravel,
+      [t("Date of Arrival in U.S.")]: finalData.arrivalDate,
+      [t("Arrival Flight (if known)")]: finalData.arrivalFlight,
+      [t("Arrival City")]: finalData.arrivalCity,
+      [t("Date of Departure from U.S.")]: finalData.departureDate,
+      [t("Departure Flight (if known)")]: finalData.departureFlight,
+      [t("Departure City")]: finalData.departureCity,
+      [t("Street Address (Line 1)")]: finalData.streetAddress1,
+  [t("Street Address (Line 2)")]: finalData.streetAddress2,
+  [t("City")]: finalData.city,
+  [t("State")]: finalData.stateTravel,
+  [t("ZIP Code (if known)")]: finalData.zipCode,
+  [t("Sponsoring Mission/Organization")]: finalData.sponsoringMissionOrganization,
+  [t("Contact Surnames")]: finalData.contactSurnames,
+  [t("Contact Given Names")]: finalData.contactGivenNames,
+  [t("U.S. Address (Line 1)")]: finalData.usAddress1,
+  [t("U.S. Address (Line 2)")]: finalData.usAddress2,
+  [t("City")]: finalData.missionCity,
+  [t("State")]: finalData.missionState,
+  [t("Zip Code")]: finalData.missionZipCode,
+  [t("Phone Number")]: finalData.phoneNumber,
+  [t("Person/Entity Paying For Your Trip")]: finalData.Person,
+
+    });
+
+    addSection(t("Travel Companions"), {
+      [t("Are there other persons traveling with you?")]: finalData.us_permanent_resident,
+      [t("Are you traveling as part of a group or organization?")]: finalData.refused_visa,
+      [t("Enter the name of the group you are traveling with")]: finalData.travelGroupName,
+    });
+
+    // addSection(t("Previous Us Travel"), {
+    //   [t("Have you ever been in the U.S.?")]: finalData.been_in_us,
+    //   [t("Date Arrived")]: finalData.usVisits.dateArrived,
+    //   [t("Length of Stay")]: finalData.usVisits.lengthOfStay,
+    //   [t("Do you or did you ever hold a U.S. Driver’s License?")]: finalData.drivers_license,
+    //   [t("Driver's License Number")]: finalData.driversLicenses.driversLicenseNumber,
+    //   [t("State of Driver's License")]: finalData.driversLicenses.stateOfDriversLicense,
+    //   [t("Have you ever been issued a U.S. Visa?")]: finalData.issued_us_visa,
+    //   [t("Date Last Visa Was Issued")]: finalData.previousUSVisas.dateLastVisaIssued,
+    //   [t("Visa Number")]: finalData.previousUSVisas.visaNumber,
+    //   [t("Has your U.S. Visa ever been lost or stolen?")]: finalData.previousUSVisas.visa_lost_stolen,
+    //   [t("Enter year visa was lost or stolen")]: finalData.yearVisaLostOrStolen,
+    //   [t("Explain")]: finalData.explainLostVisa,
+    //   [t("Has your U.S. Visa ever been cancelled or revoked?")]: finalData.visa_cancelled_revoked,
+    //    [t("Explain Revoked U.S. Visa Information")]: finalData.explainRevokedVisa,
+    //    [t("Have you ever been refused a U.S. Visa, or been refused admission to the United States, or withdrawn your application for admission at the port of entry?")]: finalData.refused_us_visa,
+    //    [t("Explain Refused U.S. Visa Information")]: finalData.explainRefusedVisa,
+    // });
+    addSection(t("Adress And Phone"), { 
+      [t("Street Address (Line 1)")]: finalData.streetAddress1,
+      [t("Street Address (Line 2)")]: finalData.streetAddress2,
+      [t("City")]: finalData.city,
+      [t("State/Province")]: finalData.stateProvince,
+      [t("Postal Zone/ZIP Code")]: finalData.postalCode,
+      [t("Country/Region")]: finalData.countryRegion,
+      [t("Is your Mailing Address the same as your Home Address?")]: finalData.mailing_address_same,
+      [t("Primary Phone Number")]: finalData.primaryPhone,
+      [t("Secondary Phone Number")]: finalData.secondaryPhone,
+      [t("Work Phone Number")]: finalData.workPhone,
+      [t("Have you used any other phone numbers in the last five years?")]: finalData.other_phone_numbers,
+      [t("Additional Phone Number")]: finalData.additionalPhoneNumber, 
+      });
+
     doc.save("form-data.pdf");
   };
 
@@ -199,35 +242,25 @@ const Stepper = () => {
   return (
     <>
       <div>
-        <div className="steps-wrapper" >
-          <div className="steps-container" style={{padding:"20px 20px 0 20px"}}>
+        <div className="steps-wrapper">
+          <div className="steps-container" style={{ padding: "20px 20px 0 20px" }}>
             <Steps current={current < 5 ? current : -1}>
               {firstHalfSteps.map((item, index) => (
                 <Step
                   key={item.title}
                   title={item.title}
-                  icon={
-                    <div
-                    >
-                      {index + 1}
-                    </div>
-                  }
+                  icon={<div>{index + 1}</div>}
                 />
               ))}
             </Steps>
           </div>
-          <div className="steps-container" style={{padding:"20px 20px 0 20px"}}>
+          <div className="steps-container" style={{ padding: "20px 20px 0 20px" }}>
             <Steps current={current >= 5 ? current - 5 : -1}>
               {secondHalfSteps.map((item, index) => (
                 <Step
                   key={item.title}
                   title={item.title}
-                  icon={
-                    <div
-                    >
-                      {index + 6}
-                    </div>
-                  }
+                  icon={<div>{index + 6}</div>}
                 />
               ))}
             </Steps>
@@ -245,17 +278,17 @@ const Stepper = () => {
               <div className="buttons-container">
                 {current > 0 && (
                   <Button style={{ marginRight: 8 }} onClick={prev}>
-                    {t("previous")}
+                    {t("Previous")}
                   </Button>
                 )}
                 {current < steps.length - 1 && (
                   <Button type="primary" onClick={next}>
-                    {t("next")}
+                    {t("Next")}
                   </Button>
                 )}
                 {current === steps.length - 1 && (
                   <Button type="primary" htmlType="submit">
-                    {t("submit")}
+                    {t("Submit")}
                   </Button>
                 )}
               </div>

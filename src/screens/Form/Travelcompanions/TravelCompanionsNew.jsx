@@ -69,8 +69,8 @@ const TravelCompanionsNew = ({ radioStateTravel }) => {
             <div className="additional-input-row" key={input.id}>
               <div className="form-row">
                 <Form.Item
-                  label={t("Telecode Surnames")}
-                  name={`telecodeSurNames${input.id}`}
+                  label={t("TelecodeSurnames")}
+                  name={`telecodeSurNames`}
                   rules={[
                     {
                       required: true,
@@ -83,7 +83,7 @@ const TravelCompanionsNew = ({ radioStateTravel }) => {
                 </Form.Item>
                 <Form.Item
                   label={t("Telecode Given Names")}
-                  name={`telecodeGivenNames${input.id}`}
+                  name={`telecodeGivenNames`}
                   rules={[
                     {
                       required: true,
@@ -120,6 +120,30 @@ const TravelCompanionsNew = ({ radioStateTravel }) => {
               style={{ marginTop: "50px", width: "100%" }}
               label={t("Permanent resident of a country/region other than your country/region of origin (nationality) indicated above?")}
               name="countryRegion"
+              rules={[
+                {
+                  required: true,
+                  message: t("Country/region is required"),
+                },
+              ]}
+            >
+              <Select placeholder={t("-SELECT ONE-")}>
+                {countries.map((country) => (
+                  <Option key={country.value} value={country.value}>
+                    {country.label}
+                  </Option>
+                ))}
+              </Select>
+            </Form.Item>
+          </div>
+        )}
+
+{radioStateTravel.passportNumber2 === "yes" && (
+          <div>
+            <Form.Item
+              style={{ marginTop: "50px", width: "100%" }}
+              label={t("Other Country/Region of Origin(Nationality)")}
+              name="countryRegion1"
               rules={[
                 {
                   required: true,
@@ -424,18 +448,31 @@ const TravelCompanionsNew = ({ radioStateTravel }) => {
             <div className="additional-input-row" key={input.id}>
               <div className="form-row" style={{ display: "block" }}>
                 <Form.Item
-                  label={t("Other Country/Region of Origin (Nationality)")}
-                  name={`otherSurNames${input.id}`}
+                  label={t("Other Surnames Used (maiden, religious, professional, aliases, etc.)")}
+                  name={`otherSurNames`}
                   rules={[
                     {
                       required: true,
-                      message: `${t("Other Country/Region of Origin (Nationality)")} ${t("is required")}`,
+                      message: `${t("")} ${t("is required")}`,
                     },
                     { validator: validateAlphabets },
                   ]}
                 >
                   <Input placeholder={t("(e.g., maiden, religious, professional, aliases, etc.)")} />
                 </Form.Item>
+                <Form.Item
+                  label={t("Other Given Names Used")}
+                  name={`otherGivenNames`}
+                  rules={[
+                    {
+                      required: true,
+                      message: `${t("Other Country/Region of Origin (Nationality)")} ${t("is required")}`,
+                    },
+                    { validator: validateAlphabets },
+                  ]}>
+                    <Input placeholder={t("e.g., maiden, religious, professional, aliases, etc.")} />
+                      </Form.Item>
+                
               </div>
               {index === additionalInputsInfo2.length - 1 && (
                 <div className="button-container">

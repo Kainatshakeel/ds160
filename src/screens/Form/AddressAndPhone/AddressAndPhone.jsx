@@ -224,14 +224,7 @@ const AddressAndPhoneInformation = ({ radioState }) => {
               >
                 <Input.TextArea placeholder="Explain" />
               </Form.Item>
-              <Form.Item 
-                label="Explain Refused U.S. Visa Information" 
-                name="explainRefusedVisa"
-                style={{ flex: 1 }}
-                rules={[{ required: true, message: "Explanation of Refused U.S. Visa Information is required" }]}
-              >
-                <Input.TextArea placeholder="Explain" />
-              </Form.Item>
+             
             </div>
           </Form>
         </div>
@@ -249,14 +242,7 @@ const AddressAndPhoneInformation = ({ radioState }) => {
               >
                 <Input.TextArea placeholder="Explain" />
               </Form.Item>
-              <Form.Item 
-                label="Explain Revoked U.S. Visa Information" 
-                name="explainRevokedVisa"
-                style={{ flex: 1 }}
-                rules={[{ required: true, message: "Explanation of Revoked U.S. Visa Information is required" }]}
-              >
-                <Input.TextArea placeholder="Explain" />
-              </Form.Item>
+    
             </div>
           </Form>
         </div>
@@ -493,7 +479,7 @@ const AddressAndPhoneInformation = ({ radioState }) => {
             {phoneNumbers.map((phoneNumber, index) => (
               <div key={index} style={{ marginBottom: 16 }}>
                 <Form.Item
-                  name={`additionalPhoneNumber${index}`}
+                  name={`additionalPhoneNumber`}
                   rules={[{ validator: validateNumbers, required: true, message: "Additional Phone Number is required" }]}
                 >
                   <Input

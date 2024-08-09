@@ -18,7 +18,7 @@ const TravelNew = ({ setRadioStateTravel, radioStateTravel }) => {
       <div className="qna-section" style={{ display: "block", marginTop: "50px" }}>
         <div className="question">
           {t(
-            "Q: Have you ever used other names (i.e., maiden, religious, professional, alias, etc.)?"
+            "Q: Do you have a telecode that represents your name?"
           )}
         </div>
         <div className="answer">
@@ -47,7 +47,8 @@ const TravelNew = ({ setRadioStateTravel, radioStateTravel }) => {
       {/* 2 */}
       <div className="qna-section">
         <div className="question">
-          {t("Q: Do you have a telecode that represents your name?")}
+        {t(
+          "Q: Have you ever used other names (i.e., maiden, religious, professional, alias, etc.)?")}
         </div>
         <div className="answer">
           <span className="question" style={{ margin: "0 5px 20px 0" }}>
@@ -71,6 +72,35 @@ const TravelNew = ({ setRadioStateTravel, radioStateTravel }) => {
           </Form.Item>
         </div>
       </div>
+      <div className="qna-section">
+    <div className="question">
+        {t(
+            "Do you hold or have you held any nationality other than the one indicated above on nationality"
+        )}
+    </div>
+    <div className="answer">
+        <span className="question" style={{ margin: "0 5px 20px 0" }}>
+            {t("A")}:
+        </span>
+        <Form.Item
+            name="passportNumber2"
+            rules={[{ required: true, message: "Please select an option" }]}
+        >
+            <Radio.Group
+                onChange={(e) =>
+                    setRadioStateTravel((prevState) => ({
+                        ...prevState,
+                        passportNumber2: e.target.value,
+                    }))
+                }
+            >
+                <Radio value="yes">Yes</Radio>
+                <Radio value="no">No</Radio>
+            </Radio.Group>
+        </Form.Item>
+    </div>
+</div>
+
 
       {/* 3 */}
       <div className="qna-section">
@@ -84,7 +114,7 @@ const TravelNew = ({ setRadioStateTravel, radioStateTravel }) => {
             {t("A")}:
           </span>
           <Form.Item
-            name="passportNumber"
+            name="passportNumber1"
             rules={[{ required: true, message: "Please select an option" }]}
           >
             <Radio.Group
@@ -101,6 +131,9 @@ const TravelNew = ({ setRadioStateTravel, radioStateTravel }) => {
           </Form.Item>
         </div>
       </div>
+
+
+      
 
       {/* 4 */}
       <div className="qna-section">

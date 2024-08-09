@@ -51,15 +51,15 @@ const Stepper = () => {
     },
     {
       title: t("Step 4"),
-      content: <PreviousUSTravel radioState={radioState} setRadioState={setRadioState} />,
+      content: <PreviousUSTravel form={form} radioState={radioState} setRadioState={setRadioState} />,
     },
     {
       title: t("Step 5"),
-      content: <AddressAndPhone radioState={radioState} />,
+      content: <AddressAndPhone form={form} radioState={radioState} />,
     },
     {
       title: t("Step 6"),
-      content: <Passport inputData={formData} />,
+      content: <Passport form={form}  />,
     },
     {
       title: t("Step 7"),

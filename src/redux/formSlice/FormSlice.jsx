@@ -1,20 +1,21 @@
-import { createSlice } from '@reduxjs/toolkit';
+import { createSlice } from "@reduxjs/toolkit";
 
 const initialState = {
-  formData: {}
+  formData: {},
 };
 
 const formSlice = createSlice({
-  name: 'form',
+  name: "form",
   initialState,
   reducers: {
     saveFormData: (state, action) => {
-      state.formData = { ...state.formData, ...action.payload };
+      // state.formData = { ...state.formData, ...action.payload };
+      state.formData = action.payload;
     },
     clearFormData: (state) => {
       state.formData = initialState.formData;
-    }
-  }
+    },
+  },
 });
 
 export const { saveFormData, clearFormData } = formSlice.actions;

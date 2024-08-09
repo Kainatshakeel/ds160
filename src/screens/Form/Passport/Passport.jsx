@@ -20,8 +20,8 @@ const validateNumbers = (_, value) => {
   return Promise.reject(new Error("Only numeric characters are allowed"));
 };
 
-const PassportInformationForm = ({ inputData }) => {
-  const [form] = Form.useForm();
+const PassportInformationForm = ({ form }) => {
+  // const [form] = Form.useForm();
   const [disabledInputs, setDisabledInputs] = useState({});
 
   const toggleDisabled = (fieldName) => {
@@ -166,7 +166,10 @@ const PassportInformationForm = ({ inputData }) => {
             className='travel-input'
             rules={[{ validator: validateAlphabets, required: true, message: 'Please enter a valid address' }]}
           >
-            <Input value={inputData.home_street1} disabled={disabledInputs.home_street1} />
+            <Input 
+            // value={formData?.home_street1} 
+            
+            disabled={disabledInputs.home_street1} />
           </Form.Item>
        
           <Form.Item
@@ -175,7 +178,9 @@ const PassportInformationForm = ({ inputData }) => {
             className='travel-input'
             rules={[{ validator: validateAlphabets }]}
           >
-            <Input value={inputData.home_street2} disabled={disabledInputs.home_street2} />
+            <Input 
+            // value={inputData.home_street2}
+             disabled={disabledInputs.home_street2} />
           </Form.Item>
         </div>
 
@@ -186,7 +191,9 @@ const PassportInformationForm = ({ inputData }) => {
             className='travel-input'
             rules={[{ validator: validateAlphabets, required: true, message: 'Please enter a valid city' }]}
           >
-            <Input value={inputData.home_city} disabled={disabledInputs.home_city} />
+            <Input
+            //  value={inputData.home_city} 
+            disabled={disabledInputs.home_city} />
           </Form.Item>
       
           <Form.Item
@@ -197,7 +204,7 @@ const PassportInformationForm = ({ inputData }) => {
           >
             <div style={{ display: 'flex', alignItems: 'center' }}>
               <Input
-                value={inputData.home_state}
+                // value={inputData.home_state}
                 style={{
                   flex: 1,
                   backgroundColor: disabledInputs.home_state ? '#e6e6e6' : 'white',
@@ -227,7 +234,7 @@ const PassportInformationForm = ({ inputData }) => {
             rules={[{ validator: validateNumbers, required: true, message: 'Please enter a valid postal code' }]}
           >
             <Input
-              value={inputData.home_postal}
+              // value={inputData.home_postal}
               style={{
                 backgroundColor: disabledInputs.home_postal ? '#e6e6e6' : 'white',
               }}
@@ -243,7 +250,7 @@ const PassportInformationForm = ({ inputData }) => {
           >
             <Select
               placeholder="-SELECT ONE-"
-              value={inputData.home_country}
+              // value={inputData.home_country}
               disabled={disabledInputs.home_country}
               style={{ width: '100%' }}
             >
@@ -253,7 +260,7 @@ const PassportInformationForm = ({ inputData }) => {
           </Form.Item>
         </div>
 
-        {inputData.mail_same === "no" && (
+        {/* {inputData.mail_same === "no" && (
           <>
           <div className='travel-info-form-row' >
               <Form.Item
@@ -262,7 +269,9 @@ const PassportInformationForm = ({ inputData }) => {
                  className='travel-input'
                 rules={[{ validator: validateAlphabets, required: true, message: 'Please enter a valid address' }]}
               >
-                <Input value={inputData.mail_street1} disabled={disabledInputs.mail_street1} />
+                <Input 
+                // value={inputData.mail_street1}
+                 disabled={disabledInputs.mail_street1} />
               </Form.Item>
             
               <Form.Item
@@ -271,7 +280,9 @@ const PassportInformationForm = ({ inputData }) => {
                  className='travel-input'
                 rules={[{ validator: validateAlphabets }]}
               >
-                <Input value={inputData.mail_street2} disabled={disabledInputs.mail_street2} />
+                <Input 
+                // value={inputData.mail_street2}
+                 disabled={disabledInputs.mail_street2} />
               </Form.Item>
             </div>
 
@@ -285,7 +296,9 @@ const PassportInformationForm = ({ inputData }) => {
                  className='travel-input'
                 rules={[{ validator: validateAlphabets, required: true, message: 'Please enter a valid city' }]}
               >
-                <Input value={inputData.mail_city} disabled={disabledInputs.mail_city} />
+                <Input 
+                // value={inputData.mail_city} 
+                disabled={disabledInputs.mail_city} />
               </Form.Item>
            
               <Form.Item
@@ -296,7 +309,7 @@ const PassportInformationForm = ({ inputData }) => {
               >
                 <div style={{ display: 'flex', alignItems: 'center' }}>
                   <Input
-                    value={inputData.mail_state}
+                    // value={inputData.mail_state}
                     style={{
                       flex: 1,
                       backgroundColor: disabledInputs.mail_state ? '#e6e6e6' : 'white',
@@ -327,7 +340,7 @@ const PassportInformationForm = ({ inputData }) => {
                 rules={[{ validator: validateNumbers, required: true, message: 'Please enter a valid postal code' }]}
               >
                 <Input
-                  value={inputData.mail_postal}
+                  // value={inputData.mail_postal}
                   style={{
                     backgroundColor: disabledInputs.mail_postal ? '#e6e6e6' : 'white',
                   }}
@@ -343,7 +356,7 @@ const PassportInformationForm = ({ inputData }) => {
               >
                 <Select
                   placeholder="-SELECT ONE-"
-                  value={inputData.mail_country}
+                  // value={inputData.mail_country}
                   disabled={disabledInputs.mail_country}
                   style={{ width: '100%' }}
                 >
@@ -353,7 +366,7 @@ const PassportInformationForm = ({ inputData }) => {
               </Form.Item>
             </div>
           </>
-        )}
+        )} */}
 
         <div className='travel-info-form-row' >
           <Form.Item
@@ -362,7 +375,10 @@ const PassportInformationForm = ({ inputData }) => {
              className='travel-input'
             rules={[{ validator: validateNumbers, required: true, message: 'Please enter a valid phone number' }]}
           >
-            <Input value={inputData.primary_phone} disabled={disabledInputs.primary_phone} />
+            <Input 
+            // value={inputData.primary_phone} 
+            
+            disabled={disabledInputs.primary_phone} />
           </Form.Item>
        
           <Form.Item
@@ -373,7 +389,7 @@ const PassportInformationForm = ({ inputData }) => {
           >
             <div style={{ display: 'flex', alignItems: 'center' }}>
               <Input
-                value={inputData.secondary_phone}
+                // value={inputData.secondary_phone}
                 style={{
                   flex: 1,
                   backgroundColor: disabledInputs.secondary_phone ? '#e6e6e6' : 'white',
@@ -404,7 +420,7 @@ const PassportInformationForm = ({ inputData }) => {
           >
             <div style={{ display: 'flex', alignItems: 'center' }}>
               <Input
-                value={inputData.work_phone}
+                // value={inputData.work_phone}
                 style={{
                   flex: 1,
                   backgroundColor: disabledInputs.work_phone ? '#e6e6e6' : 'white',
@@ -432,7 +448,7 @@ const PassportInformationForm = ({ inputData }) => {
             rules={[{ required: true, type: 'email', message: 'Please enter a valid email address' }]}
           >
             <Input
-              value={inputData.email}
+              // value={inputData.email}
               placeholder='Email Address"'
               disabled={disabledInputs.email}
               style={{ backgroundColor: disabledInputs.email ? '#e6e6e6' : 'white' }}

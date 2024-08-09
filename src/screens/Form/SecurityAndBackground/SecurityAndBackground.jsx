@@ -50,10 +50,10 @@ const SecurityAndBackground = ({ radioStateUsContact }) => {
   return (
     <>
       <div>
-      <h1>Current Education</h1>
         {radioStateUsContact.currentWork === "yes" &&
           telecodeInputs.map((input, index) => (
             <div className="additional-input-row" key={input.id}>
+      <h1>Current Education</h1>
             <div className='travel-info-form-row' >
                 <Form.Item
                   label={t("Primary Occupation")}
@@ -276,10 +276,10 @@ const SecurityAndBackground = ({ radioStateUsContact }) => {
 
 
 
-<h1>Previous work</h1>
           {radioStateUsContact.previouslyEmployed === "yes" &&
           telecodeInputs.map((input, index) => (
             <div className="additional-input-row" key={input.id}>
+<h1>Previous work</h1>
             <div className='travel-info-form-row' >
                 <Form.Item
                   label={t("Employer Name")}
@@ -549,10 +549,10 @@ const SecurityAndBackground = ({ radioStateUsContact }) => {
 
 
 
-      <h1>Attended Institute</h1>
           {radioStateUsContact.attendedEducation === "yes" &&
           telecodeInputs.map((input, index) => (
             <div className="additional-input-row" key={input.id}>
+      <h1>Attended Institute</h1>
             <div className='travel-info-form-row' >
                 <Form.Item
                   label={t("Name of Institution")}

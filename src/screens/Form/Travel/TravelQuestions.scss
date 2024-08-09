@@ -1,0 +1,66 @@
+// Define all necessary variables
+$primary-color: #3498db;
+$qna-bg: #f0f2f5;
+$qna-border: #e0e0e0;
+$qna-question-bg: #ffffff;
+$qna-question-color: #333;
+$qna-answer-bg: lighten($primary-color, 40%);
+$qna-answer-color: #333;
+$qna-answer-hover-bg: darken($primary-color, 10%);
+$qna-answer-border: $primary-color;
+$qna-answer-hover-border: darken($primary-color, 15%);
+
+.qna-section {
+  background: $qna-bg;
+//   border: 1px solid $qna-border;
+  border-radius: 8px;
+  padding: 5px;
+  margin-bottom: 20px;
+  box-shadow: 0px 5px 10px rgba(0, 0, 0, 0.1);
+  display: block;
+
+  background: $qna-question-bg;
+
+  .question {
+    color: $qna-question-color;
+    font-weight: bold;
+    padding: 15px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+
+    span {
+      margin-right: 3px;
+    }
+  }
+
+  .answer {
+    padding: 0px 0 10px 24px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    
+    Button{
+        justify-content: center;
+        width: 100%;
+        font-weight: bold;
+    }
+
+
+    .question {
+      color: $qna-answer-color;
+      margin-bottom: 0;
+    }
+
+    .ant-form-item {
+      margin-bottom: 0;
+      flex: 1;
+    }
+
+  }
+}
+
+

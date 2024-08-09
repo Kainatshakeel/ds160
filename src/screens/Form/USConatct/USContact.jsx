@@ -51,10 +51,11 @@ const USContact = ({ form }) => {
   return (
     <>
       <h1>Contact Person or Organization in the United States</h1>
-      <div className="form-row">
+      <div className='travel-info-form-row' >
         <Form.Item
           label={t("Contact Person Surname")}
           name="contactPersonName"
+           className='travel-input'
           rules={[
             { required: true, message: `${t("Sur Names")} ${t("is required")}` },
             { validator: validateAlphabets }
@@ -65,6 +66,7 @@ const USContact = ({ form }) => {
         <Form.Item
           label={t("Contact Person Given Name")}
           name="contactPersonGivenNames"
+           className='travel-input'
           rules={[
             { required: true, message: t("Given name is required") },
             { validator: validateAlphabets }
@@ -73,11 +75,17 @@ const USContact = ({ form }) => {
           <Input placeholder={t("(e.g., JUAN MIGUEL)")} />
         </Form.Item>
       </div>
-      <div className="form-row" style={{ display: "flex" }}>
-        <div style={{ width: "50%" }}>
+
+
+
+
+
+      <div className="additional-input-row" style={{ display: "flex" }}>
+       <div className='travel-info-form-row' >
           <Form.Item
             label={t("Organization Name")}
             name="organizationName"
+             className='travel-input'
             rules={[
               {
                 required: !isDisabled,
@@ -94,10 +102,9 @@ const USContact = ({ form }) => {
               }}
             />
           </Form.Item>
-        </div>
-        <div style={{ width: "50%" }}>
+     
           <Button
-            className="disable-button"
+            className='travel-info-form-row-disabled'
             type="primary"
             onClick={handleDisableClick}
             style={{
@@ -116,10 +123,11 @@ const USContact = ({ form }) => {
         </div>
       </div>
 
-      <div className="form-row" style={{ width: "100%", marginTop: "1px" }}>
+      <div className='travel-info-form-row' >
         <Form.Item
           label={t("Relationship to You")}
           name="relationshipToYou"
+           className='travel-input'
           rules={[
             { required: true, message: t("Relationship To You is required") },
           ]}
@@ -138,6 +146,7 @@ const USContact = ({ form }) => {
         <Form.Item
           label={t("US street address (Line 1)")}
           name="relationaddress1"
+           className='travel-input'
           rules={[
             {
               required: true,
@@ -156,10 +165,11 @@ const USContact = ({ form }) => {
         </Form.Item>
       </div>
 
-      <div className="form-row">
+      <div className='travel-info-form-row' >
         <Form.Item
           label={t("US street address (Line 2)")}
           name="relationaddress2"
+          className='travel-input'
           rules={[
             {
               required: true,
@@ -177,6 +187,7 @@ const USContact = ({ form }) => {
         <Form.Item
           label={t("City")}
           name="City"
+          className='travel-input'
           rules={[
             { required: true, message: t("City name is required") },
             { validator: validateAlphabets }
@@ -186,8 +197,8 @@ const USContact = ({ form }) => {
         </Form.Item>
       </div>
 
-      <div className="form-row">
-        <div style={{ display: "block", width: "50%" }}>
+      <div className="additional-input-row">
+      <div className='travel-info-form-row' >
           <Form.Item
             label={t("State/Province of contact Person")}
             name="stateProvince"
@@ -210,13 +221,12 @@ const USContact = ({ form }) => {
               ))}
             </Select>
           </Form.Item>
-        </div>
-
-        <div style={{ display: "block", width: "50%" }}>
+       
           <Button
-            className="disable-button"
+            className="travel-info-form-row-disabled"
             type="primary"
             onClick={handleDisableStateClick}
+
             style={{
               backgroundColor: isDisabledState ? "#f5222d" : "#1890ff",
               borderColor: isDisabledState ? "#f5222d" : "#1890ff",
@@ -232,10 +242,11 @@ const USContact = ({ form }) => {
           </Button>
         </div>
       </div>
-      <div className="form-row">
+      <div className='travel-info-form-row' >
         <Form.Item
           label={t("Zip Code (if known)")}
           name="zipCodeContact"
+          className='travel-input'
           rules={[
             { required: true, message: t("Zip Code is required") },
             { validator: validateNumbers }
@@ -250,6 +261,7 @@ const USContact = ({ form }) => {
         <Form.Item
           label={t("Phone Number")}
           name="phoneNumberContact"
+          className='travel-input'
           rules={[
             { required: true, message: t("Phone Number is required") },
             { validator: validateNumbers }
@@ -258,11 +270,12 @@ const USContact = ({ form }) => {
           <Input placeholder={t("(e.g 55555555555555)")} />
         </Form.Item>
       </div>
-      <div className="form-row">
-        <div style={{ display: "block", width: "50%" }}>
+      <div className="additional-input-row">
+      <div className='travel-info-form-row' >
           <Form.Item
             label={t("Email Address")}
             name="emailAddressContact"
+            className='travel-input'
             rules={[
               {
                 required: !isDisabledStateEmail,
@@ -278,10 +291,9 @@ const USContact = ({ form }) => {
               }}
             />
           </Form.Item>
-        </div>
-        <div style={{ display: "block", width: "50%" }}>
+      
           <Button
-            className="disable-button"
+            className="travel-info-form-row-disabled"
             type="primary"
             onClick={handleDisableStateEmailClick}
             style={{

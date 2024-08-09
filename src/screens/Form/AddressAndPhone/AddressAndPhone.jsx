@@ -1,8 +1,7 @@
 import React, { useState } from "react";
 import { Form, Input, Select, DatePicker, Button } from "antd";
-import "./adressandphone.css";
 import { PlusOutlined } from "@ant-design/icons";
-
+import "./AddressAndPhone.scss"
 const { Option } = Select;
 
 const validateAlphabets = (_, value) => {
@@ -69,11 +68,11 @@ const AddressAndPhoneInformation = ({ radioState }) => {
       {radioState.beenInUS === "yes" && (
         <div>
           <Form layout="vertical">
-            <div className="form-row" style={{ display: 'flex' }}>
+          <div className='travel-info-form-row' >
               <Form.Item 
                 label="Date Arrived" 
                 name="dateArrived"
-                style={{ flex: 1, marginTop: "5px" }}
+                className='travel-input'
                 rules={[{ required: true, message: "Date Arrived is required" }]}
               >
                 <DatePicker placeholder="Select Date" format="YYYY-MM-DD" />
@@ -81,7 +80,7 @@ const AddressAndPhoneInformation = ({ radioState }) => {
               <Form.Item 
                 label="Length of Stay" 
                 name="lengthOfStay"
-                style={{ flex: 1 }}
+                className='travel-input'
                 rules={[{ required: true, message: "Length of Stay is required" }]}
               >
                 <Select placeholder="-SELECT ONE-">
@@ -99,12 +98,12 @@ const AddressAndPhoneInformation = ({ radioState }) => {
       {radioState.driversLicense === "yes" && (
         <div>
           <Form layout="vertical">
-            <div className="form-row" style={{ display: 'flex' }}>
+          <div className='travel-info-form-row' >
               <Form.Item 
                 label="Driver's License Number" 
                 name="driversLicenseNumber"
-                style={{ flex: 1 }}
-                rules={[{ validator: validateNumbers, required: true, message: "Driver's License Number is required" }]}
+              className='travel-input'
+                rules={[{ validator: validateNumbers,  message: "Driver's License Number is required" }]}
               >
                 <div style={{ display: 'flex', alignItems: 'center' }}>
                   <Input
@@ -117,6 +116,7 @@ const AddressAndPhoneInformation = ({ radioState }) => {
                   />
                   <Button
                     type="primary"
+                         className='travel-input'
                     style={{
                       ...buttonStyle,
                       ...(disabledInputs.driversLicenseNumber ? disabledButtonStyle : {}),
@@ -130,7 +130,7 @@ const AddressAndPhoneInformation = ({ radioState }) => {
               <Form.Item 
                 label="State of Driver's License" 
                 name="stateOfDriversLicense"
-                style={{ flex: 1 }}
+                     className='travel-input'
                 rules={[{ required: true, message: "State of Driver's License is required" }]}
               >
                 <Select placeholder="-SELECT ONE-">
@@ -146,25 +146,19 @@ const AddressAndPhoneInformation = ({ radioState }) => {
       {radioState.issuedUSVisa === "yes" && (
         <div>
           <Form layout="vertical">
-            <div className="form-row" style={{ display: 'flex' }}>
-              <Form.Item 
-                label="Date Last Visa Was Issued" 
-                name="dateLastVisaIssued"
-                style={{ flex: 1 }}
-                rules={[{ required: true, message: "Date Last Visa Was Issued is required" }]}
-              >
-                <DatePicker placeholder="Select Date" format="YYYY-MM-DD" />
-              </Form.Item>
+          <div className='travel-info-form-row' >
+             
               <Form.Item 
                 label="Visa Number" 
                 name="visaNumber"
-                style={{ flex: 1 }}
-                rules={[{ validator: validateNumbers, required: true, message: "Visa Number is required" }]}
+                     className='travel-input'
+                rules={[{ validator: validateNumbers, message: "Visa Number is required" }]}
               >
-                <div style={{ display: 'flex', alignItems: 'center' }}>
+              <div style={{ display: 'flex', alignItems: 'center' }}>
                   <Input
                     placeholder="Visa Number"
                     disabled={disabledInputs.visaNumber}
+                        //  className='travel-input'
                     style={{
                       flex: 1,
                       backgroundColor: disabledInputs.visaNumber ? '#e6e6e6' : 'white',
@@ -172,6 +166,8 @@ const AddressAndPhoneInformation = ({ radioState }) => {
                   />
                   <Button
                     type="primary"
+                        //  className='travel-input'
+
                     style={{
                       ...buttonStyle,
                       ...(disabledInputs.visaNumber ? disabledButtonStyle : {}),
@@ -182,6 +178,14 @@ const AddressAndPhoneInformation = ({ radioState }) => {
                   </Button>
                 </div>
               </Form.Item>
+              <Form.Item 
+                label="Date Last Visa Was Issued" 
+                name="dateLastVisaIssued"
+                     className='travel-input'
+                rules={[{ required: true, message: "Date Last Visa Was Issued is required" }]}
+              >
+                <DatePicker placeholder="Select Date" format="YYYY-MM-DD" />
+              </Form.Item>
             </div>
           </Form>
         </div>
@@ -190,22 +194,22 @@ const AddressAndPhoneInformation = ({ radioState }) => {
       {radioState.lostVisa === "yes" && (
         <div>
           <Form layout="vertical">
-            <div className="form-row" style={{ display: 'flex' }}>
+          <div className='travel-info-form-row' >
               <Form.Item 
                 label="Enter year visa was lost or stolen:" 
                 name="yearVisaLostOrStolen"
-                style={{ flex: 1 }}
+                     className='travel-input'
                 rules={[{ validator: validateNumbers, required: true, message: "Year Visa Lost or Stolen is required" }]}
               >
                 <Input placeholder="Year" />
               </Form.Item>
               <Form.Item 
-                label="Explain" 
+                label="Lost Visa" 
                 name="explainLostVisa"
-                style={{ flex: 1 }}
+                    className='travel-input'
                 rules={[{ required: true, message: "Explanation is required" }]}
               >
-                <Input.TextArea placeholder="Explain" />
+                <Input placeholder="Lost Visa " />
               </Form.Item>
             </div>
           </Form>
@@ -215,11 +219,11 @@ const AddressAndPhoneInformation = ({ radioState }) => {
       {radioState.revokedVisa === "yes" && (
         <div>
           <Form layout="vertical">
-            <div className="form-row" style={{ display: 'flex' }}>
+          <div className='travel-info-form-row' >
               <Form.Item 
                 label="Explain Revoked U.S. Visa Information" 
                 name="explainRevokedVisa"
-                style={{ flex: 1 }}
+                     className='travel-input'
                 rules={[{ required: true, message: "Explanation of Revoked U.S. Visa Information is required" }]}
               >
                 <Input.TextArea placeholder="Explain" />
@@ -227,7 +231,7 @@ const AddressAndPhoneInformation = ({ radioState }) => {
               <Form.Item 
                 label="Explain Refused U.S. Visa Information" 
                 name="explainRefusedVisa"
-                style={{ flex: 1 }}
+                     className='travel-input'
                 rules={[{ required: true, message: "Explanation of Refused U.S. Visa Information is required" }]}
               >
                 <Input.TextArea placeholder="Explain" />
@@ -240,11 +244,11 @@ const AddressAndPhoneInformation = ({ radioState }) => {
       {radioState.refusedVisa === "yes" && (
         <div>
           <Form layout="vertical">
-            <div className="form-row" style={{ display: 'flex' }}>
+          <div className='travel-info-form-row' >
               <Form.Item 
                 label="Explain Refused U.S. Visa Information" 
                 name="explainRefusedVisa"
-                style={{ flex: 1 }}
+                    className='travel-input'
                 rules={[{ required: true, message: "Explanation of Refused U.S. Visa Information is required" }]}
               >
                 <Input.TextArea placeholder="Explain" />
@@ -252,7 +256,7 @@ const AddressAndPhoneInformation = ({ radioState }) => {
               <Form.Item 
                 label="Explain Revoked U.S. Visa Information" 
                 name="explainRevokedVisa"
-                style={{ flex: 1 }}
+                     className='travel-input'
                 rules={[{ required: true, message: "Explanation of Revoked U.S. Visa Information is required" }]}
               >
                 <Input.TextArea placeholder="Explain" />
@@ -265,11 +269,11 @@ const AddressAndPhoneInformation = ({ radioState }) => {
       {radioState.permanentResident === "yes" && (
         <div>
           <Form layout="vertical">
-            <div className="form-row" style={{ display: 'flex' }}>
+          <div className='travel-info-form-row' >
               <Form.Item 
                 label="Explain Permanent Resident Information" 
                 name="explainPermanentResident"
-                style={{ flex: 1 }}
+                    className='travel-input'
                 rules={[{ required: true, message: "Explanation of Permanent Resident Information is required" }]}
               >
                 <Input.TextArea placeholder="Explain" />
@@ -277,7 +281,7 @@ const AddressAndPhoneInformation = ({ radioState }) => {
               <Form.Item 
                 label="Explain Immigrant Petition Information" 
                 name="explainImmigrantPetition"
-                style={{ flex: 1 }}
+                 className='travel-input'
                 rules={[{ required: true, message: "Explanation of Immigrant Petition Information is required" }]}
               >
                 <Input.TextArea placeholder="Explain" />
@@ -290,11 +294,11 @@ const AddressAndPhoneInformation = ({ radioState }) => {
       {radioState.immigrantPetition === "yes" && (
         <div>
           <Form layout="vertical">
-            <div className="form-row" style={{ display: 'flex' }}>
+          <div className='travel-info-form-row' >
               <Form.Item 
                 label="Explain Immigrant Petition Information" 
                 name="explainImmigrantPetition"
-                style={{ flex: 1 }}
+                className='travel-input'
                 rules={[{ required: true, message: "Explanation of Immigrant Petition Information is required" }]}
               >
                 <Input.TextArea placeholder="Explain" />
@@ -302,7 +306,7 @@ const AddressAndPhoneInformation = ({ radioState }) => {
               <Form.Item 
                 label="Explain Permanent Resident Information" 
                 name="explainPermanentResident"
-                style={{ flex: 1 }}
+                 className='travel-input'
                 rules={[{ required: true, message: "Explanation of Permanent Resident Information is required" }]}
               >
                 <Input.TextArea placeholder="Explain" />
@@ -315,27 +319,21 @@ const AddressAndPhoneInformation = ({ radioState }) => {
       {radioState.mailingAddressSame === "yes" && (
         <div>
           <Form layout="vertical">
-            <div className="form-row" style={{ display: 'flex' }}>
-              <Form.Item 
-                label="Primary Phone Number" 
-                name="primaryPhone"
-                style={{ flex: 1 }}
-                rules={[{ validator: validateNumbers, required: true, message: "Primary Phone Number is required" }]}
-              >
-                <Input placeholder="Primary Phone Number" />
-              </Form.Item>
+          <div className='travel-info-form-row' >
+              
               <Form.Item 
                 label="Secondary Phone Number" 
                 name="secondaryPhone"
-                style={{ flex: 1 }}
-                rules={[{ validator: validateNumbers, required: true, message: "Secondary Phone Number is required" }]}
+                className='travel-input'
+                rules={[{ validator: validateNumbers,  message: "Secondary Phone Number is required" }]}
               >
                 <div style={{ display: 'flex', alignItems: 'center' }}>
                   <Input
                     placeholder="Secondary Phone Number"
                     disabled={disabledInputs.secondaryPhone}
+                    //  className='travel-input'
                     style={{
-                      flex: 1,
+                      
                       backgroundColor: disabledInputs.secondaryPhone ? '#e6e6e6' : 'white',
                     }}
                   />
@@ -351,13 +349,21 @@ const AddressAndPhoneInformation = ({ radioState }) => {
                   </Button>
                 </div>
               </Form.Item>
+              <Form.Item 
+                label="Primary Phone Number" 
+                name="primaryPhone"
+                 className='travel-input'
+                rules={[{ validator: validateNumbers, required: true, message: "Primary Phone Number is required" }]}
+              >
+                <Input placeholder="Primary Phone Number" />
+              </Form.Item>
             </div>
-            <div className="form-row" style={{ display: 'flex' }}>
+            <div className='travel-info-form-row' >
               <Form.Item 
                 label="Work Phone Number" 
                 name="workPhone"
-                style={{ flex: 1 }}
-                rules={[{ validator: validateNumbers, required: true, message: "Work Phone Number is required" }]}
+                 className='travel-input'
+                rules={[{ validator: validateNumbers,  message: "Work Phone Number is required" }]}
               >
                 <div style={{ display: 'flex', alignItems: 'center' }}>
                   <Input
@@ -388,11 +394,11 @@ const AddressAndPhoneInformation = ({ radioState }) => {
       {radioState.mailingAddressSame === "no" && (
         <div>
           <Form layout="vertical">
-            <div className="form-row" style={{ display: 'flex' }}>
+          <div className='travel-info-form-row' >
               <Form.Item 
                 label="Street Address (Line 1)" 
                 name="streetAddress1"
-                style={{ flex: 1 }}
+                 className='travel-input'
                 rules={[{ validator: validateAlphabets, required: true, message: "Street Address (Line 1) is required" }]}
               >
                 <Input placeholder="Street Address (Line 1)" />
@@ -400,17 +406,17 @@ const AddressAndPhoneInformation = ({ radioState }) => {
               <Form.Item 
                 label="Street Address (Line 2) *Optional" 
                 name="streetAddress2"
-                style={{ flex: 1 }}
+                 className='travel-input'
                 rules={[{ validator: validateAlphabets, message: "Street Address (Line 2) is required" }]}
               >
                 <Input placeholder="Street Address (Line 2)" />
               </Form.Item>
             </div>
-            <div className="form-row" style={{ display: 'flex' }}>
+            <div className='travel-info-form-row' >
               <Form.Item 
                 label="City" 
                 name="city"
-                style={{ flex: 1 }}
+                className='travel-input'
                 rules={[{ validator: validateAlphabets, required: true, message: "City is required" }]}
               >
                 <Input placeholder="City" />
@@ -418,7 +424,7 @@ const AddressAndPhoneInformation = ({ radioState }) => {
               <Form.Item 
                 label="State/Province" 
                 name="stateProvince"
-                style={{ flex: 1 }}
+                className='travel-input'
                 rules={[{ validator: validateAlphabets, required: true, message: "State/Province is required" }]}
               >
                 <div style={{ display: 'flex', alignItems: 'center' }}>
@@ -443,11 +449,11 @@ const AddressAndPhoneInformation = ({ radioState }) => {
                 </div>
               </Form.Item>
             </div>
-            <div className="form-row" style={{ display: 'flex' }}>
+            <div className='travel-info-form-row' >
               <Form.Item 
                 label="Postal Zone/ZIP Code" 
                 name="postalCode"
-                style={{ flex: 1 }}
+              // className='travel-input'
                 rules={[{ validator: validateNumbers, required: true, message: "Postal Zone/ZIP Code is required" }]}
               >
                 <div style={{ display: 'flex', alignItems: 'center' }}>
@@ -491,28 +497,29 @@ const AddressAndPhoneInformation = ({ radioState }) => {
         <div>
           <Form layout="vertical">
             {phoneNumbers.map((phoneNumber, index) => (
-              <div key={index} style={{ marginBottom: 16 }}>
+              <div className='travel-info-form-row' >
                 <Form.Item
                   name={`additionalPhoneNumber${index}`}
+                label="Add Additional Phone Number"
                   rules={[{ validator: validateNumbers, required: true, message: "Additional Phone Number is required" }]}
                 >
                   <Input
                     value={phoneNumber}
                     onChange={(e) => handlePhoneNumberChange(index, e.target.value)}
                     placeholder="Additional Phone Number"
-                    style={{ width: "calc(100% - 89px)", marginRight: 8 }}
+                    // style={{ width: "calc(100% - 89px)", marginRight: 8 }}
                   />
                 </Form.Item>
                 <Button
                   className="add-another-button"
                   onClick={addPhoneNumber}
-                  style={{ marginRight: 8, marginTop: "15px" }}
+                  style={{height:"40px", marginTop:"30px" }}
                 >
                   <PlusOutlined className="add-another-button-icon" />
                   Add Another
                 </Button>
                 {phoneNumbers.length > 1 && (
-                  <Button type="danger" onClick={() => removePhoneNumber(index)}>
+                  <Button  style={{height:"40px", margin:"20px 0" }} onClick={() => removePhoneNumber(index)}>
                     Remove
                   </Button>
                 )}

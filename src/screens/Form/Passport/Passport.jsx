@@ -45,7 +45,7 @@ const PassportInformationForm = ({ inputData }) => {
   const gridStyle = {
     display: 'flex',
     flexWrap: 'wrap',
-    gap: '20px',
+    gap: '10px',
   };
 
   const halfItemStyle = {
@@ -61,11 +61,11 @@ const PassportInformationForm = ({ inputData }) => {
   return (
     <Form layout="vertical" form={form}>
       <div style={gridStyle}>
-        <div style={halfItemStyle}>
+      <div className='travel-info-form-row' >
           <Form.Item
             label="Passport/Travel Document Type"
             name="passportType"
-            style={fullWidthStyle}
+            className='travel-input'
             rules={[{ required: true, message: 'Please select a type' }]}
           >
             <Select placeholder="-SELECT ONE-" style={{ width: '100%' }}>
@@ -73,28 +73,27 @@ const PassportInformationForm = ({ inputData }) => {
               <Option value="travelDocument">Travel Document</Option>
             </Select>
           </Form.Item>
-        </div>
-        <div style={halfItemStyle}>
+        
+       
           <Form.Item
             label="Passport/Travel Document Number"
             name="passportNumber"
-            style={fullWidthStyle}
+            // className='travel-input'
             rules={[{ validator: validateNumbers, required: true, message: 'Please enter a valid number' }]}
           >
             <div style={{ display: 'flex', alignItems: 'center' }}>
               <Input
                 disabled={disabledInputs.passportNumber}
+                placeholder='Enter Passport/Travel Document Number'
                 style={{
-                  flex: 1,
+                height:"40px",
                   backgroundColor: disabledInputs.passportNumber ? '#e6e6e6' : 'white',
-                  marginRight: '10px',
-                  marginTop: '10px',
                 }}
               />
               <Button
                 type="primary"
                 style={{
-                  marginTop: '6px',
+                  marginTop: 'px',
                   ...buttonStyle,
                   ...(disabledInputs.passportNumber ? disabledButtonStyle : {}),
                 }}
@@ -120,17 +119,16 @@ const PassportInformationForm = ({ inputData }) => {
           </Form.Item>
         </div>
 
-        <div style={halfItemStyle}>
+        <div className='travel-info-form-row' >
           <Form.Item
             label="Issuance Date"
             name="issuanceDate"
-            style={fullWidthStyle}
+            className='travel-input'
             rules={[{ required: true, message: 'Please select a date' }]}
           >
             <DatePicker format="DD-MMM-YYYY" style={{ width: '100%' }} />
           </Form.Item>
-        </div>
-        <div style={halfItemStyle}>
+       
           <Form.Item
             label="Expiration Date"
             name="expirationDate"
@@ -144,7 +142,7 @@ const PassportInformationForm = ({ inputData }) => {
                 style={{
                   flex: 1,
                   backgroundColor: disabledInputs.expirationDate ? '#e6e6e6' : 'white',
-                  marginRight: '10px',
+                 
                 }}
               />
               <Button
@@ -161,42 +159,40 @@ const PassportInformationForm = ({ inputData }) => {
           </Form.Item>
         </div>
 
-        <div style={halfItemStyle}>
+        <div className='travel-info-form-row' >
           <Form.Item
             label="Street Address (Line 1)"
             name="homeStreet1"
-            style={fullWidthStyle}
+            className='travel-input'
             rules={[{ validator: validateAlphabets, required: true, message: 'Please enter a valid address' }]}
           >
             <Input value={inputData.home_street1} disabled={disabledInputs.home_street1} />
           </Form.Item>
-        </div>
-        <div style={halfItemStyle}>
+       
           <Form.Item
             label="Street Address (Line 2) *Optional"
             name="homeStreet2"
-            style={fullWidthStyle}
+            className='travel-input'
             rules={[{ validator: validateAlphabets }]}
           >
             <Input value={inputData.home_street2} disabled={disabledInputs.home_street2} />
           </Form.Item>
         </div>
 
-        <div style={halfItemStyle}>
+        <div className='travel-info-form-row' >
           <Form.Item
             label="City"
             name="homeCity"
-            style={fullWidthStyle}
+            className='travel-input'
             rules={[{ validator: validateAlphabets, required: true, message: 'Please enter a valid city' }]}
           >
             <Input value={inputData.home_city} disabled={disabledInputs.home_city} />
           </Form.Item>
-        </div>
-        <div style={halfItemStyle}>
+      
           <Form.Item
             label="State/Province"
             name="homeState"
-            style={fullWidthStyle}
+            className='travel-input'
             rules={[{ validator: validateAlphabets, required: true, message: 'Please enter a valid state/province' }]}
           >
             <div style={{ display: 'flex', alignItems: 'center' }}>
@@ -205,7 +201,7 @@ const PassportInformationForm = ({ inputData }) => {
                 style={{
                   flex: 1,
                   backgroundColor: disabledInputs.home_state ? '#e6e6e6' : 'white',
-                  marginRight: '10px',
+                 
                 }}
                 disabled={disabledInputs.home_state}
               />
@@ -223,11 +219,11 @@ const PassportInformationForm = ({ inputData }) => {
           </Form.Item>
         </div>
 
-        <div style={halfItemStyle}>
+        <div className='travel-info-form-row' >
           <Form.Item
             label="Postal Zone/ZIP Code"
             name="homePostal"
-            style={fullWidthStyle}
+            className='travel-input'
             rules={[{ validator: validateNumbers, required: true, message: 'Please enter a valid postal code' }]}
           >
             <Input
@@ -238,12 +234,11 @@ const PassportInformationForm = ({ inputData }) => {
               disabled={disabledInputs.home_postal}
             />
           </Form.Item>
-        </div>
-        <div style={halfItemStyle}>
+       
           <Form.Item
             label="Country/Region"
             name="homeCountry"
-            style={fullWidthStyle}
+             className='travel-input'
             rules={[{ required: true, message: 'Please select a country' }]}
           >
             <Select
@@ -260,41 +255,43 @@ const PassportInformationForm = ({ inputData }) => {
 
         {inputData.mail_same === "no" && (
           <>
-            <div style={halfItemStyle}>
+          <div className='travel-info-form-row' >
               <Form.Item
                 label="Street Address (Line 1)"
                 name="mailStreet1"
-                style={fullWidthStyle}
+                 className='travel-input'
                 rules={[{ validator: validateAlphabets, required: true, message: 'Please enter a valid address' }]}
               >
                 <Input value={inputData.mail_street1} disabled={disabledInputs.mail_street1} />
               </Form.Item>
-            </div>
-            <div style={halfItemStyle}>
+            
               <Form.Item
                 label="Street Address (Line 2) *Optional"
                 name="mailStreet2"
-                style={fullWidthStyle}
+                 className='travel-input'
                 rules={[{ validator: validateAlphabets }]}
               >
                 <Input value={inputData.mail_street2} disabled={disabledInputs.mail_street2} />
               </Form.Item>
             </div>
-            <div style={halfItemStyle}>
+
+
+
+
+           <div className='travel-info-form-row' >
               <Form.Item
                 label="City"
                 name="mailCity"
-                style={fullWidthStyle}
+                 className='travel-input'
                 rules={[{ validator: validateAlphabets, required: true, message: 'Please enter a valid city' }]}
               >
                 <Input value={inputData.mail_city} disabled={disabledInputs.mail_city} />
               </Form.Item>
-            </div>
-            <div style={halfItemStyle}>
+           
               <Form.Item
                 label="State/Province"
                 name="mailState"
-                style={fullWidthStyle}
+                 className='travel-input'
                 rules={[{ validator: validateAlphabets, required: true, message: 'Please enter a valid state/province' }]}
               >
                 <div style={{ display: 'flex', alignItems: 'center' }}>
@@ -303,7 +300,7 @@ const PassportInformationForm = ({ inputData }) => {
                     style={{
                       flex: 1,
                       backgroundColor: disabledInputs.mail_state ? '#e6e6e6' : 'white',
-                      marginRight: '10px',
+                     
                     }}
                     disabled={disabledInputs.mail_state}
                   />
@@ -320,11 +317,13 @@ const PassportInformationForm = ({ inputData }) => {
                 </div>
               </Form.Item>
             </div>
-            <div style={halfItemStyle}>
+
+
+           <div className='travel-info-form-row' >
               <Form.Item
                 label="Postal Zone/ZIP Code"
                 name="mailPostal"
-                style={fullWidthStyle}
+                 className='travel-input'
                 rules={[{ validator: validateNumbers, required: true, message: 'Please enter a valid postal code' }]}
               >
                 <Input
@@ -335,12 +334,11 @@ const PassportInformationForm = ({ inputData }) => {
                   disabled={disabledInputs.mail_postal}
                 />
               </Form.Item>
-            </div>
-            <div style={halfItemStyle}>
+           
               <Form.Item
                 label="Country/Region"
                 name="mailCountry"
-                style={fullWidthStyle}
+                 className='travel-input'
                 rules={[{ required: true, message: 'Please select a country' }]}
               >
                 <Select
@@ -357,21 +355,20 @@ const PassportInformationForm = ({ inputData }) => {
           </>
         )}
 
-        <div style={halfItemStyle}>
+        <div className='travel-info-form-row' >
           <Form.Item
             label="Primary Phone Number"
             name="primaryPhone"
-            style={fullWidthStyle}
+             className='travel-input'
             rules={[{ validator: validateNumbers, required: true, message: 'Please enter a valid phone number' }]}
           >
             <Input value={inputData.primary_phone} disabled={disabledInputs.primary_phone} />
           </Form.Item>
-        </div>
-        <div style={halfItemStyle}>
+       
           <Form.Item
             label="Secondary Phone Number"
             name="secondaryPhone"
-            style={fullWidthStyle}
+            className='travel-input'
             rules={[{ validator: validateNumbers, required: true, message: 'Please enter a valid phone number' }]}
           >
             <div style={{ display: 'flex', alignItems: 'center' }}>
@@ -380,7 +377,7 @@ const PassportInformationForm = ({ inputData }) => {
                 style={{
                   flex: 1,
                   backgroundColor: disabledInputs.secondary_phone ? '#e6e6e6' : 'white',
-                  marginRight: '10px',
+              
                 }}
                 disabled={disabledInputs.secondary_phone}
               />
@@ -398,11 +395,11 @@ const PassportInformationForm = ({ inputData }) => {
           </Form.Item>
         </div>
 
-        <div style={halfItemStyle}>
+        <div className='travel-info-form-row' >
           <Form.Item
             label="Work Phone Number"
             name="workPhone"
-            style={fullWidthStyle}
+             className='travel-input'
             rules={[{ validator: validateNumbers, required: true, message: 'Please enter a valid phone number' }]}
           >
             <div style={{ display: 'flex', alignItems: 'center' }}>
@@ -411,7 +408,7 @@ const PassportInformationForm = ({ inputData }) => {
                 style={{
                   flex: 1,
                   backgroundColor: disabledInputs.work_phone ? '#e6e6e6' : 'white',
-                  marginRight: '10px',
+                 
                 }}
                 disabled={disabledInputs.work_phone}
               />
@@ -427,16 +424,16 @@ const PassportInformationForm = ({ inputData }) => {
               </Button>
             </div>
           </Form.Item>
-        </div>
-        <div style={halfItemStyle}>
+        
           <Form.Item
             label="Email Address"
             name="email"
-            style={fullWidthStyle}
+             className='travel-input'
             rules={[{ required: true, type: 'email', message: 'Please enter a valid email address' }]}
           >
             <Input
               value={inputData.email}
+              placeholder='Email Address"'
               disabled={disabledInputs.email}
               style={{ backgroundColor: disabledInputs.email ? '#e6e6e6' : 'white' }}
             />

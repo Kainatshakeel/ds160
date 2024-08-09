@@ -11,550 +11,581 @@ import TextArea from "antd/es/input/TextArea";
 
 const { Option } = Select;
 
-const Stepper12 = ({ radioStateUsWorkSecurity }) => {
+const validateAlphabets = (_, value) => {
+  const regex = /^[A-Za-z\s]*$/;
+  if (!value || regex.test(value)) {
+    return Promise.resolve();
+  }
+  return Promise.reject(new Error("Please enter a valid alphabet"));
+};
+
+const validateNumbers = (_, value) => {
+  const regex = /^[0-9]*$/;
+  if (!value || regex.test(value)) {
+    return Promise.resolve();
+  }
+  return Promise.reject(new Error("Please enter a valid numeric value"));
+};
+
+const Stepper12 = ({ setRadioStateUsWorkSerurity, radioStateUsWorkSecurity  }) => {
   const { t } = useTranslation();
   const [telecodeInputs, setTelecodeInputs] = useState([{ id: 1 }]);
 
   return (
     <>
       <div>
-        {radioStateUsWorkSecurity.fatherLive === "yes" &&
+        {radioStateUsWorkSecurity.communicableDisease === "yes" &&
           telecodeInputs.map((input, index) => (
             <div className="additional-input-row" key={input.id}>
-              <div className="form-row">
+            <div className='travel-info-form-row' >
                 <Form.Item
-                  label={t("Father Surnames")}
-                  name={`FatherSurname${input.id}`}
+                  label={t(" Explain Communicable Disease")}
+                  name={`communicableDisease${input.id}`}
+                  className='travel-input'
                   rules={[
                     {
                       required: true,
-                      message: t("Father surname is required"),
+                      message: t("Required Area"),
                     },
+                    { validator: validateAlphabets },
                   ]}
                 >
-                  <Input placeholder={t("Enter Father surnames")} />
-                </Form.Item>
-                <Form.Item
-                  label={t("Father Given Names")}
-                  name={`FatherGivenName${input.id}`}
-                  rules={[
-                    {
-                      required: true,
-                      message: t("Father given name is required"),
-                    },
-                  ]}
-                >
-                  <Input placeholder={t("Enter Father given names")} />
+                  <TextArea placeholder={t("Diseases chancroid, gonorrhea, granuloma inguinale, infectious leprosy, lymphogranuloma venereum, infectious stage syphilis, tuberculosis, other diseases as determined by the Department of Health and Human Services?")} />
                 </Form.Item>
               </div>
-              <div className="form-row">
-                <Form.Item
-                  label={t(" Father Date OF Birth")}
-                  name={`FatherDOB${input.id}`}
-                  rules={[
-                    {
-                      required: true,
-                      message: t("Father DOB is required"),
-                    },
-                  ]}
-                >
-                  <DatePicker placeholder={t("Enter Father DOB given names")} />
-                </Form.Item>
-                <Form.Item
-                  label={t("Father Status")}
-                  name="fatherStatus"
-                  rules={[
-                    { required: true, message: t("fatherStatus is required") },
-                  ]}
-                >
-                  <Select
-                    placeholder={t("Select father Status")}
-                    style={{ height: "40px" }}
-                  >
-                    {fatherStatus.map((option) => (
-                      <Option key={option.value} value={option.value}>
-                        {option.label}
-                      </Option>
-                    ))}
-                  </Select>
-                </Form.Item>
-              </div>
+           
             </div>
           ))}
 
         {/* 2nd */}
-        {radioStateUsWorkSecurity.motherLive === "yes" &&
+        {radioStateUsWorkSecurity.physicalDisorder === "yes" &&
           telecodeInputs.map((input, index) => (
             <div className="additional-input-row" key={input.id}>
-              <div className="form-row">
+            <div className='travel-info-form-row' >
                 <Form.Item
-                  label={t("Mother Surnames")}
-                  name={`MotherSurname${input.id}`}
+                  label={t("Explain Physical Disorder")}
+                  name={`physicalDisorder${input.id}`}
+                  className='travel-input'
                   rules={[
                     {
                       required: true,
-                      message: t("Mother surname is required"),
+                     message: t("Required Area"),
                     },
+                    { validator: validateAlphabets },
                   ]}
                 >
-                  <Input placeholder={t("Enter Mother surnames")} />
-                </Form.Item>
-                <Form.Item
-                  label={t("Mother Given Names")}
-                  name={`MotherGivenName${input.id}`}
-                  rules={[
-                    {
-                      required: true,
-                      message: t("Mother given name is required"),
-                    },
-                  ]}
-                >
-                  <Input placeholder={t("Enter Mother given names")} />
-                </Form.Item>
-              </div>
-              <div className="form-row">
-                <Form.Item
-                  label={t(" Mother Date OF Birth")}
-                  name={`MotherDOB${input.id}`}
-                  rules={[
-                    {
-                      required: true,
-                      message: t("Mother DOB is required"),
-                    },
-                  ]}
-                >
-                  <DatePicker placeholder={t("Enter Mother DOB given names")} />
-                </Form.Item>
-                <Form.Item
-                  label={t("Mother Status")}
-                  name="motherStatus"
-                  rules={[
-                    { required: true, message: t("Mother Status is required") },
-                  ]}
-                >
-                  <Select
-                    placeholder={t("Select father Status")}
-                    style={{ height: "40px" }}
-                  >
-                    {fatherStatus.map((option) => (
-                      <Option key={option.value} value={option.value}>
-                        {option.label}
-                      </Option>
-                    ))}
-                  </Select>
+                  <TextArea placeholder={t("Do you have a mental or physical disorder that poses or is likely to pose a threat to the safety or welfare of yourself or others?")} />
                 </Form.Item>
               </div>
             </div>
           ))}
 
         {/* 3 */}
-        {radioStateUsWorkSecurity.immediateRelatives === "yes" &&
+        {radioStateUsWorkSecurity.drugAddict === "yes" &&
           telecodeInputs.map((input, index) => (
             <div className="additional-input-row" key={input.id}>
-              <div className="form-row">
+            <div className='travel-info-form-row' >
                 <Form.Item
-                  label={t("Immediate Relatives Surnames")}
-                  name={`immediateRelatives${input.id}`}
+                  label={t(" Explain Your Drug Abuser And Addict")}
+                  name={`drugAddict${input.id}`}
+                  className='travel-input'
                   rules={[
                     {
                       required: true,
-                      message: t("Immediate Relatives surname is required"),
+                      message: t("Required Area"),
                     },
+                    { validator: validateAlphabets },
                   ]}
                 >
-                  <Input
-                    placeholder={t("Enter Immediate Relatives surnames")}
+                  <TextArea
+                    placeholder={t("Are you or have you ever been a drug abuser or addict? ")}
                   />
-                </Form.Item>
-                <Form.Item
-                  label={t("Immediate Relatives Given Names")}
-                  name={`immediateRelatives${input.id}`}
-                  rules={[
-                    {
-                      required: true,
-                      message: t("Immediate Relatives given name is required"),
-                    },
-                  ]}
-                >
-                  <Input
-                    placeholder={t("Immediate Relatives Father given names")}
-                  />
-                </Form.Item>
-              </div>
-              <div className="form-row">
-                <Form.Item
-                  label={t("Relationship To you")}
-                  name="relationship"
-                  rules={[
-                    {
-                      required: true,
-                      message: t("Relationship to you is required"),
-                    },
-                  ]}
-                >
-                  <Select
-                    placeholder={t("Select relationship to you")}
-                    style={{ height: "40px" }}
-                  >
-                    {relationShip.map((option) => (
-                      <Option key={option.value} value={option.value}>
-                        {option.label}
-                      </Option>
-                    ))}
-                  </Select>
-                </Form.Item>
-                <Form.Item
-                  label={t("Relative Status")}
-                  name="relativeStatus"
-                  rules={[
-                    {
-                      required: true,
-                      message: t("Relative Status is required"),
-                    },
-                  ]}
-                >
-                  <Select
-                    placeholder={t("Select Relative Status")}
-                    style={{ height: "40px" }}
-                  >
-                    {fatherStatus.map((option) => (
-                      <Option key={option.value} value={option.value}>
-                        {option.label}
-                      </Option>
-                    ))}
-                  </Select>
                 </Form.Item>
               </div>
             </div>
           ))}
 
         {/* 4th */}
-
-        {radioStateUsWorkSecurity.spouse === "yes" &&
+        {radioStateUsWorkSecurity.arrestedConvicted === "yes" &&
           telecodeInputs.map((input, index) => (
             <div className="additional-input-row" key={input.id}>
-              <div className="form-row">
+            <div className='travel-info-form-row' >
                 <Form.Item
-                  label={t("Spouse Surnames")}
-                  name={`spouse${input.id}`}
+                  label={t("Explain Arrested Convicted")}
+                  name={`arrestedConvicted${input.id}`}
+                  className='travel-input'
                   rules={[
                     {
                       required: true,
-                      message: t("Spouse surname is required"),
+                      message: t("Required Area"),
                     },
+                    { validator: validateAlphabets },
                   ]}
                 >
-                  <Input placeholder={t("Spouse  surnames")} />
+                  <TextArea placeholder={t("Have you ever been arrested or convicted for any offense or crime, even though subject of a pardon, amnesty, or other similar action?")} />
                 </Form.Item>
-                <Form.Item
-                  label={t("Spouse Given Names")}
-                  name={`Spouse${input.id}`}
-                  rules={[
-                    {
-                      required: true,
-                      message: t("Spouse given name is required"),
-                    },
-                  ]}
-                >
-                  <Input placeholder={t("Spouses given names")} />
-                </Form.Item>
-              </div>
-              <div className="form-row">
-                <Form.Item
-                  label={t("Spouse date of birth")}
-                  name={`spouseDOB${input.id}`}
-                  rules={[
-                    {
-                      required: true,
-                      message: t("Spouse date of birth is required"),
-                    },
-                  ]}
-                >
-                  <DatePicker
-                    placeholder={t("Spouse date of birth surnames")}
-                  />
-                </Form.Item>
-                <Form.Item
-                  label={t("Spouse Country/region of origin (Nationality)")}
-                  name="SpouseCountries"
-                  rules={[
-                    {
-                      required: true,
-                      message: t(
-                        "Spouse Country/region of origin (Nationality) is required"
-                      ),
-                    },
-                  ]}
-                >
-                  <Select
-                    placeholder={t(
-                      "Select Spouse Country/region of origin (Nationality)"
-                    )}
-                    style={{ height: "40px" }}
-                  >
-                    {countries.map((option) => (
-                      <Option key={option.value} value={option.value}>
-                        {option.label}
-                      </Option>
-                    ))}
-                  </Select>
-                </Form.Item>
-              </div>
-
-              <div className="form-row">
-                <Form.Item
-                  label={t("Spouse City")}
-                  name={`SpouseCity${input.id}`}
-                  rules={[
-                    {
-                      required: true,
-                      message: t("Spouse City name is required"),
-                    },
-                  ]}
-                >
-                  <Input placeholder={t("Spouse City")} />
-                </Form.Item>
-                <Form.Item
-                  label={t("Spouse Address")}
-                  name="spouseAddress"
-                  rules={[
-                    {
-                      required: true,
-                      message: t("Spouse Address is required"),
-                    },
-                  ]}
-                >
-                  <Select
-                    placeholder={t("Select Spouse Address")}
-                    style={{ height: "40px" }}
-                  >
-                    {spouseAddress.map((option) => (
-                      <Option key={option.value} value={option.value}>
-                        {option.label}
-                      </Option>
-                    ))}
-                  </Select>
-                </Form.Item>
+               
               </div>
             </div>
           ))}
 
         {/* 5th */}
-        {radioStateUsWorkSecurity.clanTribe === "yes" &&
+        {radioStateUsWorkSecurity.violationEngagement === "yes" &&
           telecodeInputs.map((input, index) => (
             <div className="additional-input-row" key={input.id}>
-        <h1>Clan Tribe</h1>
-              <div className="form-row">
+              <div className='travel-info-form-row' >
                 <Form.Item
-                  label={t("Tribe or Clan Name")}
-                  name={`clanName${input.id}`}
+                  label={t(" Explain Violation Engagement")}
+                  name={`violationEngagement${input.id}`}
+                  className='travel-input'
                   rules={[
                     {
                       required: true,
-                      message: t("Tribe or Clan Name is required"),
+                      message: t("Required Area"),
                     },
+                    { validator: validateAlphabets },
                   ]}
                 >
-                  <Input placeholder={t("Enter Tribe or Clan Name")} />
+                  <TextArea placeholder={t("Have you ever violated, or engaged in a conspiracy to violate, any law relating to controlled substances? ")} />
                 </Form.Item>
-                <Form.Item
-                  label={t(" Tribe or Clan Language Name")}
-                  name={`languageName${input.id}`}
-                  rules={[
-                    {
-                      required: true,
-                      message: t("Language Name is required"),
-                    },
-                  ]}
-                >
-                  <Input placeholder={t("Enter Language Name")} />
-                </Form.Item>
+               
               </div>
             </div>
           ))}
 
         <div className="additional-input-row">
-          <div className="form-row">
             {/* 6th */}
-            {radioStateUsWorkSecurity.traveledCountries === "yes" &&
+            {radioStateUsWorkSecurity.comingToUSA === "yes" &&
               telecodeInputs.map((input, index) => (
+        <div className='travel-info-form-row' >
                 <Form.Item
-                  label={t("Traveled Country/region ")}
-                  name="travelCountries"
+                  label={t("Explain Engaged in prostitution ")}
+                  name={`comingToUSA${input.id}`}
+                  className='travel-input'
                   rules={[
                     {
                       required: true,
-                      message: t("Travel Country/region  is required"),
+                      message: t("Required Area"),
                     },
                   ]}
                 >
-                  <Select
-                    placeholder={t("Select Traveled Country/region ")}
+                  <TextArea
+                    placeholder={t("Are you coming to the United States to engage in prostitution or unlawful commercialized vice or have you been engaged in prostitution or procuring prostitutes within the past 10 years? ")}
                     style={{ height: "40px" }}
-                  >
-                    {countries.map((option) => (
-                      <Option key={option.value} value={option.value}>
-                        {option.label}
-                      </Option>
-                    ))}
-                  </Select>
+                  />
                 </Form.Item>
+          </div>
               ))}
+
+
             {/* 7th */}
-            {radioStateUsWorkSecurity.contributedOrganization === "yes" &&
+            {radioStateUsWorkSecurity.moneyLaundering === "yes" &&
               telecodeInputs.map((input, index) => (
                 <Form.Item
-                  label={t("Organization Name")}
-                  name={`OrganizationName${input.id}`}
+                  label={t("Explain Involvement In Money Laundering ")}
+                  name={`moneyLaundering${input.id}`}
+                  className='travel-input'
                   rules={[
                     {
                       required: true,
-                      message: t("Organization Name is required"),
+                     message: t("Required Area"),
                     },
                   ]}
                 >
-                  <Input placeholder={t("Enter Organization Name")} />
+                  <TextArea placeholder={t("Have you ever been involved in, or do you seek to engage in, money laundering?")} />
                 </Form.Item>
               ))}
-          </div>
         </div>
       </div>
 
       {/* 8th */}
-      {radioStateUsWorkSecurity.servedMilitary === "yes" &&
+      {radioStateUsWorkSecurity.humanTrafficking === "yes" &&
         telecodeInputs.map((input, index) => (
           <div className="additional-input-row" key={input.id}>
-      <h1>Served Military </h1>
-            <div className="form-row">
+            
+            <div className='travel-info-form-row' >
+            
               <Form.Item
-                label={t("Military Country/region ")}
-                name="MilitaryCountries"
+                label={t("Explain Human Trafficking")}
+                name={`humanTrafficking${input.id}`}
+                className='travel-input'
                 rules={[
                   {
                     required: true,
-                    message: t("Military Country/region  is required"),
+                  message: t("Required Area"),
                   },
+                  { validator: validateAlphabets },
                 ]}
               >
-                <Select
-                  placeholder={t("Select Military Country/region ")}
-                  style={{ height: "40px" }}
-                >
-                  {countries.map((option) => (
-                    <Option key={option.value} value={option.value}>
-                      {option.label}
-                    </Option>
-                  ))}
-                </Select>
-              </Form.Item>
-              <Form.Item
-                label={t(" Branch of Service")}
-                name={`languageName${input.id}`}
-                rules={[
-                  {
-                    required: true,
-                    message: t("Language Name is required"),
-                  },
-                ]}
-              >
-                <Input placeholder={t("Enter Language Name")} />
-              </Form.Item>
-            </div>
-            <div className="form-row">
-              <Form.Item
-                label={t(" Rank/Position")}
-                name={`rankPosition${input.id}`}
-                rules={[
-                  {
-                    required: true,
-                    message: t("Rank/Position is required"),
-                  },
-                ]}
-              >
-                <Input placeholder={t("Enter Rank/Position")} />
-              </Form.Item>
-              <Form.Item
-                label={t(" Military Specialty")}
-                name={`militarySpecialty${input.id}`}
-                rules={[
-                  {
-                    required: true,
-                    message: t("Military Specialty is required"),
-                  },
-                ]}
-              >
-                <Input placeholder={t("Enter Military Specialty")} />
-              </Form.Item>
-            </div>
-            <div className="form-row">
-              <Form.Item
-                label={t(" Date of Service from")}
-                name={`militaryDateFrom${input.id}`}
-                rules={[
-                  {
-                    required: true,
-                    message: t("Date of Service from is required"),
-                  },
-                ]}
-              >
-                <DatePicker placeholder={t("Enter Date of Service from")} />
-              </Form.Item>
-              <Form.Item
-                label={t(" Date of Service to")}
-                name={`militaryDateTo${input.id}`}
-                rules={[
-                  {
-                    required: true,
-                    message: t("Date of Service to is required"),
-                  },
-                ]}
-              >
-                <DatePicker placeholder={t("Enter Date of Service To")} />
+                <Input placeholder={t("Have you ever committed or conspired to commit a human trafficking offense in the United States or outside the United States?")} />
               </Form.Item>
             </div>
           </div>
         ))}
 
       {/* 9th */}
-      {radioStateUsWorkSecurity.specializedSkills === "yes" &&
+      {radioStateUsWorkSecurity.knowinglyAided === "yes" &&
         telecodeInputs.map((input, index) => (
           <div className="additional-input-row" key={input.id}>
-            <div className="form-row">
+          <div className='travel-info-form-row' >
               <Form.Item
-                label={t(" Explain your Specialized Skills")}
-                name={`specializedSkills${input.id}`}
+                label={t(" Explain Knowingly Aided Abetted Assisted")}
+                name={`knowinglyAided${input.id}`}
+                className='travel-input'
                 rules={[
                   {
                     required: true,
-                    message: t("Specialized Skills is required"),
+                   message: t("Required Area"),
                   },
                 ]}
               >
-                <TextArea placeholder={t("Enter Specialized Skills")} />
+                <TextArea placeholder={t("Have you ever knowingly aided, abetted, assisted or colluded with an individual who has committed, or conspired to commit a severe human trafficking offense in the United States or outside the United States?")} />
               </Form.Item>
             </div>
           </div>
         ))}
       {/* 10th */}
-      {radioStateUsWorkSecurity.involvedOther === "yes" &&
+      {radioStateUsWorkSecurity.relationIndividual === "yes" &&
         telecodeInputs.map((input, index) => (
           <div className="additional-input-row" key={input.id}>
-            <div className="form-row">
+          <div className='travel-info-form-row' >
               <Form.Item
-                label={t(" Explain your other served Skills")}
-                name={`specializedSkills${input.id}`}
+                label={t(" Explain Your trafficking offense in the United States or outside")}
+                name={`relationIndividual${input.id}`}
+                className='travel-input'
                 rules={[
                   {
                     required: true,
-                    message: t("Other served Skills is required"),
+                   message: t("Required Area"),
                   },
                 ]}
               >
-                <TextArea placeholder={t("Enter other served Skills")} />
+                <TextArea placeholder={t("Are you the spouse, son, or daughter of an individual who has committed or conspired to commit a human trafficking offense inside or outside the United States within the last five years?")} />
               </Form.Item>
             </div>
           </div>
         ))}
+
+
+        {/* 11 */}
+        <div>
+        {radioStateUsWorkSecurity.terroristActivity === "yes" &&
+          telecodeInputs.map((input, index) => (
+            <div className="additional-input-row" key={input.id}>
+            <div className='travel-info-form-row' >
+                <Form.Item
+                  label={t(" Explain Terrorist Activity ")}
+                  name={`terroristActivity${input.id}`}
+                  className='travel-input'
+                  rules={[
+                    {
+                      required: true,
+                      message: t("Required Area"),
+                    },
+                    { validator: validateAlphabets },
+                  ]}
+                >
+                  <TextArea placeholder={t("Are you the spouse, son, or daughter of an individual who has engaged in terrorist activity, including providing financial assistance or other support to terrorists or terrorist organizations?")} />
+                </Form.Item>
+              </div>
+           
+            </div>
+          ))}
+        {/* 12*/}
+        {radioStateUsWorkSecurity.genocide === "yes" &&
+          telecodeInputs.map((input, index) => (
+            <div className="additional-input-row" key={input.id}>
+            <div className='travel-info-form-row' >
+                <Form.Item
+                  label={t("Explain Participation in genocide ")}
+                  name={`genocide${input.id}`}
+                  className='travel-input'
+                  rules={[
+                    {
+                      required: true,
+                      message: t("Required Area"),
+                    },
+                    { validator: validateAlphabets },
+                  ]}
+                >
+                  <TextArea placeholder={t("Do Have you ever ordered, incited, committed, assisted, or otherwise participated in genocide?")} />
+                </Form.Item>
+              </div>
+            </div>
+          ))}
+
+        {/* 13 */}
+        {radioStateUsWorkSecurity.torture === "yes" &&
+          telecodeInputs.map((input, index) => (
+            <div className="additional-input-row" key={input.id}>
+            <div className='travel-info-form-row' >
+                <Form.Item
+                  label={t(" Explain Participation in torture ")}
+                  name={`torture${input.id}`}
+                  className='travel-input'
+                  rules={[
+                    {
+                      required: true,
+                     message: t("Required Area"),
+                    },
+                    { validator: validateAlphabets },
+                  ]}
+                >
+                  <TextArea
+                    placeholder={t("Have you ever committed, ordered, incited, assisted, or otherwise participated in torture? ")}
+                  />
+                </Form.Item>
+              </div>
+            </div>
+          ))}
+
+        {/* 14 */}
+        {radioStateUsWorkSecurity.violence === "yes" &&
+          telecodeInputs.map((input, index) => (
+            <div className="additional-input-row" key={input.id}>
+            <div className='travel-info-form-row' >
+                <Form.Item
+                  label={t("Explain Participation in violence ")}
+                  name={`violence${input.id}`}
+                  className='travel-input'
+                  rules={[
+                    {
+                      required: true,
+                      message: t("Required Area"),
+                    },
+                    { validator: validateAlphabets },
+                  ]}
+                >
+                  <TextArea placeholder={t("Have you committed, ordered, incited, assisted, or otherwise participated in extrajudicial killings, political killings, or other acts of violence? ")} />
+                </Form.Item>
+               
+              </div>
+            </div>
+          ))}
+
+        {/* 15 */}
+        {radioStateUsWorkSecurity.recruitment === "yes" &&
+          telecodeInputs.map((input, index) => (
+            <div className="additional-input-row" key={input.id}>
+              <div className='travel-info-form-row' >
+                <Form.Item
+                  label={t(" Explain Recruitment or the use of child soldiers")}
+                  name={`recruitment${input.id}`}
+                  className='travel-input'
+                  rules={[
+                    {
+                      required: true,
+                      message: t("Required Area"),
+                    },
+                    { validator: validateAlphabets },
+                  ]}
+                >
+                  <TextArea placeholder={t(" Have you ever engaged in the recruitment or the use of child soldiers?  ")} />
+                </Form.Item>
+               
+              </div>
+            </div>
+          ))}
+
+        <div className="additional-input-row">
+            {/* 16 */}
+            {radioStateUsWorkSecurity.servingGovernmentOfficial === "yes" &&
+              telecodeInputs.map((input, index) => (
+        <div className='travel-info-form-row' >
+                <Form.Item
+                  label={t("Explain Serving as a government official ")}
+                  name={`servingGovernmentOfficial${input.id}`}
+                  className='travel-input'
+                  rules={[
+                    {
+                      required: true,
+                      message: t("Required Area"),
+                    },
+                  ]}
+                >
+                  <TextArea
+                    placeholder={t("Have you, while serving as a government official, been responsible for or directly carried out, at any time, particularly severe violations of religious freedom? ")}
+                    style={{ height: "40px" }}
+                  />
+                </Form.Item>
+          </div>
+              ))}
+
+
+            {/* 17 */}
+            {radioStateUsWorkSecurity.involvedInEstablishment === "yes" &&
+              telecodeInputs.map((input, index) => (
+                <Form.Item
+                  label={t("Explain involved in the establishment ")}
+                  name={`involvedInEstablishment${input.id}`}
+                  className='travel-input'
+                  rules={[
+                    {
+                      required: true,
+                      message: t("Required Area"),
+                    },
+                  ]}
+                >
+                  <TextArea placeholder={t("Have you ever been directly involved in the establishment or enforcement of population controls forcing a woman to undergo an abortion against her free choice or a man or a woman to undergo sterilization against his or her free will?")} />
+                </Form.Item>
+              ))}
+        </div>
+      </div>
+
+      {/* 18th */}
+      {radioStateUsWorkSecurity.coerciveTransplantation === "yes" &&
+        telecodeInputs.map((input, index) => (
+          <div className="additional-input-row" key={input.id}>
+            <div className='travel-info-form-row' >
+            
+              <Form.Item
+                label={t("Explain coercive transplantation")}
+                name={`coerciveTransplantation${input.id}`}
+                className='travel-input'
+                rules={[
+                  {
+                    required: true,
+                    message: t("Required Area"),
+                  },
+                  { validator: validateAlphabets },
+                ]}
+              >
+                <Input placeholder={t("Have you ever been directly involved in the coercive transplantation of human organs or bodily tissue?")} />
+              </Form.Item>
+            </div>
+          </div>
+        ))}
+
+      {/* 19th */}
+      {radioStateUsWorkSecurity.everSought === "yes" &&
+        telecodeInputs.map((input, index) => (
+          <div className="additional-input-row" key={input.id}>
+          <div className='travel-info-form-row' >
+              <Form.Item
+                label={t(" Explain Ever Sought")}
+                name={`everSought${input.id}`}
+                className='travel-input'
+                rules={[
+                  {
+                    required: true,
+                    message: t("Required Area"),
+                  },
+                ]}
+              >
+                <TextArea placeholder={t("Have you ever sought to obtain or assist others to obtain a visa, entry into the United States, or any other United States immigration benefit by fraud or willful misrepresentation or other unlawful means?")} />
+              </Form.Item>
+            </div>
+          </div>
+        ))}
+      {/* 20th */}
+      {radioStateUsWorkSecurity.removedDeported === "yes" &&
+        telecodeInputs.map((input, index) => (
+          <div className="additional-input-row" key={input.id}>
+          <div className='travel-info-form-row' >
+              <Form.Item
+                label={t(" Explain Removed Or Deported")}
+                name={`removedDeported${input.id}`}
+                className='travel-input'
+                rules={[
+                  {
+                    required: true,
+                   message: t("Required Area"),
+                  },
+                ]}
+              >
+                <TextArea placeholder={t("removedDeported")} />
+              </Form.Item>
+            </div>
+          </div>
+        ))}
+
+
+
+
+
+
+
+
+        {/* 21 */}
+                <div>
+        {radioStateUsWorkSecurity.withheldCustody === "yes" &&
+          telecodeInputs.map((input, index) => (
+            <div className="additional-input-row" key={input.id}>
+            <div className='travel-info-form-row' >
+                <Form.Item
+                  label={t(" Explain Withheld Custody ")}
+                  name={`withheldCustody${input.id}`}
+                  className='travel-input'
+                  rules={[
+                    {
+                      required: true,
+                      message: t("Required Area"),
+                    },
+                    { validator: validateAlphabets },
+                  ]}
+                >
+                  <TextArea placeholder={t("Have you ever withheld custody of a U.S. citizen child outside the United States from a person granted legal custody by a U.S. court?")} />
+                </Form.Item>
+              </div>
+           
+            </div>
+          ))}
+        {/* 22*/}
+        {radioStateUsWorkSecurity.renounced === "yes" &&
+          telecodeInputs.map((input, index) => (
+            <div className="additional-input-row" key={input.id}>
+            <div className='travel-info-form-row' >
+                <Form.Item
+                  label={t("Explain  renounced United States citizenship")}
+                  name={`renounced${input.id}`}
+                  className='travel-input'
+                  rules={[
+                    {
+                      required: true,
+                      message: t("Required Area"),
+                    },
+                    { validator: validateAlphabets },
+                  ]}
+                >
+                  <TextArea placeholder={t(" Have you ever renounced United States citizenship for the purposes of avoiding taxation?")} />
+                </Form.Item>
+              </div>
+            </div>
+          ))}
+
+        {/* 23 */}
+        {radioStateUsWorkSecurity.torture === "yes" &&
+          telecodeInputs.map((input, index) => (
+            <div className="additional-input-row" key={input.id}>
+            <div className='travel-info-form-row' >
+                <Form.Item
+                  label={t(" Explain Participation in torture ")}
+                  name={`torture${input.id}`}
+                  className='travel-input'
+                  rules={[
+                    {
+                      required: true,
+                     message: t("Required Area"),
+                    },
+                    { validator: validateAlphabets },
+                  ]}
+                >
+                  <TextArea
+                    placeholder={t("Have you ever committed, ordered, incited, assisted, or otherwise participated in torture? ")}
+                  />
+                </Form.Item>
+              </div>
+            </div>
+          ))}
+
+      
+            </div>
+
+       
+
+
+
+      
     </>
   );
 };

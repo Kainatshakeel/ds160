@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import moment from "moment";
 import { Button, DatePicker, Form, Input, Select } from "antd";
 import { useTranslation } from "react-i18next";
-import "./personalInformation2.scss"; 
+import "./personalinformation2.scss"; 
 import { maritalStatusOptions, sexOptions } from "../../../assets/StaticData";
 import usePersonalInfo from "../../../Hooks/usepersonalInfo";
 import PersonalInfo2 from "./PersonalInfo2";

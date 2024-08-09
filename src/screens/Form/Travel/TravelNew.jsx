@@ -1,12 +1,12 @@
 import React from "react";
 import { Form, Radio } from "antd";
 import { useTranslation } from "react-i18next";
-import "../../../screens/Form/Stepper.scss";
+import "./TravelQuestions.scss";
 
 const TravelNew = ({ setRadioStateTravel, radioStateTravel }) => {
   const { t } = useTranslation();
 
-  const handleRadioChange = (e, field) => {
+  const handleRadioChange = (field, e) => {
     setRadioStateTravel((prevState) => ({
       ...prevState,
       [field]: e.target.value,
@@ -15,30 +15,23 @@ const TravelNew = ({ setRadioStateTravel, radioStateTravel }) => {
 
   return (
     <>
-      <div className="qna-section" style={{ display: "block", marginTop: "50px" }}>
+      <div className="qna-section" >
         <div className="question">
-          {t(
-            "Q: Have you ever used other names (i.e., maiden, religious, professional, alias, etc.)?"
-          )}
+          <span style={{ color: "red" }}>*</span>
+          {t("Q: Have you ever used other names (i.e., maiden, religious, professional, alias, etc.)?")}
         </div>
         <div className="answer">
-          <span className="question" style={{ margin: "0 5px 20px 0" }}>
-            {t("A")}:
-          </span>
           <Form.Item
             name="telecodesurnames"
             rules={[{ required: true, message: "Please select an option" }]}
           >
             <Radio.Group
-              onChange={(e) =>
-                setRadioStateTravel((prevState) => ({
-                  ...prevState,
-                  telecodesurnames: e.target.value,
-                }))
-              }
+              buttonStyle="solid"
+              onChange={(e) => handleRadioChange("telecodesurnames", e)}
+              value={radioStateTravel.telecodesurnames}
             >
-              <Radio value="yes">Yes</Radio>
-              <Radio value="no">No</Radio>
+              <Radio.Button value="yes">Yes</Radio.Button>
+              <Radio.Button value="no">No</Radio.Button>
             </Radio.Group>
           </Form.Item>
         </div>
@@ -47,26 +40,21 @@ const TravelNew = ({ setRadioStateTravel, radioStateTravel }) => {
       {/* 2 */}
       <div className="qna-section">
         <div className="question">
+          <span style={{ color: "red" }}>*</span>
           {t("Q: Do you have a telecode that represents your name?")}
         </div>
         <div className="answer">
-          <span className="question" style={{ margin: "0 5px 20px 0" }}>
-            {t("A")}:
-          </span>
           <Form.Item
             name="Telecoderepresents"
             rules={[{ required: true, message: "Please select an option" }]}
           >
             <Radio.Group
-              onChange={(e) =>
-                setRadioStateTravel((prevState) => ({
-                  ...prevState,
-                  Telecoderepresents: e.target.value,
-                }))
-              }
+              buttonStyle="solid"
+              onChange={(e) => handleRadioChange("Telecoderepresents", e)}
+              value={radioStateTravel.Telecoderepresents}
             >
-              <Radio value="yes">Yes</Radio>
-              <Radio value="no">No</Radio>
+              <Radio.Button value="yes">Yes</Radio.Button>
+              <Radio.Button value="no">No</Radio.Button>
             </Radio.Group>
           </Form.Item>
         </div>
@@ -75,28 +63,21 @@ const TravelNew = ({ setRadioStateTravel, radioStateTravel }) => {
       {/* 3 */}
       <div className="qna-section">
         <div className="question">
-          {t(
-            "Do you hold a passport for the other country/region of origin (nationality) indicated above?"
-          )}
+          <span style={{ color: "red" }}>*</span>
+          {t("Q: Do you hold a passport for the other country/region of origin (nationality) indicated above?")}
         </div>
         <div className="answer">
-          <span className="question" style={{ margin: "0 5px 20px 0" }}>
-            {t("A")}:
-          </span>
           <Form.Item
             name="passportNumber"
             rules={[{ required: true, message: "Please select an option" }]}
           >
             <Radio.Group
-              onChange={(e) =>
-                setRadioStateTravel((prevState) => ({
-                  ...prevState,
-                  passportNumber: e.target.value,
-                }))
-              }
+              buttonStyle="solid"
+              onChange={(e) => handleRadioChange("passportNumber", e)}
+              value={radioStateTravel.passportNumber}
             >
-              <Radio value="yes">Yes</Radio>
-              <Radio value="no">No</Radio>
+              <Radio.Button value="yes">Yes</Radio.Button>
+              <Radio.Button value="no">No</Radio.Button>
             </Radio.Group>
           </Form.Item>
         </div>
@@ -105,76 +86,67 @@ const TravelNew = ({ setRadioStateTravel, radioStateTravel }) => {
       {/* 4 */}
       <div className="qna-section">
         <div className="question">
-          {t(
-            " Q: Are you a permanent resident of a country/region other than your country/region of origin (nationality) indicated above?"
-          )}
+          <span style={{ color: "red" }}>*</span>
+          {t("Q: Are you a permanent resident of a country/region other than your country/region of origin (nationality) indicated above?")}
         </div>
         <div className="answer">
-          <span className="question" style={{ margin: "0 5px 20px 0" }}>
-            {t("A")}:
-          </span>
           <Form.Item
             name="permanentResident"
             rules={[{ required: true, message: "Please select an option" }]}
           >
             <Radio.Group
-              onChange={(e) =>
-                setRadioStateTravel((prevState) => ({
-                  ...prevState,
-                  permanentResident: e.target.value,
-                }))
-              }
+              buttonStyle="solid"
+              onChange={(e) => handleRadioChange("permanentResident", e)}
+              value={radioStateTravel.permanentResident}
             >
-              <Radio value="yes">Yes</Radio>
-              <Radio value="no">No</Radio>
+              <Radio.Button value="yes">Yes</Radio.Button>
+              <Radio.Button value="no">No</Radio.Button>
             </Radio.Group>
           </Form.Item>
         </div>
       </div>
 
       {/* 5 */}
-      <div className="qna-section" style={{ display: "block" }}>
-        <div className="question">{t("Q: Have you made specific travel plans?")}</div>
+      <div className="qna-section">
+        <div className="question">
+          <span style={{ color: "red" }}>*</span>
+          {t("Q: Have you made specific travel plans?")}
+        </div>
         <div className="answer">
-          <span className="question" style={{ margin: "0 5px 20px 0" }}>
-            {t("A")}:
-          </span>
           <Form.Item
             name="specificTravel"
             rules={[{ required: true, message: "Please select an option" }]}
           >
             <Radio.Group
-              onChange={(e) =>
-                setRadioStateTravel((prevState) => ({
-                  ...prevState,
-                  specificTravel: e.target.value,
-                }))
-              }
+              buttonStyle="solid"
+              onChange={(e) => handleRadioChange("specificTravel", e)}
+              value={radioStateTravel.specificTravel}
             >
-              <Radio value="yes">Yes</Radio>
-              <Radio value="no">No</Radio>
+              <Radio.Button value="yes">Yes</Radio.Button>
+              <Radio.Button value="no">No</Radio.Button>
             </Radio.Group>
           </Form.Item>
         </div>
       </div>
 
       {/* 6 */}
-      <div className="qna-section" style={{ display: "block" }}>
-        <div className="question">Q: Are there other persons traveling with you?</div>
+      <div className="qna-section">
+        <div className="question">
+          <span style={{ color: "red" }}>*</span>
+          {t("Q: Are there other persons traveling with you?")}
+        </div>
         <div className="answer">
-          <span className="question" style={{ margin: "0 5px 20px 0" }}>
-            A:
-          </span>
           <Form.Item
             name="us_permanent_resident"
             rules={[{ required: true, message: "Please select an option" }]}
           >
             <Radio.Group
-              onChange={(e) => handleRadioChange(e, "permanentResident")}
-              value={radioStateTravel.permanentResident}
+              buttonStyle="solid"
+              onChange={(e) => handleRadioChange("us_permanent_resident", e)}
+              value={radioStateTravel.us_permanent_resident}
             >
-              <Radio value="yes">Yes</Radio>
-              <Radio value="no">No</Radio>
+              <Radio.Button value="yes">Yes</Radio.Button>
+              <Radio.Button value="no">No</Radio.Button>
             </Radio.Group>
           </Form.Item>
         </div>
@@ -183,50 +155,44 @@ const TravelNew = ({ setRadioStateTravel, radioStateTravel }) => {
       {/* 7 */}
       <div className="qna-section">
         <div className="question">
+          <span style={{ color: "red" }}>*</span>
           {t("Q: Are you traveling as part of a group or organization?")}
         </div>
         <div className="answer">
-          <span className="question" style={{ margin: "0 5px 20px 0" }}>
-            {t("A")}:
-          </span>
           <Form.Item
             name="refused_visa"
             rules={[{ required: true, message: "Please select an option" }]}
           >
             <Radio.Group
-              onChange={(e) =>
-                setRadioStateTravel((prevState) => ({
-                  ...prevState,
-                  travelWithPerson: e.target.value,
-                }))
-              }
+              buttonStyle="solid"
+              onChange={(e) => handleRadioChange("refused_visa", e)}
+              value={radioStateTravel.refused_visa}
             >
-              <Radio value="yes">Yes</Radio>
-              <Radio value="no">No</Radio>
+              <Radio.Button value="yes">Yes</Radio.Button>
+              <Radio.Button value="no">No</Radio.Button>
             </Radio.Group>
           </Form.Item>
         </div>
       </div>
 
       {/* 8 */}
-      <div className="qna-section" style={{ display: "block" }}>
+      <div className="qna-section">
         <div className="question">
+          <span style={{ color: "red" }}>*</span>
           {t("Q: Have you provided valid U.S. Social Security Number and U.S. Taxpayer ID Number?")}
         </div>
         <div className="answer">
-          <span className="question" style={{ margin: "0 5px 20px 0" }}>
-            {t("A")}:
-          </span>
           <Form.Item
             name="validSSNandTIN"
             rules={[{ required: true, message: "Please select an option" }]}
           >
             <Radio.Group
-              onChange={(e) => handleRadioChange(e, "validSSNandTIN")}
+              buttonStyle="solid"
+              onChange={(e) => handleRadioChange("validSSNandTIN", e)}
               value={radioStateTravel.validSSNandTIN}
             >
-              <Radio value="yes">Yes</Radio>
-              <Radio value="no">No</Radio>
+              <Radio.Button value="yes">Yes</Radio.Button>
+              <Radio.Button value="no">No</Radio.Button>
             </Radio.Group>
           </Form.Item>
         </div>

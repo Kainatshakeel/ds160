@@ -1,7 +1,7 @@
 import React from "react";
 import { Button, Form, Input, Select } from "antd";
 import { useTranslation } from "react-i18next";
-import "./personalInformation2.scss"; 
+import "./personalinformation2.scss"; 
 import { countries } from "../../../assets/StaticData";
 import usePersonalInformation from "../../../Hooks/usepersonalInformation2";
 
@@ -47,9 +47,8 @@ const PersonalInfo2 = ({ form }) => {
           </Form.Item>
         </div>
 
-        <div className="personal-info-form-row" >
+        <div className="personal-info-form-row"  style={{marginTop:"0px"}}>
         <div className="personal-info-form-row-disabled">
-
           <Form.Item
             label={t("National Identification Number")}
             name="nationalnumber"

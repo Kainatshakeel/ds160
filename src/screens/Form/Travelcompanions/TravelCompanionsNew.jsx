@@ -61,14 +61,15 @@ const TravelCompanionsNew = ({ radioStateTravel }) => {
 
   return (
     <>
-      <div>
+      <>
         {radioStateTravel.telecodesurnames === "yes" &&
           telecodeInputs.map((input, index) => (
             <div className="additional-input-row" key={input.id}>
-              <div className="form-row">
+              <div className="travel-form-row">
                 <Form.Item
                   label={t("Telecode Surnames")}
                   name={`telecodeSurNames${input.id}`}
+                  className='travel-form-row-input'
                   rules={[
                     {
                       required: true,
@@ -82,6 +83,7 @@ const TravelCompanionsNew = ({ radioStateTravel }) => {
                 <Form.Item
                   label={t("Telecode Given Names")}
                   name={`telecodeGivenNames${input.id}`}
+                  className='travel-form-row-input'
                   rules={[
                     {
                       required: true,
@@ -137,12 +139,12 @@ const TravelCompanionsNew = ({ radioStateTravel }) => {
         )}
 
         {radioStateTravel.specificTravel === 'yes' && (
-          <div className="additional-input-row">
             <div className="form-row" style={{ display: 'block' }}>
-              <div style={{ display: 'flex', gap: '20px' }}>
+              <div className='travel-info-form-row' >
                 <Form.Item
                   label={t('Date of Arrival in U.S.')}
                   name="arrivalDate"
+                  className='travel-input'
                   rules={[
                     {
                       required: true,
@@ -153,21 +155,25 @@ const TravelCompanionsNew = ({ radioStateTravel }) => {
                   <DatePicker placeholder={t('Date of Arrival in U.S.')} />
                 </Form.Item>
                 <Form.Item
-                  label={t('Arrival Flight (if known)')}
-                  name="arrivalFlight"
+                  label={t('Date of Departure in U.S.')}
+                  name="departureDate"
+                   className='travel-input'
                   rules={[
                     {
                       required: true,
-                      message: t('Arrival Flight is required'),
+                      message: t('Date of Departure is required'),
                     },
-                    { validator: validateAlphabets },
                   ]}
                 >
-                  <Input placeholder={t('Arrival Flight (if known)')} />
+                  <DatePicker placeholder={t('Date of Departure in U.S.')} />
                 </Form.Item>
-                <Form.Item
+               
+              </div>
+              <div className='travel-info-form-row' >
+              <Form.Item
                   label={t('Arrival City')}
                   name="arrivalCity"
+                   className='travel-input'
                   rules={[
                     {
                       required: true,
@@ -178,23 +184,29 @@ const TravelCompanionsNew = ({ radioStateTravel }) => {
                 >
                   <Input placeholder={t('Arrival City')} />
                 </Form.Item>
-              </div>
-              <div style={{ display: 'flex', gap: '20px' }}>
                 <Form.Item
-                  label={t('Date of Departure in U.S.')}
-                  name="departureDate"
+                  label={t('Arrival Flight (if known)')}
+                  name="arrivalFlight"
+                   className='travel-input'
                   rules={[
                     {
                       required: true,
-                      message: t('Date of Departure is required'),
+                      message: t('Arrival Flight is required'),
                     },
+                    { validator: validateAlphabets },
                   ]}
                 >
-                  <DatePicker placeholder={t('Date of Departure in U.S.')} />
+                  <Input placeholder={t('Arrival Flight (if known)')} />
                 </Form.Item>
+               
+               
+              </div>
+              <div className='travel-info-form-row' >
+                
                 <Form.Item
                   label={t('Departure Flight (if known)')}
                   name="departureFlight"
+                   className='travel-input'
                   rules={[
                     {
                       required: true,
@@ -208,6 +220,7 @@ const TravelCompanionsNew = ({ radioStateTravel }) => {
                 <Form.Item
                   label={t('Departure City')}
                   name="departureCity"
+                   className='travel-input'
                   rules={[
                     {
                       required: true,
@@ -250,22 +263,24 @@ const TravelCompanionsNew = ({ radioStateTravel }) => {
                   </Button>
                 )}
               </div>
-
-              <div style={{ display: 'flex', gap: '20px', marginTop: "60px" }}>
+              <div className='travel-info-form-row' style={{marginTop:"60px"}}>
                 <Form.Item
                   label={t('Street Address Line 1')}
                   name="streetAddress1"
-
+ className='travel-input'
                 >
                   <Input placeholder={t('Street Address Line 1')} />
                 </Form.Item>
                 <Form.Item
                   label={t('Street Address Line 2 (optional)')}
                   name="streetAddress2"
+                   className='travel-input'
                 >
                   <Input placeholder={t('Street Address Line 2 (optional)')} />
                 </Form.Item>
-                <Form.Item
+              </div>
+              <div className='travel-info-form-row'  >
+              <Form.Item
                   label={t('City')}
                   name="city"
                   rules={[
@@ -278,8 +293,6 @@ const TravelCompanionsNew = ({ radioStateTravel }) => {
                 >
                   <Input placeholder={t('City')} />
                 </Form.Item>
-              </div>
-              <div style={{ display: 'flex', gap: '20px' }}>
                 <Form.Item
                   label={t('State')}
                   name="stateTravel"
@@ -298,9 +311,15 @@ const TravelCompanionsNew = ({ radioStateTravel }) => {
                     ))}
                   </Select>
                 </Form.Item>
+              </div>
+
+
+
+              <div className='travel-info-form-row' >               
                 <Form.Item
                   label={t('ZIP Code (if known)')}
                   name="zipCode"
+                   className='travel-input'
                   rules={[
                     {
                       required: true,
@@ -313,15 +332,15 @@ const TravelCompanionsNew = ({ radioStateTravel }) => {
                 </Form.Item>
               </div>
             </div>
-          </div>
         )}
-
+{/* No */}
         {radioStateTravel.specificTravel === "no" && (
           <div className="additional-input-row">
-            <div className="form-row">
+          <div className='travel-info-form-row' >
               <Form.Item
                 label={t("Intended date of Arrival")}
                 name="intendedDate"
+                 className='travel-input'
                 rules={[{ required: true, message: t("Intended date of Arrival is required") }]}
               >
                 <DatePicker placeholder={t("Intended date of Arrival")} />
@@ -329,29 +348,18 @@ const TravelCompanionsNew = ({ radioStateTravel }) => {
               <Form.Item
                 label={t("Intended Length of Stay")}
                 name="intendedLengthOfStay"
+                className='travel-input'
                 rules={[{ required: true, message: t("Intended Length of Stay is required") }]}
               >
                 <Input placeholder={t("Intended Length of Stay")} />
               </Form.Item>
-              <Form.Item
-                label={t("Length of Stay")}
-                name="lengthOfStay"
-                rules={[{ required: true, message: t("Length of Stay is required") }]}
-              >
-                <Select placeholder={t("-SELECT ONE-")}>
-                  {stayOfLength.map((option) => (
-                    <Option key={option.value} value={option.value}>
-                      {t(option.label)}
-                    </Option>
-                  ))}
-                </Select>
-              </Form.Item>
+              
             </div>
-            <p>{t('Addresses where you will stay in the US')}</p>
-            <div style={{ display: 'flex', gap: '20px' }}>
+            <div className='travel-info-form-row' >
               <Form.Item
                 label={t('Street Address Line 1')}
                 name="streetAddress"
+                className='travel-input'
                 rules={[
                   {
                     required: true,
@@ -365,12 +373,17 @@ const TravelCompanionsNew = ({ radioStateTravel }) => {
               <Form.Item
                 label={t('Street Address Line 2 (optional)')}
                 name="streetAddress2"
+                className='travel-input'
               >
                 <Input placeholder={t('Street Address Line 2 (optional)')} />
               </Form.Item>
-              <Form.Item
+             
+            </div>
+            <div className='travel-info-form-row' >
+            <Form.Item
                 label={t('City')}
                 name="city"
+                className='travel-input'
                 rules={[
                   {
                     required: true,
@@ -381,12 +394,27 @@ const TravelCompanionsNew = ({ radioStateTravel }) => {
               >
                 <Input placeholder={t('City')} />
               </Form.Item>
+            <Form.Item
+                label={t("Length of Stay")}
+                name="lengthOfStay"
+                className='travel-input'
+                rules={[{ required: true, message: t("Length of Stay is required") }]}
+              >
+                <Select placeholder={t("-SELECT ONE-")}>
+                  {stayOfLength.map((option) => (
+                    <Option key={option.value} value={option.value}>
+                      {t(option.label)}
+                    </Option>
+                  ))}
+                </Select>
+              </Form.Item>
+              
             </div>
-            <div style={{ display: 'flex', gap: '20px' }}>
+            <div className='travel-info-form-row' >
               <Form.Item
                 label={t('State')}
                 name="state"
-                style={{ width: "50%" }}
+                className='travel-input'
                 rules={[
                   {
                     required: true,
@@ -405,7 +433,7 @@ const TravelCompanionsNew = ({ radioStateTravel }) => {
               <Form.Item
                 label={t('ZIP Code (if known)')}
                 name="zipCode"
-                style={{ width: "50%" }}
+               className='travel-input'
                 rules={[
                   {
                     required: true,
@@ -462,10 +490,11 @@ const TravelCompanionsNew = ({ radioStateTravel }) => {
           ))}
 
         {radioStateTravel.passportNumber === "yes" && (
-          <div className="form-row" style={{ display: "block", marginTop: "60px" }}>
+          <div className='travel-info-form-row' >
             <Form.Item
               label="Passport Number"
               name="passportNumber"
+               className='travel-input'
               rules={[
                 {
                   required: true,
@@ -500,7 +529,8 @@ const TravelCompanionsNew = ({ radioStateTravel }) => {
         {/* Conditional Inputs based on new question */}
         {radioStateTravel.validSSNandTIN === "yes" && (
           <div className="additional-input-row">
-            <div className="form-row" style={{ display: "flex", gap: "20px", alignItems: "center", marginTop: "60px" }}>
+            {/* <div className="form-row" style={{ display: "flex", gap: "20px", alignItems: "center", marginTop: "60px" }}> */}
+            <div className='travel-info-form-row' >
               <Form.Item
                 label="U.S. Social Security Number"
                 name="usSSN"
@@ -514,9 +544,11 @@ const TravelCompanionsNew = ({ radioStateTravel }) => {
               >
                 <Input placeholder="Enter U.S. Social Security Number" disabled={ssnDisabled} />
               </Form.Item>
-              <Button type="primary"style={{height:"40px"}} onClick={() => setSsnDisabled(!ssnDisabled)}>
+              <Button className='travel-info-form-row-disabled' type="primary"style={{height:"40px"}} onClick={() => setSsnDisabled(!ssnDisabled)}>
                 {ssnDisabled ? "Enable" : "Disable"}
               </Button>
+              </div>
+              <div className='travel-info-form-row' >
               <Form.Item
                 label="U.S. Taxpayer ID Number"
                 name="usTIN"
@@ -530,13 +562,13 @@ const TravelCompanionsNew = ({ radioStateTravel }) => {
               >
                 <Input placeholder="Enter U.S. Taxpayer ID Number" disabled={tinDisabled} />
               </Form.Item>
-              <Button type="primary" style={{height:"40px"}}onClick={() => setTinDisabled(!tinDisabled)}>
+              <Button type="primary" className='travel-info-form-row-disabled' style={{height:"40px"}}onClick={() => setTinDisabled(!tinDisabled)}>
                 {tinDisabled ? "Enable" : "Disable"}
               </Button>
             </div>
           </div>
         )}
-      </div>
+      </>
     </>
   );
 };

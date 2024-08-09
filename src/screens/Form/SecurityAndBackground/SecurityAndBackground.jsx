@@ -54,10 +54,11 @@ const SecurityAndBackground = ({ radioStateUsContact }) => {
         {radioStateUsContact.currentWork === "yes" &&
           telecodeInputs.map((input, index) => (
             <div className="additional-input-row" key={input.id}>
-              <div className="form-row">
+            <div className='travel-info-form-row' >
                 <Form.Item
                   label={t("Primary Occupation")}
                   name="primaryOccupation"
+                  className='travel-input'
                   rules={[
                     {
                       required: true,
@@ -79,6 +80,7 @@ const SecurityAndBackground = ({ radioStateUsContact }) => {
                 <Form.Item
                   label={t("Present Employer/School Name")}
                   name={`present/Employee${input.id}`}
+                  className='travel-input'
                   rules={[
                     {
                       required: true,
@@ -91,10 +93,11 @@ const SecurityAndBackground = ({ radioStateUsContact }) => {
                   />
                 </Form.Item>
               </div>
-              <div className="form-row">
+              <div className='travel-info-form-row' >
                 <Form.Item
                   label={t("Street Address (line 1)")}
                   name={`addressOccupation1${input.id}`}
+                  className='travel-input'
                   rules={[
                     {
                       required: true,
@@ -107,14 +110,16 @@ const SecurityAndBackground = ({ radioStateUsContact }) => {
                 <Form.Item
                   label={t("Street Address (line 12)")}
                   name={`addressOccupation2${input.id}`}
+                  className='travel-input'
                 >
                   <Input placeholder={t("Street Address (line 12)")} />
                 </Form.Item>
               </div>
-              <div className="form-row">
+              <div className='travel-info-form-row' >
                 <Form.Item
                   label={t("city ")}
                   name={`cityOccupation${input.id}`}
+                  className='travel-input'
                   rules={[
                     {
                       required: true,
@@ -128,6 +133,7 @@ const SecurityAndBackground = ({ radioStateUsContact }) => {
                 <Form.Item
                   label={t("State/province")}
                   name="stateOccupation"
+                  className='travel-input'
                   rules={[
                     {
                       required: true,
@@ -139,7 +145,7 @@ const SecurityAndBackground = ({ radioStateUsContact }) => {
                 </Form.Item>
               </div>
 
-              <div className="form-row">
+              <div className='travel-info-form-row' >
                 <Form.Item
                   label={t("Zip Code")}
                   name={`zipOccupation${input.id}`}
@@ -155,6 +161,7 @@ const SecurityAndBackground = ({ radioStateUsContact }) => {
                 <Form.Item
                   label={t("Phone Number")}
                   name="phoneNumberOccupation"
+                  className='travel-input'
                   rules={[
                     { required: true, message: t("Phone Number  is required") },
                   ]}
@@ -162,10 +169,11 @@ const SecurityAndBackground = ({ radioStateUsContact }) => {
                   <Input placeholder={t("Enter Phone Number")} />
                 </Form.Item>
               </div>
-              <div className="form-row">
+              <div className='travel-info-form-row' >
                 <Form.Item
                   label={t("Country/Region")}
                   name="Country/RegionOccupation"
+                  className='travel-input'
                   rules={[
                     {
                       required: true,
@@ -187,6 +195,7 @@ const SecurityAndBackground = ({ radioStateUsContact }) => {
                 <Form.Item
                   label={t("Start Date of Occupation")}
                   name="startDateOccupation"
+                  className='travel-input'
                   rules={[
                     { required: true, message: t("Start Date is required") },
                   ]}
@@ -198,10 +207,11 @@ const SecurityAndBackground = ({ radioStateUsContact }) => {
                 </Form.Item>
               </div>
 
-              <div className="form-row">
+              <div className='travel-info-form-row' >
                 <Form.Item
                   label={t("Monthly Income (if employed)")}
                   name="monthlyIncomeInLocalCurrency"
+                  className='travel-input'
                   rules={[
                     {
                       required: true,
@@ -221,9 +231,8 @@ const SecurityAndBackground = ({ radioStateUsContact }) => {
                     }}
                   />
                 </Form.Item>
-                <div style={{ width: "50%" }}>
                   <Button
-                    className="disable-button"
+                    className="travel-info-form-row-disabled"
                     type="primary"
                     onClick={handleDisableClickIncome}
                     style={{
@@ -239,12 +248,12 @@ const SecurityAndBackground = ({ radioStateUsContact }) => {
                       ? t("Yes I am Employed ")
                       : t("I don't want to mention ")}
                   </Button>
-                </div>
               </div>
-              <div className="form-row">
+              <div className='travel-info-form-row' >
                 <Form.Item
                   label={t("Briefly describe your duties")}
                   name="brieflyDescribe"
+                  className='travel-input'
                   rules={[
                     {
                       required: true,
@@ -271,10 +280,11 @@ const SecurityAndBackground = ({ radioStateUsContact }) => {
           {radioStateUsContact.previouslyEmployed === "yes" &&
           telecodeInputs.map((input, index) => (
             <div className="additional-input-row" key={input.id}>
-              <div className="form-row">
+            <div className='travel-info-form-row' >
                 <Form.Item
                   label={t("Employer Name")}
                   name="employerName"
+                  className='travel-input'
                   rules={[
                     {
                       required: true,
@@ -289,6 +299,7 @@ const SecurityAndBackground = ({ radioStateUsContact }) => {
                 <Form.Item
                   label={t("Present Employer/School Name")}
                   name={`present/Employee${input.id}`}
+                  className='travel-input'
                   rules={[
                     {
                       required: true,
@@ -301,10 +312,11 @@ const SecurityAndBackground = ({ radioStateUsContact }) => {
                   />
                 </Form.Item>
               </div>
-              <div className="form-row">
+              <div className='travel-info-form-row' >
                 <Form.Item
                   label={t(" Employer Street Address 1")}
                   name={`addressEmployer1${input.id}`}
+                  className='travel-input'
                   rules={[
                     {
                       required: true,
@@ -317,15 +329,17 @@ const SecurityAndBackground = ({ radioStateUsContact }) => {
                 <Form.Item
                   label={t(" Employer Street Address 2")}
                   name={`addressEmployer2${input.id}`}
+                  className='travel-input'
                 >
                   <Input placeholder={t("Street Address (line 12)")} />
                 </Form.Item>
               </div>
-              <div className="form-row">
+              <div className='travel-info-form-row' >
               
                 <Form.Item
                   label={t("city ")}
                   name={`cityEmployer${input.id}`}
+                  className='travel-input'
                   rules={[
                     {
                       required: true,
@@ -337,6 +351,7 @@ const SecurityAndBackground = ({ radioStateUsContact }) => {
                 </Form.Item>
                 <Form.Item
                   label={t("TelePhone Number")}
+                  className='travel-input'
                   name="teleNumber"
                   rules={[
                     { required: true, message: t("TelePhone Number  is required") },
@@ -354,11 +369,11 @@ const SecurityAndBackground = ({ radioStateUsContact }) => {
 
 
 
-              <div className="form-row">
-              <div className="form-row" style={{ display: "flex", width: "48%", justifyContent:"space-between" }}>
+              <div className='travel-info-form-row' >
                 <Form.Item
                   label={t("Zip Code")}
                   name={`zipOccupation${input.id}`}
+                  className='travel-input'
                   rules={[
                     {
                       required: true,
@@ -374,7 +389,7 @@ const SecurityAndBackground = ({ radioStateUsContact }) => {
                 
                 </Form.Item>
                 <Button
-            className="disable-button"
+            className="travel-info-form-row-disabled"
             type="primary"
             onClick={handleDisableZipCodePrevious}
             style={{
@@ -386,13 +401,20 @@ const SecurityAndBackground = ({ radioStateUsContact }) => {
             {isDisabledZipCodePrevious ? t("Enable ") : t("Disable ")}
           </Button>
           </div>
-        <div
-          className="form-row"
-          style={{ display: "flex", width: "48%" }}
-        >
+
+
+
+
+
+
+
+
+
+          <div className='travel-info-form-row' >
                 <Form.Item
                   label={t("State/province")}
                   name="statePreviously"
+                  className='travel-input'
                   rules={[
                     {
                       required: true,
@@ -407,7 +429,7 @@ const SecurityAndBackground = ({ radioStateUsContact }) => {
             }} />
                 </Form.Item>
                 <Button
-            className="disable-button"
+            className="travel-info-form-row-disabled"
             type="primary"
             onClick={handleDisableStateProvince}
             style={{
@@ -419,12 +441,12 @@ const SecurityAndBackground = ({ radioStateUsContact }) => {
             {isDisabledStateProvince ? t("Enable ") : t("Disable ")}
           </Button>
               </div>
-              </div>
 
-              <div className="form-row">
+              <div className='travel-info-form-row' >
                 <Form.Item
                   label={t("Country/Region")}
                   name="Country/RegionPreviouly"
+                  className='travel-input'
                   rules={[
                     {
                       required: true,
@@ -446,6 +468,7 @@ const SecurityAndBackground = ({ radioStateUsContact }) => {
                 <Form.Item
                   label={t("Employment Date from ")}
                   name="startDateEmployment"
+                  className='travel-input'
                   rules={[
                     { required: true, message: t("Start Date of Employment is required") },
                   ]}
@@ -457,10 +480,11 @@ const SecurityAndBackground = ({ radioStateUsContact }) => {
                 </Form.Item>
               </div>
 
-              <div className="form-row">
+              <div className='travel-info-form-row' >
                 <Form.Item
                   label={t("Job title ")}
                   name="jobTitle"
+                  className='travel-input'
                   rules={[
                     {
                       required: true,
@@ -479,6 +503,7 @@ const SecurityAndBackground = ({ radioStateUsContact }) => {
                 <Form.Item
                   label={t("Supervisor's Surname")}
                   name="supervisorSurname"
+                  className='travel-input'
                   rules={[
                     {
                       required: true,
@@ -496,10 +521,11 @@ const SecurityAndBackground = ({ radioStateUsContact }) => {
                 </Form.Item>
                
               </div>
-              <div className="form-row">
+              <div className='travel-info-form-row' >
                 <Form.Item
                   label={t("Briefly describe your duties")}
                   name="brieflyDescribePreviously"
+                  className='travel-input'
                   rules={[
                     {
                       required: true,
@@ -527,10 +553,11 @@ const SecurityAndBackground = ({ radioStateUsContact }) => {
           {radioStateUsContact.attendedEducation === "yes" &&
           telecodeInputs.map((input, index) => (
             <div className="additional-input-row" key={input.id}>
-              <div className="form-row">
+            <div className='travel-info-form-row' >
                 <Form.Item
                   label={t("Name of Institution")}
                   name="institutionName"
+                  className='travel-input'
                   rules={[
                     {
                       required: true,
@@ -545,6 +572,7 @@ const SecurityAndBackground = ({ radioStateUsContact }) => {
                 <Form.Item
                   label={t("Course of Study")}
                   name={`studyCourse${input.id}`}
+                  className='travel-input'
                   rules={[
                     {
                       required: true,
@@ -557,10 +585,11 @@ const SecurityAndBackground = ({ radioStateUsContact }) => {
                   />
                 </Form.Item>
               </div>
-              <div className="form-row">
+              <div className='travel-info-form-row' >
                 <Form.Item
                   label={t(" Institute Street Address 1")}
                   name={`addressInstitute1${input.id}`}
+                  className='travel-input'
                   rules={[
                     {
                       required: true,
@@ -573,15 +602,17 @@ const SecurityAndBackground = ({ radioStateUsContact }) => {
                 <Form.Item
                   label={t(" Institute Street Address 2")}
                   name={`addressInstitute2${input.id}`}
+                  className='travel-input'
                 >
                   <Input placeholder={t("Institute Address (line 2)")} />
                 </Form.Item>
               </div>
-              <div className="form-row">
+              <div className='travel-info-form-row' >
               
                 <Form.Item
                   label={t("City ")}
                   name={`cityInstitute${input.id}`}
+                  className='travel-input'
                   rules={[
                     {
                       required: true,
@@ -594,6 +625,7 @@ const SecurityAndBackground = ({ radioStateUsContact }) => {
                 <Form.Item
                   label={t("TelePhone Number")}
                   name="instituteNumber"
+                  className='travel-input'
                   rules={[
                     { required: true, message: t("TelePhone Number  is required") },
                   ]}
@@ -610,11 +642,11 @@ const SecurityAndBackground = ({ radioStateUsContact }) => {
 
 
 
-              <div className="form-row">
-              <div className="form-row" style={{ display: "flex", width: "48%", justifyContent:"space-between" }}>
+              <div className='travel-info-form-row' >
                 <Form.Item
                   label={t("Zip Code")}
                   name={`zipInstitute${input.id}`}
+                  className='travel-input'
                   rules={[
                     {
                       required: true,
@@ -630,7 +662,7 @@ const SecurityAndBackground = ({ radioStateUsContact }) => {
                 
                 </Form.Item>
                 <Button
-            className="disable-button"
+            className="travel-info-form-row-disabled"
             type="primary"
             onClick={handleDisableZipCodeInstitute}
             style={{
@@ -642,13 +674,11 @@ const SecurityAndBackground = ({ radioStateUsContact }) => {
             {isDisabledZipCodeInstitute ? t("Enable ") : t("Disable ")}
           </Button>
           </div>
-        <div
-          className="form-row"
-          style={{ display: "flex", width: "48%" }}
-        >
+          <div className='travel-info-form-row' >
                 <Form.Item
                   label={t("State/province")}
                   name="statePreviouslyInstitute"
+                  className='travel-input'
                   rules={[
                     {
                       required: true,
@@ -663,7 +693,7 @@ const SecurityAndBackground = ({ radioStateUsContact }) => {
             }} />
                 </Form.Item>
                 <Button
-            className="disable-button"
+            className="travel-info-form-row-disabled"
             type="primary"
             onClick={handleDisableInstitute}
             style={{
@@ -675,12 +705,12 @@ const SecurityAndBackground = ({ radioStateUsContact }) => {
             {isDisabledInstitute ? t("Enable ") : t("Disable ")}
           </Button>
               </div>
-              </div>
 
-              <div className="form-row">
+              <div className='travel-info-form-row' >
                 <Form.Item
                   label={t("Country/Region")}
                   name="Country/RegionPreviouslyInstitute"
+                  className='travel-input'
                   rules={[
                     {
                       required: true,
@@ -702,10 +732,11 @@ const SecurityAndBackground = ({ radioStateUsContact }) => {
                 
               </div>
 
-              <div className="form-row">
+              <div className='travel-info-form-row' >
               <Form.Item
                   label={t(" Date of Attendance from ")}
                   name="startDateEmployment"
+                  className='travel-input'
                   rules={[
                     { required: true, message: t("Date of Attendance From is required") },
                   ]}
@@ -718,6 +749,7 @@ const SecurityAndBackground = ({ radioStateUsContact }) => {
                 <Form.Item
                   label={t("Date of Attendance to ")}
                   name="startDateEmployment"
+                  className='travel-input'
                   rules={[
                     { required: true, message: t("Date of Attendance from is required") },
                   ]}

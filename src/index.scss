@@ -73,3 +73,7 @@ body {
   line-height: 32px;
   font-weight: 500;
 }
+
+textarea:where(.css-dev-only-do-not-override-1r287do).ant-input {
+  height: 70px !important;
+}

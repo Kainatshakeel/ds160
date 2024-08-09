@@ -20,7 +20,7 @@ const validateNumbers = (_, value) => {
   return Promise.reject(new Error("Only numeric characters are allowed"));
 };
 
-const AddressAndPhoneInformation = ({ radioState }) => {
+const AddressAndPhone = ({ radioState, setRadioState }) => {
   const [phoneNumbers, setPhoneNumbers] = useState([""]);
   const [disabledInputs, setDisabledInputs] = useState({});
 
@@ -59,9 +59,6 @@ const AddressAndPhoneInformation = ({ radioState }) => {
     width: '80px',
   };
 
-  const addAnotherButtonStyle = {
-    marginTop: '10px',
-  };
 
   return (
     <div>
@@ -532,4 +529,4 @@ const AddressAndPhoneInformation = ({ radioState }) => {
   );
 };
 
-export default AddressAndPhoneInformation;
+export default AddressAndPhone;

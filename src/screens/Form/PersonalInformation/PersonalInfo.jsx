@@ -1,13 +1,11 @@
-import React, { useState } from "react";
+import React from "react";
 import moment from "moment";
 import { Button, DatePicker, Form, Input, Select } from "antd";
 import { useTranslation } from "react-i18next";
-import "./personalinformation2.scss"; 
+import "./personalinformation2.scss";
 import { maritalStatusOptions, sexOptions } from "../../../assets/StaticData";
 import usePersonalInfo from "../../../Hooks/usepersonalInfo";
 import PersonalInfo2 from "./PersonalInfo2";
-import { useDispatch, useSelector } from "react-redux";
-import { saveFormData } from "../../../redux/formSlice/FormSlice";
 
 const { Option } = Select;
 
@@ -21,29 +19,21 @@ const validateAlphabets = (_, value) => {
 
 const PersonalInfo = ({ form }) => {
   const { t } = useTranslation();
-  const dispatch = useDispatch();
-  const formData = useSelector((state) => state.form.formData);
-  console.log(formData);
 
   const {
     isDisabled,
     isDisabledState,
     handleDisableClick,
     handleDisableStateClick,
+    handleDobChange,
+    dob
   } = usePersonalInfo(form);
-
-  const [dob, setDob] = useState(formData.dob || "");
-  const handleDobChange = (date, dateString) => {
-    setDob(dateString);
-    console.log(date);
-    dispatch(saveFormData({ ...formData, dob: dateString }));
-  };
 
 
 
   return (
     <>
-      <div className="personal-info-form-row" >
+      <div className="personal-info-form-row">
         <Form.Item
           label={t("Sur Names")}
           name="surnames"
@@ -72,48 +62,46 @@ const PersonalInfo = ({ form }) => {
         </Form.Item>
       </div>
 
-      <div className="personal-info-form-row" >
-      <div className="personal-info-form-row-disabled">
-
-      
-        <Form.Item
-          label={t("Write Full Name in Native Alphabet")}
-          name="fullNameInNative"
-          rules={[
-            {
-              message: t("Full Name in Native Alphabet is required"),
-            },
-            { validator: validateAlphabets },
-          ]}
-        >
-          <Input
-            placeholder={t("(e.g John Doe in Native Alphabet)")}
-            disabled={isDisabled}
-            style={{
-              backgroundColor: isDisabled ? "#d9d9d9" : "white",
-            }}
-          />
-        </Form.Item>
+      <div className="personal-info-form-row">
+        <div className="personal-info-form-row-disabled">
+          <Form.Item
+            label={t("Write Full Name in Native Alphabet")}
+            name="fullNameInNative"
+            rules={[
+              {
+                message: t("Full Name in Native Alphabet is required"),
+              },
+              { validator: validateAlphabets },
+            ]}
+          >
+            <Input
+              placeholder={t("(e.g John Doe in Native Alphabet)")}
+              disabled={isDisabled}
+              style={{
+                backgroundColor: isDisabled ? "#d9d9d9" : "white",
+              }}
+            />
+          </Form.Item>
         </div>
         <div className="personal-info-form-row-disabled">
-        <Button
-          className="personal-info-disable-button"
-          type="primary"
-          onClick={handleDisableClick}
-          style={{
-            backgroundColor: isDisabled ? "#f5222d" : "#1890ff",
-            borderColor: isDisabled ? "#f5222d" : "#1890ff",
-            marginBottom: "30px",
-            marginTop: "30px",
-            height: "40px",
-          }}
-        >
-          {isDisabled ? t("I Have Full Name") : t("I Don't Have Full Name")}
-        </Button>
-      </div>
+          <Button
+            className="personal-info-disable-button"
+            type="primary"
+            onClick={handleDisableClick}
+            style={{
+              backgroundColor: isDisabled ? "#f5222d" : "#1890ff",
+              borderColor: isDisabled ? "#f5222d" : "#1890ff",
+              marginBottom: "30px",
+              marginTop: "30px",
+              height: "40px",
+            }}
+          >
+            {isDisabled ? t("I Have Full Name") : t("I Don't Have Full Name")}
+          </Button>
+        </div>
       </div>
 
-      <div className="personal-info-form-row" >
+      <div className="personal-info-form-row">
         <Form.Item
           label={t("Sex")}
           name="sex"
@@ -129,7 +117,6 @@ const PersonalInfo = ({ form }) => {
               </Option>
             ))}
           </Select>
-          
         </Form.Item>
         <Form.Item
           label={t("Marital Status")}
@@ -149,10 +136,7 @@ const PersonalInfo = ({ form }) => {
         </Form.Item>
       </div>
 
-      <div className="personal-info-form-row" >
-      
-
-      
+      <div className="personal-info-form-row">
         <Form.Item
           label={t("DOB")}
           name="dob"
@@ -161,7 +145,7 @@ const PersonalInfo = ({ form }) => {
           <DatePicker
             // onChange={handleDobChange}
             value={dob ? moment(dob) : null}
-            format="DD-MM-YYYY"
+            format="YYYY-MM-DD"
             disabledDate={(current) =>
               current && current > moment().subtract(0, "years")
             }
@@ -181,41 +165,39 @@ const PersonalInfo = ({ form }) => {
       </div>
 
       <div className="personal-info-form-row">
-      <div className="personal-info-form-row-disabled">
-
-        <Form.Item
-          label={t("State/Province")}
-          name="stateProvince"
-          rules={[{ validator: validateAlphabets }]}
-        >
-          <Input
-            placeholder={t("Enter State/Province")}
-            disabled={isDisabledState}
+        <div className="personal-info-form-row-disabled">
+          <Form.Item
+            label={t("State/Province")}
+            name="stateProvince"
+            rules={[{ validator: validateAlphabets }]}
+          >
+            <Input
+              placeholder={t("Enter State/Province")}
+              disabled={isDisabledState}
+              style={{
+                backgroundColor: isDisabledState ? "#d9d9d9" : "white",
+              }}
+            />
+          </Form.Item>
+        </div>
+        <div className="personal-info-form-row-disabled">
+          <Button
+            className="personal-info-disable-button"
+            type="primary"
+            onClick={handleDisableStateClick}
             style={{
-              backgroundColor: isDisabledState ? "#d9d9d9" : "white",
+              backgroundColor: isDisabledState ? "#f5222d" : "#1890ff",
+              borderColor: isDisabledState ? "#f5222d" : "#1890ff",
+              marginBottom: "30px",
+              marginTop: "30px",
+              height: "40px",
             }}
-          />
-        </Form.Item>
-      </div>
-      <div  className="personal-info-form-row-disabled">
-        <Button
-          className="personal-info-disable-button"
-          type="primary"
-          onClick={handleDisableStateClick}
-         
-          style={{
-            backgroundColor: isDisabledState ? "#f5222d" : "#1890ff",
-            borderColor: isDisabledState ? "#f5222d" : "#1890ff",
-            marginBottom: "30px",
-            marginTop: "30px",
-            height: "40px",
-          }}
-        >
-          {isDisabledState
-            ? t(" I Know State/Province")
-            : t(" I Don't Know State/Province")}
-        </Button>
-      </div>
+          >
+            {isDisabledState
+              ? t(" I Know State/Province")
+              : t(" I Don't Know State/Province")}
+          </Button>
+        </div>
       </div>
 
       <PersonalInfo2 form={form} />
@@ -224,4 +206,3 @@ const PersonalInfo = ({ form }) => {
 };
 
 export default PersonalInfo;
-

@@ -3,11 +3,11 @@ import { Form, Radio } from "antd";
 import { useTranslation } from "react-i18next";
 // import "./Family.scss";
 
-const Stepper11 = ({ setRadioStateUsWorkSerurity, radioStateUsWorkSecurity  }) => {
+const Stepper11 = ({ setRadioStateUsWorkSecurity, radioStateUsWorkSecurity  }) => {
   const { t } = useTranslation();
 
   const handleRadioChange = (field, e) => {
-    setRadioStateUsWorkSerurity((prevState) => ({
+    setRadioStateUsWorkSecurity((prevState) => ({
       ...prevState,
       [field]: e.target.value,
     }));

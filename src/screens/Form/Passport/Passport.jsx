@@ -68,7 +68,7 @@ const PassportInformationForm = ({ form }) => {
             className='travel-input'
             rules={[{ required: true, message: 'Please select a type' }]}
           >
-            <Select placeholder="-SELECT ONE-" style={{ width: '100%' }}>
+            <Select placeholder="-SELECT ONE-" style={{ width: '100%', height:"40px" }}>
               <Option value="passport">Passport</Option>
               <Option value="travelDocument">Travel Document</Option>
             </Select>
@@ -79,7 +79,7 @@ const PassportInformationForm = ({ form }) => {
             label="Passport/Travel Document Number"
             name="passportNumber"
             // className='travel-input'
-            rules={[{ validator: validateNumbers, required: true, message: 'Please enter a valid number' }]}
+            rules={[{ validator: validateNumbers,  message: 'Please enter a valid number' }]}
           >
             <div style={{ display: 'flex', alignItems: 'center' }}>
               <Input
@@ -112,7 +112,7 @@ const PassportInformationForm = ({ form }) => {
             style={fullWidthStyle}
             rules={[{ required: true, message: 'Please select a country' }]}
           >
-            <Select placeholder="-SELECT ONE-" style={{ width: '100%' }}>
+            <Select placeholder="-SELECT ONE-" style={{ width: '100%', height:"40px" }}>
               <Option value="PAKISTAN">Pakistan</Option>
               <Option value="OTHER">Other</Option>
             </Select>
@@ -133,7 +133,7 @@ const PassportInformationForm = ({ form }) => {
             label="Expiration Date"
             name="expirationDate"
             style={fullWidthStyle}
-            rules={[{ required: true, message: 'Please select a date' }]}
+            rules={[{  message: 'Please select a date' }]}
           >
             <div style={{ display: 'flex', alignItems: 'center' }}>
               <DatePicker
@@ -200,7 +200,7 @@ const PassportInformationForm = ({ form }) => {
             label="State/Province"
             name="homeState"
             className='travel-input'
-            rules={[{ validator: validateAlphabets, required: true, message: 'Please enter a valid state/province' }]}
+            rules={[{ validator: validateAlphabets, message: 'Please enter a valid state/province' }]}
           >
             <div style={{ display: 'flex', alignItems: 'center' }}>
               <Input
@@ -252,7 +252,7 @@ const PassportInformationForm = ({ form }) => {
               placeholder="-SELECT ONE-"
               // value={inputData.home_country}
               disabled={disabledInputs.home_country}
-              style={{ width: '100%' }}
+              style={{ width: '100%', height:"40px" }}
             >
               <Option value="usa">USA</Option>
               <Option value="canada">Canada</Option>
@@ -385,7 +385,7 @@ const PassportInformationForm = ({ form }) => {
             label="Secondary Phone Number"
             name="secondaryPhone"
             className='travel-input'
-            rules={[{ validator: validateNumbers, required: true, message: 'Please enter a valid phone number' }]}
+            rules={[{ validator: validateNumbers,  message: 'Please enter a valid phone number' }]}
           >
             <div style={{ display: 'flex', alignItems: 'center' }}>
               <Input
@@ -416,7 +416,7 @@ const PassportInformationForm = ({ form }) => {
             label="Work Phone Number"
             name="workPhone"
              className='travel-input'
-            rules={[{ validator: validateNumbers, required: true, message: 'Please enter a valid phone number' }]}
+            rules={[{ validator: validateNumbers,  message: 'Please enter a valid phone number' }]}
           >
             <div style={{ display: 'flex', alignItems: 'center' }}>
               <Input

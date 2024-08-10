@@ -212,14 +212,7 @@ const SecurityAndBackground = ({ radioStateUsContact }) => {
                   label={t("Monthly Income (if employed)")}
                   name="monthlyIncomeInLocalCurrency"
                   className='travel-input'
-                  rules={[
-                    {
-                      required: true,
-                      message: t(
-                        "Monthly Income In Local Currency (if employed) is required"
-                      ),
-                    },
-                  ]}
+                 
                 >
                   <Input
                     disabled={isDisabledIncome}
@@ -374,12 +367,7 @@ const SecurityAndBackground = ({ radioStateUsContact }) => {
                   label={t("Zip Code")}
                   name={`zipOccupation${input.id}`}
                   className='travel-input'
-                  rules={[
-                    {
-                      required: true,
-                      message: t("Zip Code is required"),
-                    },
-                  ]}
+                 
                 >
                   <Input placeholder={t("Zip Code")} 
                   disabled={isDisabledZipCodePrevious}
@@ -415,12 +403,7 @@ const SecurityAndBackground = ({ radioStateUsContact }) => {
                   label={t("State/province")}
                   name="statePreviously"
                   className='travel-input'
-                  rules={[
-                    {
-                      required: true,
-                      message: t("State/Province is required"),
-                    },
-                  ]}
+
                 >
                   <Input placeholder={t("Enter State/Province")}
                   disabled={isDisabledZipCodePrevious}
@@ -647,12 +630,7 @@ const SecurityAndBackground = ({ radioStateUsContact }) => {
                   label={t("Zip Code")}
                   name={`zipInstitute${input.id}`}
                   className='travel-input'
-                  rules={[
-                    {
-                      required: true,
-                      message: t("Zip Code is required"),
-                    },
-                  ]}
+                 
                 >
                   <Input placeholder={t("Zip Code")} 
                   disabled={isDisabledZipCodeInstitute}
@@ -679,12 +657,7 @@ const SecurityAndBackground = ({ radioStateUsContact }) => {
                   label={t("State/province")}
                   name="statePreviouslyInstitute"
                   className='travel-input'
-                  rules={[
-                    {
-                      required: true,
-                      message: t("State/Province is required"),
-                    },
-                  ]}
+
                 >
                   <Input placeholder={t("Enter State/Province")}
                   disabled={isDisabledZipCodeInstitute}

@@ -86,13 +86,6 @@ const USContact = ({ form }) => {
             label={t("Organization Name")}
             name="organizationName"
              className='travel-input'
-            rules={[
-              {
-                required: !isDisabled,
-                message: t("Organization Name is required"),
-              },
-              { validator: validateAlphabets }
-            ]}
           >
             <Input
               placeholder={t("(e.g Reliance Industries)")}
@@ -157,7 +150,6 @@ const USContact = ({ form }) => {
         >
           <Input
             placeholder={t("Enter US street address (Line 1)")}
-            disabled={isDisabled}
             style={{
               backgroundColor: isDisabled ? "#d9d9d9" : "white",
             }}
@@ -202,12 +194,6 @@ const USContact = ({ form }) => {
           <Form.Item
             label={t("State/Province of contact Person")}
             name="stateProvince"
-            rules={[
-              {
-                required: true,
-                message: t("State/Province of contact Person is required"),
-              },
-            ]}
           >
             <Select
               placeholder={t("Select State/Province Contact Person")}
@@ -277,10 +263,6 @@ const USContact = ({ form }) => {
             name="emailAddressContact"
             className='travel-input'
             rules={[
-              {
-                required: !isDisabledStateEmail,
-                message: t("Email Address is required"),
-              },
               { validator: validateEmail }
             ]}
           >

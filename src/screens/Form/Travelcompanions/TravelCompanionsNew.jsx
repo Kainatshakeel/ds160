@@ -127,7 +127,7 @@ const TravelCompanionsNew = ({ radioStateTravel }) => {
                 },
               ]}
             >
-              <Select placeholder={t("-SELECT ONE-")}>
+              <Select placeholder={t("-SELECT ONE-")} style={{height:"40px"}}>
                 {countries.map((country) => (
                   <Option key={country.value} value={country.value}>
                     {country.label}
@@ -303,7 +303,7 @@ const TravelCompanionsNew = ({ radioStateTravel }) => {
                     },
                   ]}
                 >
-                  <Select placeholder={t('-SELECT ONE-')}>
+                  <Select placeholder={t('-SELECT ONE-')} style={{height:"40px"}}>
                     {usStates.map((state) => (
                       <Option key={state.value} value={state.value}>
                         {t(state.label)}
@@ -400,7 +400,7 @@ const TravelCompanionsNew = ({ radioStateTravel }) => {
                 className='travel-input'
                 rules={[{ required: true, message: t("Length of Stay is required") }]}
               >
-                <Select placeholder={t("-SELECT ONE-")}>
+                <Select placeholder={t("-SELECT ONE-")} style={{height:"40px"}}>
                   {stayOfLength.map((option) => (
                     <Option key={option.value} value={option.value}>
                       {t(option.label)}

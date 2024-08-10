@@ -10,6 +10,43 @@ $btn-color: #fff;
 $btn-hover-color: #fff;
 $box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
 
+
+
+
+.address-info-form-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 22px ;
+  width: 100%;
+  @media only screen and (max-width: 768px) {
+    gap: 15px !important;
+  }
+  .address-info-form-row-disabled {
+    width: 48.5% !important;
+
+    @media only screen and (max-width: 768px) {
+      width: 100% !important ;
+      margin-bottom: -15px !important;
+      margin-top: 15px ;
+    }
+  }
+}
+.address-info-disable-button {
+  width: 100%;
+  margin-top: 30px;
+  height: 40px;
+  background-color: $btn-bg;
+  color: $btn-color;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: bold;
+  transition: background-color 0.3s, color 0.3s;
+  @media only screen and (max-width: 768px) {
+    margin-top: 0px !important;
+  }
+}
+
 .travel-form-row{
   display: flex;
   flex-wrap: wrap;

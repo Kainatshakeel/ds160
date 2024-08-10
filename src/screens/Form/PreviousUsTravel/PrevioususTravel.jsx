@@ -36,7 +36,7 @@ const PreviousUSTravel = ({ setRadioState, radioState }) => {
           </Form.Item>
         </div>
       </div>
-
+{/* 2 */}
       <div className="qna-section">
         <div className="question">
           <span style={{ color: "red" }}>*</span>
@@ -58,7 +58,7 @@ const PreviousUSTravel = ({ setRadioState, radioState }) => {
           </Form.Item>
         </div>
       </div>
-
+{/* 3 */}
       <div className="qna-section">
         <div className="question">
           <span style={{ color: "red" }}>*</span>
@@ -80,7 +80,7 @@ const PreviousUSTravel = ({ setRadioState, radioState }) => {
           </Form.Item>
         </div>
       </div>
-
+{/* 4th */}
       <div className="qna-section">
         <div className="question">
           <span style={{ color: "red" }}>*</span>
@@ -102,7 +102,7 @@ const PreviousUSTravel = ({ setRadioState, radioState }) => {
           </Form.Item>
         </div>
       </div>
-
+{/* 5th */}
       <div className="qna-section">
         <div className="question">
           <span style={{ color: "red" }}>*</span>
@@ -124,7 +124,7 @@ const PreviousUSTravel = ({ setRadioState, radioState }) => {
           </Form.Item>
         </div>
       </div>
-
+{/* 6th */}
       <div className="qna-section">
         <div className="question">
           <span style={{ color: "red" }}>*</span>
@@ -146,7 +146,7 @@ const PreviousUSTravel = ({ setRadioState, radioState }) => {
           </Form.Item>
         </div>
       </div>
-
+{/* 7th */}
       <div className="qna-section">
         <div className="question">
           <span style={{ color: "red" }}>*</span>
@@ -168,7 +168,7 @@ const PreviousUSTravel = ({ setRadioState, radioState }) => {
           </Form.Item>
         </div>
       </div>
-
+{/* 8th */}
       <div className="qna-section">
         <div className="question">
           <span style={{ color: "red" }}>*</span>
@@ -190,7 +190,7 @@ const PreviousUSTravel = ({ setRadioState, radioState }) => {
           </Form.Item>
         </div>
       </div>
-
+{/* 9th */}
       <div className="qna-section">
         <div className="question">
           <span style={{ color: "red" }}>*</span>
@@ -212,7 +212,7 @@ const PreviousUSTravel = ({ setRadioState, radioState }) => {
           </Form.Item>
         </div>
       </div>
-
+{/* 10 */}
       <div className="qna-section">
         <div className="question">
           <span style={{ color: "red" }}>*</span>

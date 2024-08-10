@@ -18,6 +18,8 @@ import TravelNew from "./Travel/TravelNew";
 import TravelCompanionsNew from "./Travelcompanions/TravelCompanionsNew";
 import Stepper11 from "./Stepper11/Stepper11";
 import Stepper12 from "./Stepper12/Stepper12";
+import Addresses from "./AddressAndPhone/Addresses";
+import Previous from "./PreviousUsTravel/Previous";
 
 const { Step } = Steps;
 
@@ -27,6 +29,7 @@ const Stepper = () => {
   const dispatch = useDispatch();
   const formData = useSelector((state) => state.form.formData);
   const { t } = useTranslation();
+  const [radioStatePrevious, setRadioStatePrevious] = useState({});
   const [radioState, setRadioState] = useState({});
   const [radioStateTravel, setRadioStateTravel] = useState({});
   const [radioStateUsContact, setRadioStateUsContact] = useState({});
@@ -38,51 +41,59 @@ const Stepper = () => {
 
   const steps = [
     {
-      title: t("Step 1"),
+      title: t("Step "),
       content: <PersonalInfo form={form} />,
     },
     {
-      title: t("Step 2"),
+      title: t("Step "),
       content: <TravelNew form={form} radioStateTravel={radioStateTravel} setRadioStateTravel={setRadioStateTravel} />,
     },
     {
-      title: t("Step 3"),
+      title: t("Step "),
       content: <TravelCompanionsNew form={form} radioStateTravel={radioStateTravel} />,
     },
+    // {
+    //   title: t("Step "),
+    //   content: <PreviousUSTravel form={form} radioState={radioState} setRadioState={setRadioState} />,
+    // },
+    // {
+    //   title: t("Step "),
+    //   content: <AddressAndPhone form={form} radioState={radioState} />,
+    // },
     {
-      title: t("Step 4"),
-      content: <PreviousUSTravel form={form} radioState={radioState} setRadioState={setRadioState} />,
+      title: t("Step "),
+      content: <Previous form={form} radioStatePrevious={radioStatePrevious} setRadioStatePrevious={setRadioStatePrevious} />,
+    },
+     {
+      title: t("Step "),
+      content: <Addresses form={form} radioStatePrevious={radioStatePrevious}  />,
     },
     {
-      title: t("Step 5"),
-      content: <AddressAndPhone form={form} radioState={radioState} />,
-    },
-    {
-      title: t("Step 6"),
+      title: t("Step "),
       content: <Passport form={form}  />,
     },
     {
-      title: t("Step 7"),
+      title: t("Step "),
       content: <USContact form={form} />,
     },
     {
-      title: t("Step 8"),
+      title: t("Step"),
       content: <Family form={form} radioStateUsContact={radioStateUsContact} setRadioStateUsContact={setRadioStateUsContact} />,
     },
     {
-      title: t("Step 9"),
+      title: t("Step "),
       content: <WorkEducationTraining form={form} radioStateUsContact={radioStateUsContact} />,
     },
     {
-      title: t("Step 10"),
+      title: t("Step "),
       content: <SecurityAndBackground form={form} radioStateUsContact={radioStateUsContact} />,
     },
     {
-      title: t("Step 11"),
+      title: t("Step "),
       content: <Stepper11 form={form} radioStateUsWorkSecurity={radioStateUsWorkSecurity} setRadioStateUsWorkSecurity={setRadioStateUsWorkSecurity} />,
     },
     {
-      title: t("Step 12"),
+      title: t("Step "),
       content: <Stepper12 form={form} radioStateUsWorkSecurity={radioStateUsWorkSecurity} />,
     },
   ];

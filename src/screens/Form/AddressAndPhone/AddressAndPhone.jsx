@@ -80,7 +80,7 @@ const AddressAndPhone = ({ radioState, setRadioState }) => {
                 className='travel-input'
                 rules={[{ required: true, message: "Length of Stay is required" }]}
               >
-                <Select placeholder="-SELECT ONE-">
+                <Select placeholder="-SELECT ONE-" style={{height:"40px"}}>
                   <Option value="less_than_a_month">Less than a month</Option>
                   <Option value="1-3_months">1-3 months</Option>
                   <Option value="3-6_months">3-6 months</Option>
@@ -130,7 +130,7 @@ const AddressAndPhone = ({ radioState, setRadioState }) => {
                      className='travel-input'
                 rules={[{ required: true, message: "State of Driver's License is required" }]}
               >
-                <Select placeholder="-SELECT ONE-">
+                <Select placeholder="-SELECT ONE-" style={{height:"40px"}}>
                   <Option value="california">California</Option>
                   <Option value="texas">Texas</Option>
                 </Select>
@@ -187,7 +187,7 @@ const AddressAndPhone = ({ radioState, setRadioState }) => {
           </Form>
         </div>
       )}
-
+{/* 4 */}
       {radioState.lostVisa === "yes" && (
         <div>
           <Form layout="vertical">
@@ -212,7 +212,7 @@ const AddressAndPhone = ({ radioState, setRadioState }) => {
           </Form>
         </div>
       )}
-
+{/* 5 */}
       {radioState.revokedVisa === "yes" && (
         <div>
           <Form layout="vertical">
@@ -237,9 +237,9 @@ const AddressAndPhone = ({ radioState, setRadioState }) => {
           </Form>
         </div>
       )}
-
+{/* 6th */}
       {radioState.refusedVisa === "yes" && (
-        <div>
+        {/* <div>
           <Form layout="vertical">
           <div className='travel-info-form-row' >
               <Form.Item 
@@ -260,9 +260,9 @@ const AddressAndPhone = ({ radioState, setRadioState }) => {
               </Form.Item>
             </div>
           </Form>
-        </div>
+        </div> */}
       )}
-
+{/* 7th */}
       {radioState.permanentResident === "yes" && (
         <div>
           <Form layout="vertical">
@@ -287,7 +287,7 @@ const AddressAndPhone = ({ radioState, setRadioState }) => {
           </Form>
         </div>
       )}
-
+{/* 8 */}
       {radioState.immigrantPetition === "yes" && (
         <div>
           <Form layout="vertical">
@@ -312,7 +312,7 @@ const AddressAndPhone = ({ radioState, setRadioState }) => {
           </Form>
         </div>
       )}
-
+{/* 9 */}
       {radioState.mailingAddressSame === "yes" && (
         <div>
           <Form layout="vertical">
@@ -387,7 +387,7 @@ const AddressAndPhone = ({ radioState, setRadioState }) => {
           </Form>
         </div>
       )}
-
+{/* 9 no wala */}
       {radioState.mailingAddressSame === "no" && (
         <div>
           <Form layout="vertical">
@@ -489,7 +489,7 @@ const AddressAndPhone = ({ radioState, setRadioState }) => {
           </Form>
         </div>
       )}
-
+{/* 10 */}
       {radioState.otherPhoneNumbers === "yes" && (
         <div>
           <Form layout="vertical">

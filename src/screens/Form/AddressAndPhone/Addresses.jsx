@@ -39,7 +39,7 @@ const Addresses = ({ radioStatePrevious }) => {
     const [isDisabledVisa, setIsDisabledVisa] = useState(formData.isDisabledVisa || false);
     const [isDisabledZipCode, setIsDisabledZipCode] = useState(formData.isDisabledZipCode || false);
     const [isDisabledMailingState, setIsDisabledMailingState] = useState(formData.isDisabledMailingState || false);
-    const [phoneNumbers, setPhoneNumbers] = useState(formData.phoneNumbers || "");
+    const [phoneNumbers, setPhoneNumbers] = useState(formData.phoneNumbers || [""]);
   
     const handleDisableClickDriverLicense = () => {
       const newState = !isDisabledDriverLicense;
@@ -66,29 +66,23 @@ const Addresses = ({ radioStatePrevious }) => {
     };
   
    
-  const addPhoneNumber = () => {
-    const newPhoneNumbers = [...phoneNumbers, ""];
-    setPhoneNumbers(newPhoneNumbers);
-    dispatch(saveFormData({ ...formData, phoneNumbers: newPhoneNumbers }));
-  };
+    const handlePhoneNumberChange = (index, value) => {
+        const newPhoneNumbers = [...phoneNumbers];
+        newPhoneNumbers[index] = value;
+        setPhoneNumbers(newPhoneNumbers);
+        dispatch(saveFormData({ ...formData, phoneNumbers: newPhoneNumbers }));
+      };
+    
+      const addPhoneNumber = () => {
+        setPhoneNumbers([...phoneNumbers, ""]);
+      };
+    
+      const removePhoneNumber = (index) => {
+        const newPhoneNumbers = phoneNumbers.filter((_, i) => i !== index);
+        setPhoneNumbers(newPhoneNumbers);
+        dispatch(saveFormData({ ...formData, phoneNumbers: newPhoneNumbers }));
+      };
 
-  const removePhoneNumber = (index) => {
-    const newPhoneNumbers = phoneNumbers.filter((_, i) => i !== index);
-    setPhoneNumbers(newPhoneNumbers);
-    dispatch(saveFormData({ ...formData, phoneNumbers: newPhoneNumbers }));
-  };
-
-  const handlePhoneNumberChange = (index, value) => {
-    const newPhoneNumbers = [...phoneNumbers];
-    newPhoneNumbers[index] = value;
-    setPhoneNumbers(newPhoneNumbers);
-    dispatch(saveFormData({ ...formData, phoneNumbers: newPhoneNumbers }));
-  };
-
-  // Make sure the formData is updated whenever the phoneNumbers state changes
-  useEffect(() => {
-    dispatch(saveFormData({ ...formData, phoneNumbers }));
-  }, [phoneNumbers, dispatch]);
 
   return (
     <>
@@ -508,7 +502,7 @@ const Addresses = ({ radioStatePrevious }) => {
       {radioStatePrevious.otherPhoneNumbersFiveYears === "yes" &&
         telecodeInputs.map(() => (
           <div className="travel-info-form-row">
-          {phoneNumbers.map((phoneNumber, index) => (
+          {phoneNumbers?.map((phoneNumber, index) => (
               <div key={index} className="travel-info-form-row">
                 <Form.Item
                   name={`additionalPhoneNumber${index}`}

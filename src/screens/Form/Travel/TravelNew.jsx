@@ -161,7 +161,6 @@ const TravelNew = ({ setRadioStateTravel, radioStateTravel }) => {
         <div className="answer">
           <Form.Item
             name="refused_visa"
-            rules={[{ required: true, message: "Please select an option" }]}
           >
             <Radio.Group
               buttonStyle="solid"

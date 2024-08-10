@@ -256,7 +256,7 @@ const Stepper11 = ({ setRadioStateUsWorkSecurity, radioStateUsWorkSecurity  }) =
         </div>
         <div className="answer">
           <Form.Item
-            name="belongedOrganization"
+            name="belongedOrganizationEngagement"
             rules={[{ required: true, message: "Please select an option" }]}
           >
             <Radio.Group
@@ -279,7 +279,7 @@ const Stepper11 = ({ setRadioStateUsWorkSecurity, radioStateUsWorkSecurity  }) =
         </div>
         <div className="answer">
           <Form.Item
-            name="specializedSkills"
+            name="specializedSkillsEngage"
             rules={[{ required: true, message: "Please select an option" }]}
           >
             <Radio.Group
@@ -302,7 +302,7 @@ const Stepper11 = ({ setRadioStateUsWorkSecurity, radioStateUsWorkSecurity  }) =
         </div>
         <div className="answer">
           <Form.Item
-            name="militaryService"
+            name="militaryServiceEver"
             rules={[{ required: true, message: "Please select an option" }]}
           >
             <Radio.Group
@@ -325,7 +325,7 @@ const Stepper11 = ({ setRadioStateUsWorkSecurity, radioStateUsWorkSecurity  }) =
         </div>
         <div className="answer">
           <Form.Item
-            name="armedConflict"
+            name="armedConflictMember"
             rules={[{ required: true, message: "Please select an option" }]}
           >
             <Radio.Group

@@ -3,6 +3,8 @@ import { Button, Form, Input, Select } from "antd";
 import { useTranslation } from "react-i18next";
 import "../Stepper.scss";
 import { relationshipToYou, usStates } from "../../../assets/StaticData";
+import { useDispatch, useSelector } from "react-redux";
+import { saveFormData } from "../../../redux/formSlice/FormSlice";
 
 const { Option } = Select;
 
@@ -32,20 +34,25 @@ const validateEmail = (_, value) => {
 
 const USContact = ({ form }) => {
   const { t } = useTranslation();
-  const [isDisabled, setIsDisabled] = useState(false);
-  const [isDisabledState, setIsDisabledState] = useState(false);
-  const [isDisabledStateEmail, setIsDisabledStateEmail] = useState(false);
+  const dispatch = useDispatch();
+  const formData = useSelector((state) => state.form.formData);
+  const [isDisabled, setIsDisabled] = useState(formData.isDisabled || false);
+  const [isDisabledState, setIsDisabledState] = useState(formData.isDisabledState || false);
+  const [isDisabledStateEmail, setIsDisabledStateEmail] = useState(formData.isDisabledStateEmail || false);
 
   const handleDisableClick = () => {
     setIsDisabled(!isDisabled);
+    dispatch(saveFormData({ ...formData, isDisabled: !isDisabled }));
   };
 
   const handleDisableStateClick = () => {
     setIsDisabledState(!isDisabledState);
+    dispatch(saveFormData({ ...formData, isDisabledState: !isDisabledState }));
   };
 
   const handleDisableStateEmailClick = () => {
     setIsDisabledStateEmail(!isDisabledStateEmail);
+    dispatch(saveFormData({ ...formData, isDisabledStateEmail: !isDisabledStateEmail }));
   };
 
   return (
@@ -150,9 +157,6 @@ const USContact = ({ form }) => {
         >
           <Input
             placeholder={t("Enter US street address (Line 1)")}
-            style={{
-              backgroundColor: isDisabled ? "#d9d9d9" : "white",
-            }}
           />
         </Form.Item>
       </div>

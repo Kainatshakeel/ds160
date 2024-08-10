@@ -8,6 +8,8 @@ import {
   usStates,
 } from "../../../assets/StaticData";
 import "./TravelCompanionsnew.scss";
+import { useDispatch, useSelector } from 'react-redux';
+import { saveFormData } from '../../../redux/formSlice/FormSlice';
 
 const { Option } = Select;
 
@@ -29,11 +31,28 @@ const validateNumbers = (_, value) => {
 
 const TravelCompanionsNew = ({ radioStateTravel }) => {
   const { t } = useTranslation();
+  const dispatch = useDispatch();
+  const formData = useSelector((state) => state.form.formData);
   const [telecodeInputs, setTelecodeInputs] = useState([{ id: 1 }]);
   const [additionalInputsInfo2, setAdditionalInputsInfo2] = useState([{ id: 1 }]);
   const [locations, setLocations] = useState([{ id: 1 }]);
-  const [ssnDisabled, setSsnDisabled] = useState(false);
-  const [tinDisabled, setTinDisabled] = useState(false);
+  const [ssnDisabled, setSsnDisabled] = useState(formData.ssnDisabled || false);
+  const [tinDisabled, setTinDisabled] = useState(formData.tinDisabled ||false);
+
+
+  const toggleSsnDisabled = () => {
+    const newSsnDisabled = !ssnDisabled;
+    setSsnDisabled(newSsnDisabled);
+    console.log("Dispatching ssnDisabled:", newSsnDisabled);
+    dispatch(saveFormData({ ...formData, ssnDisabled: newSsnDisabled }));
+  };
+
+  const toggleTinDisabled = () => {
+    const newTinDisabled = !tinDisabled;
+    setTinDisabled(newTinDisabled);
+    console.log("Dispatching tinDisabled:", newTinDisabled);
+    dispatch(saveFormData({ ...formData, tinDisabled: newTinDisabled }));
+  };
 
   const addTelecodeInput = () => {
     setTelecodeInputs([...telecodeInputs, { id: Date.now() }]);
@@ -529,22 +548,30 @@ const TravelCompanionsNew = ({ radioStateTravel }) => {
         {/* Conditional Inputs based on new question */}
         {radioStateTravel.validSSNandTIN === "yes" && (
           <div className="additional-input-row">
-            {/* <div className="form-row" style={{ display: "flex", gap: "20px", alignItems: "center", marginTop: "60px" }}> */}
             <div className='travel-info-form-row' >
               <Form.Item
                 label="U.S. Social Security Number"
                 name="usSSN"
                 rules={[
-                  {
-                    required: true,
-                    message: "U.S. Social Security Number is required",
-                  },
                   { validator: validateNumbers },
                 ]}
               >
-                <Input placeholder="Enter U.S. Social Security Number" disabled={ssnDisabled} />
+                <Input placeholder="Enter U.S. Social Security Number" disabled={ssnDisabled} 
+ style={{
+                backgroundColor: ssnDisabled ? "#d9d9d9" : "white",
+              }}
+
+                />
               </Form.Item>
-              <Button className='travel-info-form-row-disabled' type="primary"style={{height:"40px"}} onClick={() => setSsnDisabled(!ssnDisabled)}>
+              <Button className='travel-info-form-row-disabled' type="primary"
+                style={{
+              backgroundColor: ssnDisabled ? "#f5222d" : "#1890ff",
+              borderColor: ssnDisabled ? "#f5222d" : "#1890ff",
+              marginBottom: "30px",
+              marginTop: "30px",
+              height: "40px",
+            }}
+            onClick={toggleSsnDisabled}>
                 {ssnDisabled ? "Enable" : "Disable"}
               </Button>
               </div>
@@ -553,16 +580,24 @@ const TravelCompanionsNew = ({ radioStateTravel }) => {
                 label="U.S. Taxpayer ID Number"
                 name="usTIN"
                 rules={[
-                  {
-                    required: true,
-                    message: "U.S. Taxpayer ID Number is required",
-                  },
+                  
                   { validator: validateNumbers },
                 ]}
               >
-                <Input placeholder="Enter U.S. Taxpayer ID Number" disabled={tinDisabled} />
+                <Input placeholder="Enter U.S. Taxpayer ID Number" disabled={tinDisabled}
+                 style={{
+                backgroundColor: tinDisabled ? "#d9d9d9" : "white",
+              }}
+                 />
               </Form.Item>
-              <Button type="primary" className='travel-info-form-row-disabled' style={{height:"40px"}}onClick={() => setTinDisabled(!tinDisabled)}>
+              <Button type="primary" className='travel-info-form-row-disabled'   style={{
+              backgroundColor: tinDisabled ? "#f5222d" : "#1890ff",
+              borderColor: tinDisabled ? "#f5222d" : "#1890ff",
+              marginBottom: "30px",
+              marginTop: "30px",
+              height: "40px",
+            }}
+            onClick={toggleTinDisabled}>
                 {tinDisabled ? "Enable" : "Disable"}
               </Button>
             </div>

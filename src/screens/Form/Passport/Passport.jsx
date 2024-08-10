@@ -1,6 +1,10 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Form, Input, Select, Button, DatePicker } from 'antd';
 import "./passport.scss"
+import { useDispatch, useSelector } from 'react-redux';
+import { saveFormData } from '../../../redux/formSlice/FormSlice';
+import { countries, stayOfLength, usStates } from "../../../assets/StaticData";
+import { t } from 'i18next';
 
 const { Option } = Select;
 
@@ -21,14 +25,23 @@ const validateNumbers = (_, value) => {
 };
 
 const PassportInformationForm = ({ form }) => {
-  // const [form] = Form.useForm();
-  const [disabledInputs, setDisabledInputs] = useState({});
+  const dispatch = useDispatch();
+  const formData = useSelector((state) => state.form.formData);
+
+  // Initialize disabled states from Redux
+  const [disabledInputs, setDisabledInputs] = useState(formData.disabledInputs || {});
+
+  useEffect(() => {
+    setDisabledInputs(formData.disabledInputs || {});
+  }, [formData.disabledInputs]);
 
   const toggleDisabled = (fieldName) => {
-    setDisabledInputs({
+    const updatedDisabledInputs = {
       ...disabledInputs,
       [fieldName]: !disabledInputs[fieldName],
-    });
+    };
+    setDisabledInputs(updatedDisabledInputs);
+    dispatch(saveFormData({ ...formData, disabledInputs: updatedDisabledInputs }));
   };
 
   const disabledButtonStyle = {
@@ -112,9 +125,15 @@ const PassportInformationForm = ({ form }) => {
             style={fullWidthStyle}
             rules={[{ required: true, message: 'Please select a country' }]}
           >
-            <Select placeholder="-SELECT ONE-" style={{ width: '100%', height:"40px" }}>
-              <Option value="PAKISTAN">Pakistan</Option>
-              <Option value="OTHER">Other</Option>
+           <Select
+              placeholder={t("Country/Authority that Issued Passport/Travel Document")}
+              style={{ height: "40px" }}
+            >
+              {countries.map((country) => (
+                <Option key={country.value} value={country.value}>
+                  {country.label}
+                </Option>
+              ))}
             </Select>
           </Form.Item>
         </div>
@@ -164,7 +183,7 @@ const PassportInformationForm = ({ form }) => {
             label="Street Address (Line 1)"
             name="homeStreet1"
             className='travel-input'
-            rules={[{ validator: validateAlphabets, required: true, message: 'Please enter a valid address' }]}
+            rules={[{  required: true, message: 'Please enter a valid address' }]}
           >
             <Input 
             // value={formData?.home_street1} 
@@ -176,7 +195,6 @@ const PassportInformationForm = ({ form }) => {
             label="Street Address (Line 2) *Optional"
             name="homeStreet2"
             className='travel-input'
-            rules={[{ validator: validateAlphabets }]}
           >
             <Input 
             // value={inputData.home_street2}
@@ -185,15 +203,29 @@ const PassportInformationForm = ({ form }) => {
         </div>
 
         <div className='travel-info-form-row' >
-          <Form.Item
+        {/* <Form.Item
+  label="City"
+  name="homeCity"
+  className='travel-input'
+  rules={[{ required: true, validator: validateAlphabets, message: 'Please enter a valid city' }]}>
+  <Input
+    placeholder='city'
+    style={{
+      backgroundColor: disabledInputs.home_city ? '#e6e6e6' : 'white',
+    }}
+    disabled={disabledInputs.home_city}
+  />
+</Form.Item> */}
+   <Form.Item
             label="City"
-            name="homeCity"
+            name="homeStreetCity"
             className='travel-input'
-            rules={[{ validator: validateAlphabets, required: true, message: 'Please enter a valid city' }]}
+            rules={[{  required: true, message: 'Please enter a valid City' }]}
           >
-            <Input
-            //  value={inputData.home_city} 
-            disabled={disabledInputs.home_city} />
+            <Input 
+            // value={formData?.home_street1} 
+            placeholder='City '
+             />
           </Form.Item>
       
           <Form.Item
@@ -204,11 +236,9 @@ const PassportInformationForm = ({ form }) => {
           >
             <div style={{ display: 'flex', alignItems: 'center' }}>
               <Input
-                // value={inputData.home_state}
                 style={{
                   flex: 1,
-                  backgroundColor: disabledInputs.home_state ? '#e6e6e6' : 'white',
-                 
+                  backgroundColor: disabledInputs.home_state ? '#e6e6e6' : 'white',                
                 }}
                 disabled={disabledInputs.home_state}
               />
@@ -227,20 +257,20 @@ const PassportInformationForm = ({ form }) => {
         </div>
 
         <div className='travel-info-form-row' >
-          <Form.Item
+      
+
+<Form.Item
             label="Postal Zone/ZIP Code"
-            name="homePostal"
+            name="homeStreetPostalCode"
             className='travel-input'
-            rules={[{ validator: validateNumbers, required: true, message: 'Please enter a valid postal code' }]}
+            rules={[{  required: true, message: 'Please enter a valid Postal Zone/ZIP Code' }]}
           >
-            <Input
-              // value={inputData.home_postal}
-              style={{
-                backgroundColor: disabledInputs.home_postal ? '#e6e6e6' : 'white',
-              }}
-              disabled={disabledInputs.home_postal}
-            />
+            <Input 
+            placeholder='Postal Zone/ZIP Code '
+             />
           </Form.Item>
+
+
        
           <Form.Item
             label="Country/Region"
@@ -248,14 +278,15 @@ const PassportInformationForm = ({ form }) => {
              className='travel-input'
             rules={[{ required: true, message: 'Please select a country' }]}
           >
-            <Select
-              placeholder="-SELECT ONE-"
-              // value={inputData.home_country}
-              disabled={disabledInputs.home_country}
-              style={{ width: '100%', height:"40px" }}
+           <Select
+              placeholder={t("Select Country/Region of Origin (Nationality)")}
+              style={{ height: "40px" }}
             >
-              <Option value="usa">USA</Option>
-              <Option value="canada">Canada</Option>
+              {countries.map((country) => (
+                <Option key={country.value} value={country.value}>
+                  {country.label}
+                </Option>
+              ))}
             </Select>
           </Form.Item>
         </div>
@@ -369,16 +400,16 @@ const PassportInformationForm = ({ form }) => {
         )} */}
 
         <div className='travel-info-form-row' >
-          <Form.Item
-            label="Primary Phone Number"
-            name="primaryPhone"
-             className='travel-input'
-            rules={[{ validator: validateNumbers, required: true, message: 'Please enter a valid phone number' }]}
+      
+<Form.Item
+             label="Primary Phone Number"
+            name="primaryPhoneNumber"
+            className='travel-input'
+            rules={[{  required: true, message: 'Please enter a valid Primary Phone Number' }]}
           >
             <Input 
-            // value={inputData.primary_phone} 
-            
-            disabled={disabledInputs.primary_phone} />
+            placeholder='Primary Phone Number '
+             />
           </Form.Item>
        
           <Form.Item
@@ -448,7 +479,6 @@ const PassportInformationForm = ({ form }) => {
             rules={[{ required: true, type: 'email', message: 'Please enter a valid email address' }]}
           >
             <Input
-              // value={inputData.email}
               placeholder='Email Address"'
               disabled={disabledInputs.email}
               style={{ backgroundColor: disabledInputs.email ? '#e6e6e6' : 'white' }}

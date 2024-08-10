@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Form, Input, Select, DatePicker, Button } from "antd";
 import { MinusOutlined, PlusOutlined } from "@ant-design/icons";
 import { useTranslation } from "react-i18next";
@@ -27,117 +27,68 @@ const validateNumbers = (_, value) => {
 };
 
 const Addresses = ({ radioStatePrevious }) => {
-  const { t } = useTranslation();
-  const [telecodeInputs, setTelecodeInputs] = useState([{ id: 1 }]);
-  const [additionalInputsInfo2, setAdditionalInputsInfo2] = useState([
-    { id: 1 },
-  ]);
-  const [locations, setLocations] = useState([{ id: 1 }]);
-  const [ssnDisabled, setSsnDisabled] = useState(false);
-  const [tinDisabled, setTinDisabled] = useState(false);
-
-  const addTelecodeInput = () => {
-    setTelecodeInputs([...telecodeInputs, { id: Date.now() }]);
-  };
-
-  const removeTelecodeInput = (id) => {
-    setTelecodeInputs(telecodeInputs.filter((input) => input.id !== id));
-  };
-
-  const addInputInfo2 = () => {
-    setAdditionalInputsInfo2([...additionalInputsInfo2, { id: Date.now() }]);
-  };
-
-  const removeInputInfo2 = (id) => {
-    setAdditionalInputsInfo2(
-      additionalInputsInfo2.filter((input) => input.id !== id)
-    );
-  };
-
-  const addLocation = () => {
-    setLocations([...locations, { id: Date.now() }]);
-  };
-
-  const removeLocation = (id) => {
-    setLocations(locations.filter((location) => location.id !== id));
-  };
-
-  const [phoneNumbers, setPhoneNumbers] = useState([""]);
-  const [disabledInputs, setDisabledInputs] = useState({});
+    const { t } = useTranslation();
+    const [telecodeInputs, setTelecodeInputs] = useState([{ id: 1 }]);
+    const [additionalInputsInfo2, setAdditionalInputsInfo2] = useState([{ id: 1 }]);
+    const [locations, setLocations] = useState([{ id: 1 }]);
+    
+    const dispatch = useDispatch();
+    const formData = useSelector((state) => state.form.formData);
+    
+    const [isDisabledDriverLicense, setIsDisabledDriverLicense] = useState(formData.isDisabledDriverLicense || false);
+    const [isDisabledVisa, setIsDisabledVisa] = useState(formData.isDisabledVisa || false);
+    const [isDisabledZipCode, setIsDisabledZipCode] = useState(formData.isDisabledZipCode || false);
+    const [isDisabledMailingState, setIsDisabledMailingState] = useState(formData.isDisabledMailingState || false);
+    const [phoneNumbers, setPhoneNumbers] = useState(formData.phoneNumbers || "");
   
-
+    const handleDisableClickDriverLicense = () => {
+      const newState = !isDisabledDriverLicense;
+      setIsDisabledDriverLicense(newState);
+      dispatch(saveFormData({ ...formData, isDisabledDriverLicense: newState }));
+    };
+  
+    const handleDisableVisa = () => {
+      const newState = !isDisabledVisa;
+      setIsDisabledVisa(newState);
+      dispatch(saveFormData({ ...formData, isDisabledVisa: newState }));
+    };
+  
+    const handleDisableZipCode = () => {
+      const newState = !isDisabledZipCode;
+      setIsDisabledZipCode(newState);
+      dispatch(saveFormData({ ...formData, isDisabledZipCode: newState }));
+    };
+  
+    const handleDisableMailingState = () => {
+      const newState = !isDisabledMailingState;
+      setIsDisabledMailingState(newState);
+      dispatch(saveFormData({ ...formData, isDisabledMailingState: newState }));
+    };
+  
+   
   const addPhoneNumber = () => {
-    setPhoneNumbers([...phoneNumbers, ""]);
+    const newPhoneNumbers = [...phoneNumbers, ""];
+    setPhoneNumbers(newPhoneNumbers);
+    dispatch(saveFormData({ ...formData, phoneNumbers: newPhoneNumbers }));
   };
 
   const removePhoneNumber = (index) => {
-    setPhoneNumbers(phoneNumbers.filter((_, i) => i !== index));
+    const newPhoneNumbers = phoneNumbers.filter((_, i) => i !== index);
+    setPhoneNumbers(newPhoneNumbers);
+    dispatch(saveFormData({ ...formData, phoneNumbers: newPhoneNumbers }));
   };
 
   const handlePhoneNumberChange = (index, value) => {
-    const newPhoneNumbers = phoneNumbers.slice();
+    const newPhoneNumbers = [...phoneNumbers];
     newPhoneNumbers[index] = value;
     setPhoneNumbers(newPhoneNumbers);
+    dispatch(saveFormData({ ...formData, phoneNumbers: newPhoneNumbers }));
   };
 
-  const toggleDisabled = (fieldName) => {
-    setDisabledInputs({
-      ...disabledInputs,
-      [fieldName]: !disabledInputs[fieldName],
-    });
-  };
-  const disabledButtonStyle = {
-    backgroundColor: "red",
-    borderColor: "red",
-    color: "white",
-    height: "40px",
-    width: "80px",
-  };
-
-  const buttonStyle = {
-    marginLeft: "10px",
-    height: "40px",
-    width: "80px",
-  };
-
-  const dispatch = useDispatch();
-  const formData = useSelector((state) => state.form.formData);
-
-  const [isDisabledDriverLicense, setIsDisabledDriverLicense] = useState(
-    formData.isDisabled || false
-  );
-  const [isDisabledVisa, setIsDisabledVisa] = useState(
-    formData.isDisabledVisa || false
-  );
-
-  const handleDisableClickDriverLicense = () => {
-    setIsDisabledDriverLicense(!isDisabledDriverLicense);
-    dispatch(
-      saveFormData({
-        ...formData,
-        isDisabledDriverLicense: !isDisabledDriverLicense,
-      })
-    );
-  };
-  const handleDisableVisa = () => {
-    setIsDisabledVisa(!isDisabledVisa);
-    dispatch(saveFormData({ ...formData, isDisabledState: !isDisabledVisa }));
-  };
-
-  const [isDisabledZipCode, setIsDisabledZipCode] = useState(
-    formData.isDisabledZipCode || false
-  );
-  const handleDisableZipCode = () => {
-    setIsDisabledZipCode(!isDisabledVisa);
-    dispatch(saveFormData({ ...formData, isDisabledZipCode: !isDisabledZipCode }));
-  };
-  const [isDisabledMailingState, setIsDisabledMailingState] = useState(
-    formData.isDisabledMailingState || false
-  );
-  const handleDisableMailingState = () => {
-    setIsDisabledMailingState(!isDisabledVisa);
-    dispatch(saveFormData({ ...formData, isDisabledMailingState: !isDisabledMailingState }));
-  };
+  // Make sure the formData is updated whenever the phoneNumbers state changes
+  useEffect(() => {
+    dispatch(saveFormData({ ...formData, phoneNumbers }));
+  }, [phoneNumbers, dispatch]);
 
   return (
     <>
@@ -469,10 +420,16 @@ const Addresses = ({ radioStatePrevious }) => {
                 style={{ flex: 1 }}
                 rules={[{ required: true, message: "Country/Region is required" }]}
               >
-                <Select defaultValue="PAKISTAN">
-                  <Option value="PAKISTAN">PAKISTAN</Option>
-                  {/* Add more options as needed */}
-                </Select>
+               <Select
+              placeholder={t("Select Country/Region of Origin (Nationality)")}
+              style={{ height: "40px" }}
+            >
+              {countries.map((country) => (
+                <Option key={country.value} value={country.value}>
+                  {country.label}
+                </Option>
+              ))}
+            </Select>
               </Form.Item>
           </div>
           <div className="personal-info-form-row">
@@ -549,42 +506,44 @@ const Addresses = ({ radioStatePrevious }) => {
           
           
         ))}
-           {/* 10 */}
+ 
+
+
+
+        {/* 10  */}
       {radioStatePrevious.otherPhoneNumbersFiveYears === "yes" &&
         telecodeInputs.map(() => (
-            <div>
-          <Form layout="vertical">
-            {phoneNumbers.map((phoneNumber, index) => (
-              <div className='travel-info-form-row' >
+          <div className="travel-info-form-row">
+          {phoneNumbers.map((phoneNumber, index) => (
+              <div key={index} className="travel-info-form-row">
                 <Form.Item
                   name={`additionalPhoneNumber${index}`}
-                label="Add Additional Phone Number"
-                  rules={[{ validator: validateNumbers,  message: "Additional Phone Number is required" }]}
+                  label="Add Additional Phone Number"
+                  rules={[{ validator: validateNumbers, message: "Additional Phone Number is required" }]}
                 >
                   <Input
                     value={phoneNumber}
                     onChange={(e) => handlePhoneNumberChange(index, e.target.value)}
                     placeholder="Additional Phone Number"
-                    // style={{ width: "calc(100% - 89px)", marginRight: 8 }}
                   />
                 </Form.Item>
                 <Button
                   className="add-another-button"
                   onClick={addPhoneNumber}
-                  style={{height:"40px", marginTop:"30px" }}
+                  style={{ height: "40px", marginTop: "30px" }}
                 >
                   <PlusOutlined className="add-another-button-icon" />
                   Add Another
                 </Button>
                 {phoneNumbers.length > 1 && (
-                  <Button  style={{height:"40px", margin:"30px 0" }} onClick={() => removePhoneNumber(index)}>
+                  <Button style={{ height: "40px", margin: "30px 0" }} onClick={() => removePhoneNumber(index)}>
                     Remove
                   </Button>
                 )}
               </div>
             ))}
-          </Form>
-        </div>
+           
+          </div>
         ))}
     </>
   );

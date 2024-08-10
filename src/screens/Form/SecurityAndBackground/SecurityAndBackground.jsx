@@ -12,6 +12,8 @@ import {
   currentOccupation,
 } from "../../../assets/StaticData";
 import TextArea from "antd/es/input/TextArea";
+import { useDispatch, useSelector } from "react-redux";
+import { saveFormData } from "../../../redux/formSlice/FormSlice";
 
 const { Option } = Select;
 
@@ -21,31 +23,39 @@ const SecurityAndBackground = ({ radioStateUsContact }) => {
   const [additionalInputsInfo2, setAdditionalInputsInfo2] = useState([
     { id: 1 },
   ]);
+  const dispatch = useDispatch();
+  const formData = useSelector((state) => state.form.formData);
   const [locations, setLocations] = useState([{ id: 1 }]);
-  const [isDisabledStateProvince, setIsDisabledStateProvince] = useState(false);
+  const [isDisabledStateProvince, setIsDisabledStateProvince] = useState(formData.isDisabledStateProvince || false);
+  const [isDisabledIncome, setIsDisabledIncome] = useState(formData.isDisabledIncome || false);
+  const [isDisabledZipCodePrevious, setIsDisabledZipCodePrevious] = useState(formData.isDisabledZipCodePrevious || false);
+  const [isDisabledInstitute, setIsDisabledInstitute] = useState(formData.isDisabledInstitute || false);
+  const [isDisabledZipCodeInstitute, setIsDisabledZipCodeInstitute] = useState(formData.isDisabledZipCodeInstitute || false);
   const handleDisableStateProvince = () => {
     setIsDisabledStateProvince(!isDisabledStateProvince);
+    dispatch(saveFormData({ ...formData, isDisabledStateProvince: !isDisabledStateProvince }));
   };
-  const [isDisabledIncome, setIsDisabledIncome] = useState(false);
+
   const handleDisableClickIncome = () => {
     setIsDisabledIncome(!isDisabledIncome);
+    dispatch(saveFormData({ ...formData, isDisabledIncome: !isDisabledIncome }));
   };
-  const [isDisabledZipCodePrevious, setIsDisabledZipCodePrevious] = useState(false);
+
   const handleDisableZipCodePrevious = () => {
     setIsDisabledZipCodePrevious(!isDisabledZipCodePrevious);
+    dispatch(saveFormData({ ...formData, isDisabledZipCodePrevious: !isDisabledZipCodePrevious }));
   };
 
-
-
-
-  const [isDisabledInstitute, setIsDisabledInstitute] = useState(false);
   const handleDisableInstitute = () => {
     setIsDisabledInstitute(!isDisabledInstitute);
+    dispatch(saveFormData({ ...formData, isDisabledInstitute: !isDisabledInstitute }));
   };
-  const [isDisabledZipCodeInstitute, setIsDisabledZipCodeInstitute] = useState(false);
+
   const handleDisableZipCodeInstitute = () => {
     setIsDisabledZipCodeInstitute(!isDisabledZipCodeInstitute);
+    dispatch(saveFormData({ ...formData, isDisabledZipCodeInstitute: !isDisabledZipCodeInstitute }));
   };
+
 
   return (
     <>

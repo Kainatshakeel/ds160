@@ -40,14 +40,13 @@ const Stepper12 = ({ setRadioStateUsWorkSerurity, radioStateUsWorkSecurity  }) =
             <div className='travel-info-form-row' >
                 <Form.Item
                   label={t(" Explain Communicable Disease")}
-                  name={`communicableDisease${input.id}`}
+                  name={`communicableDiseaseEver${input.id}`}
                   className='travel-input'
                   rules={[
                     {
                       required: true,
                       message: t("Required Area"),
                     },
-                    { validator: validateAlphabets },
                   ]}
                 >
                   <TextArea placeholder={t("Diseases chancroid, gonorrhea, granuloma inguinale, infectious leprosy, lymphogranuloma venereum, infectious stage syphilis, tuberculosis, other diseases as determined by the Department of Health and Human Services?")} />
@@ -64,14 +63,13 @@ const Stepper12 = ({ setRadioStateUsWorkSerurity, radioStateUsWorkSecurity  }) =
             <div className='travel-info-form-row' >
                 <Form.Item
                   label={t("Explain Physical Disorder")}
-                  name={`physicalDisorder${input.id}`}
+                  name={`physicalDisorderEver${input.id}`}
                   className='travel-input'
                   rules={[
                     {
                       required: true,
                      message: t("Required Area"),
                     },
-                    { validator: validateAlphabets },
                   ]}
                 >
                   <TextArea placeholder={t("Do you have a mental or physical disorder that poses or is likely to pose a threat to the safety or welfare of yourself or others?")} />
@@ -87,14 +85,13 @@ const Stepper12 = ({ setRadioStateUsWorkSerurity, radioStateUsWorkSecurity  }) =
             <div className='travel-info-form-row' >
                 <Form.Item
                   label={t(" Explain Your Drug Abuser And Addict")}
-                  name={`drugAddict${input.id}`}
+                  name={`drugAddictEver${input.id}`}
                   className='travel-input'
                   rules={[
                     {
                       required: true,
                       message: t("Required Area"),
                     },
-                    { validator: validateAlphabets },
                   ]}
                 >
                   <TextArea
@@ -112,14 +109,13 @@ const Stepper12 = ({ setRadioStateUsWorkSerurity, radioStateUsWorkSecurity  }) =
             <div className='travel-info-form-row' >
                 <Form.Item
                   label={t("Explain Arrested Convicted")}
-                  name={`arrestedConvicted${input.id}`}
+                  name={`arrestedConvictedOffense${input.id}`}
                   className='travel-input'
                   rules={[
                     {
                       required: true,
                       message: t("Required Area"),
                     },
-                    { validator: validateAlphabets },
                   ]}
                 >
                   <TextArea placeholder={t("Have you ever been arrested or convicted for any offense or crime, even though subject of a pardon, amnesty, or other similar action?")} />
@@ -136,14 +132,13 @@ const Stepper12 = ({ setRadioStateUsWorkSerurity, radioStateUsWorkSecurity  }) =
               <div className='travel-info-form-row' >
                 <Form.Item
                   label={t(" Explain Violation Engagement")}
-                  name={`violationEngagement${input.id}`}
+                  name={`violationEngagementConspiracy${input.id}`}
                   className='travel-input'
                   rules={[
                     {
                       required: true,
                       message: t("Required Area"),
                     },
-                    { validator: validateAlphabets },
                   ]}
                 >
                   <TextArea placeholder={t("Have you ever violated, or engaged in a conspiracy to violate, any law relating to controlled substances? ")} />
@@ -160,7 +155,7 @@ const Stepper12 = ({ setRadioStateUsWorkSerurity, radioStateUsWorkSecurity  }) =
         <div className='travel-info-form-row' >
                 <Form.Item
                   label={t("Explain Engaged in prostitution ")}
-                  name={`comingToUSA${input.id}`}
+                  name={`comingToUSAEngaged${input.id}`}
                   className='travel-input'
                   rules={[
                     {
@@ -183,7 +178,7 @@ const Stepper12 = ({ setRadioStateUsWorkSerurity, radioStateUsWorkSecurity  }) =
               telecodeInputs.map((input, index) => (
                 <Form.Item
                   label={t("Explain Involvement In Money Laundering ")}
-                  name={`moneyLaundering${input.id}`}
+                  name={`moneyLaunderingInvolvement${input.id}`}
                   className='travel-input'
                   rules={[
                     {
@@ -207,14 +202,13 @@ const Stepper12 = ({ setRadioStateUsWorkSerurity, radioStateUsWorkSecurity  }) =
             
               <Form.Item
                 label={t("Explain Human Trafficking")}
-                name={`humanTrafficking${input.id}`}
+                name={`humanTraffickingCommitted${input.id}`}
                 className='travel-input'
                 rules={[
                   {
                     required: true,
                   message: t("Required Area"),
                   },
-                  { validator: validateAlphabets },
                 ]}
               >
                 <Input placeholder={t("Have you ever committed or conspired to commit a human trafficking offense in the United States or outside the United States?")} />
@@ -230,7 +224,7 @@ const Stepper12 = ({ setRadioStateUsWorkSerurity, radioStateUsWorkSecurity  }) =
           <div className='travel-info-form-row' >
               <Form.Item
                 label={t(" Explain Knowingly Aided Abetted Assisted")}
-                name={`knowinglyAided${input.id}`}
+                name={`knowinglyAidedAbetted${input.id}`}
                 className='travel-input'
                 rules={[
                   {
@@ -275,14 +269,13 @@ const Stepper12 = ({ setRadioStateUsWorkSerurity, radioStateUsWorkSecurity  }) =
             <div className='travel-info-form-row' >
                 <Form.Item
                   label={t(" Explain Terrorist Activity ")}
-                  name={`terroristActivity${input.id}`}
+                  name={`terroristActivitySpouse${input.id}`}
                   className='travel-input'
                   rules={[
                     {
                       required: true,
                       message: t("Required Area"),
                     },
-                    { validator: validateAlphabets },
                   ]}
                 >
                   <TextArea placeholder={t("Are you the spouse, son, or daughter of an individual who has engaged in terrorist activity, including providing financial assistance or other support to terrorists or terrorist organizations?")} />
@@ -298,14 +291,13 @@ const Stepper12 = ({ setRadioStateUsWorkSerurity, radioStateUsWorkSecurity  }) =
             <div className='travel-info-form-row' >
                 <Form.Item
                   label={t("Explain Participation in genocide ")}
-                  name={`genocide${input.id}`}
+                  name={`genocideParticipation${input.id}`}
                   className='travel-input'
                   rules={[
                     {
                       required: true,
                       message: t("Required Area"),
                     },
-                    { validator: validateAlphabets },
                   ]}
                 >
                   <TextArea placeholder={t("Do Have you ever ordered, incited, committed, assisted, or otherwise participated in genocide?")} />
@@ -321,14 +313,13 @@ const Stepper12 = ({ setRadioStateUsWorkSerurity, radioStateUsWorkSecurity  }) =
             <div className='travel-info-form-row' >
                 <Form.Item
                   label={t(" Explain Participation in torture ")}
-                  name={`torture${input.id}`}
+                  name={`tortureParticipation${input.id}`}
                   className='travel-input'
                   rules={[
                     {
                       required: true,
                      message: t("Required Area"),
                     },
-                    { validator: validateAlphabets },
                   ]}
                 >
                   <TextArea
@@ -346,14 +337,13 @@ const Stepper12 = ({ setRadioStateUsWorkSerurity, radioStateUsWorkSecurity  }) =
             <div className='travel-info-form-row' >
                 <Form.Item
                   label={t("Explain Participation in violence ")}
-                  name={`violence${input.id}`}
+                  name={`violenceParticipation${input.id}`}
                   className='travel-input'
                   rules={[
                     {
                       required: true,
                       message: t("Required Area"),
                     },
-                    { validator: validateAlphabets },
                   ]}
                 >
                   <TextArea placeholder={t("Have you committed, ordered, incited, assisted, or otherwise participated in extrajudicial killings, political killings, or other acts of violence? ")} />
@@ -370,14 +360,13 @@ const Stepper12 = ({ setRadioStateUsWorkSerurity, radioStateUsWorkSecurity  }) =
               <div className='travel-info-form-row' >
                 <Form.Item
                   label={t(" Explain Recruitment or the use of child soldiers")}
-                  name={`recruitment${input.id}`}
+                  name={`recruitmentSoldiers${input.id}`}
                   className='travel-input'
                   rules={[
                     {
                       required: true,
                       message: t("Required Area"),
                     },
-                    { validator: validateAlphabets },
                   ]}
                 >
                   <TextArea placeholder={t(" Have you ever engaged in the recruitment or the use of child soldiers?  ")} />
@@ -417,7 +406,7 @@ const Stepper12 = ({ setRadioStateUsWorkSerurity, radioStateUsWorkSecurity  }) =
               telecodeInputs.map((input, index) => (
                 <Form.Item
                   label={t("Explain involved in the establishment ")}
-                  name={`involvedInEstablishment${input.id}`}
+                  name={`involvedInEstablishmentDirectly${input.id}`}
                   className='travel-input'
                   rules={[
                     {
@@ -440,14 +429,13 @@ const Stepper12 = ({ setRadioStateUsWorkSerurity, radioStateUsWorkSecurity  }) =
             
               <Form.Item
                 label={t("Explain coercive transplantation")}
-                name={`coerciveTransplantation${input.id}`}
+                name={`coerciveTransplantationDirectly${input.id}`}
                 className='travel-input'
                 rules={[
                   {
                     required: true,
                     message: t("Required Area"),
                   },
-                  { validator: validateAlphabets },
                 ]}
               >
                 <Input placeholder={t("Have you ever been directly involved in the coercive transplantation of human organs or bodily tissue?")} />
@@ -463,7 +451,7 @@ const Stepper12 = ({ setRadioStateUsWorkSerurity, radioStateUsWorkSecurity  }) =
           <div className='travel-info-form-row' >
               <Form.Item
                 label={t(" Explain Ever Sought")}
-                name={`everSought${input.id}`}
+                name={`everSoughtObtain${input.id}`}
                 className='travel-input'
                 rules={[
                   {
@@ -484,7 +472,7 @@ const Stepper12 = ({ setRadioStateUsWorkSerurity, radioStateUsWorkSecurity  }) =
           <div className='travel-info-form-row' >
               <Form.Item
                 label={t(" Explain Removed Or Deported")}
-                name={`removedDeported${input.id}`}
+                name={`removedDeportedFrom${input.id}`}
                 className='travel-input'
                 rules={[
                   {
@@ -493,7 +481,7 @@ const Stepper12 = ({ setRadioStateUsWorkSerurity, radioStateUsWorkSecurity  }) =
                   },
                 ]}
               >
-                <TextArea placeholder={t("removedDeported")} />
+                <TextArea placeholder={t("Removed Deported")} />
               </Form.Item>
             </div>
           </div>
@@ -514,14 +502,13 @@ const Stepper12 = ({ setRadioStateUsWorkSerurity, radioStateUsWorkSecurity  }) =
             <div className='travel-info-form-row' >
                 <Form.Item
                   label={t(" Explain Withheld Custody ")}
-                  name={`withheldCustody${input.id}`}
+                  name={`withheldCustodyUs${input.id}`}
                   className='travel-input'
                   rules={[
                     {
                       required: true,
                       message: t("Required Area"),
                     },
-                    { validator: validateAlphabets },
                   ]}
                 >
                   <TextArea placeholder={t("Have you ever withheld custody of a U.S. citizen child outside the United States from a person granted legal custody by a U.S. court?")} />
@@ -537,14 +524,13 @@ const Stepper12 = ({ setRadioStateUsWorkSerurity, radioStateUsWorkSecurity  }) =
             <div className='travel-info-form-row' >
                 <Form.Item
                   label={t("Explain  renounced United States citizenship")}
-                  name={`renounced${input.id}`}
+                  name={`renouncedCitizenship${input.id}`}
                   className='travel-input'
                   rules={[
                     {
                       required: true,
                       message: t("Required Area"),
                     },
-                    { validator: validateAlphabets },
                   ]}
                 >
                   <TextArea placeholder={t(" Have you ever renounced United States citizenship for the purposes of avoiding taxation?")} />
@@ -560,14 +546,13 @@ const Stepper12 = ({ setRadioStateUsWorkSerurity, radioStateUsWorkSecurity  }) =
             <div className='travel-info-form-row' >
                 <Form.Item
                   label={t(" Explain Participation in torture ")}
-                  name={`torture${input.id}`}
+                  name={`tortureParticipation${input.id}`}
                   className='travel-input'
                   rules={[
                     {
                       required: true,
                      message: t("Required Area"),
                     },
-                    { validator: validateAlphabets },
                   ]}
                 >
                   <TextArea

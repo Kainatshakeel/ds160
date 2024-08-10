@@ -418,18 +418,12 @@ const Addresses = ({ radioStatePrevious }) => {
                 label="Country/Region" 
                 name="mailingCountryRegion"
                 style={{ flex: 1 }}
-                rules={[{ required: true, message: "Country/Region is required" }]}
+                rules={[{  message: "Country/Region is required" }]}
               >
-               <Select
-              placeholder={t("Select Country/Region of Origin (Nationality)")}
-              style={{ height: "40px" }}
-            >
-              {countries.map((country) => (
-                <Option key={country.value} value={country.value}>
-                  {country.label}
-                </Option>
-              ))}
-            </Select>
+                <Select defaultValue="">
+                  <Option value="PAKISTAN">PAKISTAN</Option>
+                  {/* Add more options as needed */}
+                </Select>
               </Form.Item>
           </div>
           <div className="personal-info-form-row">

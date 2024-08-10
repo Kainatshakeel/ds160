@@ -28,6 +28,7 @@ const PersonalInfo = ({ form }) => {
     handleDobChange,
     dob
   } = usePersonalInfo(form);
+  
 
 
 

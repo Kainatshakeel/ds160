@@ -41,7 +41,7 @@ const Stepper = () => {
 
   const steps = [
     {
-      title: t("Step "),
+      title: t("Step "), 
       content: <PersonalInfo form={form} />,
     },
     {
@@ -211,24 +211,24 @@ const Stepper = () => {
       [t("Enter the name of the group you are traveling with")]: finalData.travelGroupName,
     });
 
-    // addSection(t("Previous Us Travel"), {
-    //   [t("Have you ever been in the U.S.?")]: finalData.been_in_us,
-    //   [t("Date Arrived")]: finalData.usVisits.dateArrived,
-    //   [t("Length of Stay")]: finalData.usVisits.lengthOfStay,
-    //   [t("Do you or did you ever hold a U.S. Driver’s License?")]: finalData.drivers_license,
-    //   [t("Driver's License Number")]: finalData.driversLicenses.driversLicenseNumber,
-    //   [t("State of Driver's License")]: finalData.driversLicenses.stateOfDriversLicense,
-    //   [t("Have you ever been issued a U.S. Visa?")]: finalData.issued_us_visa,
-    //   [t("Date Last Visa Was Issued")]: finalData.previousUSVisas.dateLastVisaIssued,
-    //   [t("Visa Number")]: finalData.previousUSVisas.visaNumber,
-    //   [t("Has your U.S. Visa ever been lost or stolen?")]: finalData.previousUSVisas.visa_lost_stolen,
-    //   [t("Enter year visa was lost or stolen")]: finalData.yearVisaLostOrStolen,
-    //   [t("Explain")]: finalData.explainLostVisa,
-    //   [t("Has your U.S. Visa ever been cancelled or revoked?")]: finalData.visa_cancelled_revoked,
-    //    [t("Explain Revoked U.S. Visa Information")]: finalData.explainRevokedVisa,
-    //    [t("Have you ever been refused a U.S. Visa, or been refused admission to the United States, or withdrawn your application for admission at the port of entry?")]: finalData.refused_us_visa,
-    //    [t("Explain Refused U.S. Visa Information")]: finalData.explainRefusedVisa,
-    // });
+    addSection(t("Previous Us Travel"), {
+      [t("Have you ever been in the U.S.?")]: finalData.been_in_us,
+      [t("Date Arrived")]: finalData.usVisits.dateArrived,
+      [t("Length of Stay")]: finalData.usVisits.lengthOfStay,
+      [t("Do you or did you ever hold a U.S. Driver’s License?")]: finalData.drivers_license,
+      [t("Driver's License Number")]: finalData.driversLicenses.driversLicenseNumber,
+      [t("State of Driver's License")]: finalData.driversLicenses.stateOfDriversLicense,
+      [t("Have you ever been issued a U.S. Visa?")]: finalData.issued_us_visa,
+      [t("Date Last Visa Was Issued")]: finalData.previousUSVisas.dateLastVisaIssued,
+      [t("Visa Number")]: finalData.previousUSVisas.visaNumber,
+      [t("Has your U.S. Visa ever been lost or stolen?")]: finalData.previousUSVisas.visa_lost_stolen,
+      [t("Enter year visa was lost or stolen")]: finalData.yearVisaLostOrStolen,
+      [t("Explain")]: finalData.explainLostVisa,
+      [t("Has your U.S. Visa ever been cancelled or revoked?")]: finalData.visa_cancelled_revoked,
+       [t("Explain Revoked U.S. Visa Information")]: finalData.explainRevokedVisa,
+       [t("Have you ever been refused a U.S. Visa, or been refused admission to the United States, or withdrawn your application for admission at the port of entry?")]: finalData.refused_us_visa,
+       [t("Explain Refused U.S. Visa Information")]: finalData.explainRefusedVisa,
+    });
     addSection(t("Adress And Phone"), { 
       [t("Street Address (Line 1)")]: finalData.streetAddress1,
       [t("Street Address (Line 2)")]: finalData.streetAddress2,
@@ -243,6 +243,106 @@ const Stepper = () => {
       [t("Have you used any other phone numbers in the last five years?")]: finalData.other_phone_numbers,
       [t("Additional Phone Number")]: finalData.additionalPhoneNumber, 
       });
+      addSection(t("Passport Information"), {
+        [t("Passport/Travel Document Type")]: finalData.passportType,
+        [t("Passport/Travel Document Number")]: finalData.passportNumber,
+        [t("Passport Book Number")]: finalData.passportBookNumber,
+        [t("Country/Authority that Issued Passport/Travel Document")]: finalData.countryAuthority,
+        [t("City")]: finalData.issuedCity,
+        [t("State/Province *If shown on passport")]: finalData.issuedStateProvince,
+        [t("Country/Region")]: finalData.issuedCountryRegion,
+        [t("Issuance Date")]: finalData.issuanceDate,
+        [t("Expiration Date")]: finalData.expirationDate,
+        [t("No Expiration")]: finalData.noExpiration,
+        [t("Have you ever lost a passport or had one stolen?")]: finalData.lostOrStolen
+
+      });
+      addSection(t("U.S. Point of Contact Information"), {
+        [t("Surnames")]: finalData.contactPersonName,
+        [t("Given Names")]: finalData.contactPersonGivenNames,
+        [t("Do Not Know Person")]: finalData.contactPerson.doNotKnowPerson,
+        [t("Organization Name")]: finalData.organizationName,
+        [t("Do Not Know Organization")]: finalData.doNotKnowOrganization,
+        [t("U.S. Street Address (Line 1)")]: finalData.relationaddress1,
+        [t("U.S. Street Address (Line 2)")]: finalData.relationaddress2,
+        [t("City")]: finalData.address.City,
+        [t("State")]: finalData.address.stateProvince,
+        [t("ZIP Code (if known)")]: finalData.address.zipCodeContact,
+        [t("Phone Number")]: finalData.phoneNumberContact,
+        [t("Email Address")]: finalData.emailAddressContact,
+        [t("Does Not Apply Email")]: finalData.doesNotApplyEmail
+      });
+      addSection(t("Family Information: Relatives"), {
+        [t("Is your father in the U.S.?")]: finalData.father.fatherLive,
+        [t("Surnames")]: finalData.FatherSurname,
+        [t("Do Not Know Surnames")]: finalData.father.doNotKnowSurnames,
+        [t("Given Names")]: finalData.FatherGivenName,
+        [t("Do Not Know Given Names")]: finalData.father.doNotKnowGivenNames,
+        [t("Date of Birth")]: finalData.FatherDOB,
+        [t("Do Not Know Date of Birth")]: finalData.father.doNotKnowDateOfBirth,
+        
+        [t("Father's Status")]: finalData.fatherStatus,
+
+
+        [t("Is your mother in the U.S.?")]: finalData.motherLive,
+        [t("Surnames")]: finalData.MotherSurname,
+  [t("Do Not Know Surnames")]: finalData.mother.doNotKnowSurnames,
+  [t("Given Names")]: finalData.MotherGivenName,
+  [t("Do Not Know Given Names")]: finalData.mother.doNotKnowGivenNames,
+  [t("Date of Birth")]: finalData.MotherDOB,
+  [t("Do Not Know Date of Birth")]: finalData.mother.doNotKnowDateOfBirth,
+  
+  [t("Mother's Status")]: finalData.motherStatus
+  ,
+  [t("Q: Do you have immediate relatives, not including parents, in the United States?")]: finalData.immediateRelatives,
+  [t("Surnames")]: finalData.immediateRelatives,
+  [t("Given Names")]: finalData.immediateRelativesGivenName,
+  [t("Relationship to You")]: finalData.relationship,
+  [t("Relative's Status")]: finalData.relativeStatus,
+
+      });
+      addSection(t("Family Information: Former Spouse"), {
+        [t("Number of Former Spouses")]: finalData.spouse,
+        [t("Surnames")]: finalData.spouseSurname,
+        [t("Given Names")]: finalData.spouseGivenName,
+        [t("Date of Birth")]: finalData.spouseDOB,
+        [t("Country/Region of Origin (Nationality)")]: finalData.formerSpouseDetails[0].countryRegionOfOrigin,
+        [t("City")]: finalData.spouseCity,
+        [t("Country/Region")]: finalData.spouseCountry,
+        [t("Do Not Know")]: finalData.formerSpouseDetails[0].placeOfBirth.doNotKnow,
+        [t("Date of Marriage")]: finalData.formerSpouseDetails[0].dateOfMarriage,
+        [t("Date Marriage Ended")]: finalData.formerSpouseDetails[0].dateMarriageEnded,
+        [t("How the Marriage Ended")]: finalData.formerSpouseDetails[0].howMarriageEnded,
+        [t("Country/Region Marriage was Terminated")]: finalData.formerSpouseDetails[0].countryRegionMarriageTerminated
+      });
+      addSection(t("Present Employer or School"), {
+        [t("Present Employer or School Name")]: finalData.presentEmployerOrSchool.name,
+        [t("Street Address (Line 1)")]: finalData.presentEmployerOrSchool.address.streetAddress1,
+        [t("Street Address (Line 2)")]: finalData.presentEmployerOrSchool.address.streetAddress2,
+        [t("City")]: finalData.presentEmployerOrSchool.address.city,
+        [t("State/Province")]: finalData.presentEmployerOrSchool.address.stateOrProvince,
+        [t("Postal Zone/ZIP Code")]: finalData.presentEmployerOrSchool.address.postalCode,
+        [t("Country/Region")]: finalData.presentEmployerOrSchool.address.countryRegion,
+        [t("Phone Number")]: finalData.presentEmployerOrSchool.address.phoneNumber,
+        [t("Start Date")]: finalData.presentEmployerOrSchool.startDate,
+        [t("Monthly Income in Local Currency (if employed)")]: finalData.presentEmployerOrSchool.monthlyIncome,
+        [t("Briefly describe your duties")]: finalData.presentEmployerOrSchool.dutiesDescription,
+        [t("Were you previously employed?")]: finalData.previousEmployment.wasPreviouslyEmployed,
+        [t("Previous Employer Name")]: finalData.previousEmployment.previousEmployers[0].name,
+        [t("Street Address (Line 1)")]: finalData.previousEmployment.previousEmployers[0].address.streetAddress1,
+        [t("Street Address (Line 2)")]: finalData.previousEmployment.previousEmployers[0].address.streetAddress2,
+        [t("City")]: finalData.previousEmployment.previousEmployers[0].address.city,
+        [t("State/Province")]: finalData.previousEmployment.previousEmployers[0].address.stateOrProvince,
+        [t("Postal Zone/ZIP Code")]: finalData.previousEmployment.previousEmployers[0].address.postalCode,
+        [t("Country/Region")]: finalData.previousEmployment.previousEmployers[0].address.countryRegion,
+        [t("Phone Number")]: finalData.previousEmployment.previousEmployers[0].address.phoneNumber,
+        [t("Start Date")]: finalData.previousEmployment.previousEmployers[0].startDate,
+        [t("End Date")]: finalData.previousEmployment.previousEmployers[0].endDate,
+        [t("Briefly describe your duties")]: finalData.previousEmployment.previousEmployers[0].dutiesDescription
+      
+      });
+      
+      
 
     doc.save("form-data.pdf");
   };

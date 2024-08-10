@@ -40,7 +40,7 @@ const WorkEducationTraining = ({ radioStateUsContact }) => {
             <div className='travel-info-form-row' >
                 <Form.Item
                   label={t("Father Surnames")}
-                  name={`FatherSurname${input.id}`}
+                  name={`FatherSurname`}
                   className='travel-input'
                   rules={[
                     {
@@ -54,7 +54,7 @@ const WorkEducationTraining = ({ radioStateUsContact }) => {
                 </Form.Item>
                 <Form.Item
                   label={t("Father Given Names")}
-                  name={`FatherGivenName${input.id}`}
+                  name={`FatherGivenName`}
                   className='travel-input'
                   rules={[
                     {
@@ -70,7 +70,7 @@ const WorkEducationTraining = ({ radioStateUsContact }) => {
               <div className='travel-info-form-row' >
                 <Form.Item
                   label={t(" Father Date OF Birth")}
-                  name={`FatherDOB${input.id}`}
+                  name={`FatherDOB`}
                   className='travel-input'
                   rules={[
                     {
@@ -83,7 +83,7 @@ const WorkEducationTraining = ({ radioStateUsContact }) => {
                 </Form.Item>
                 <Form.Item
                   label={t("Father Status")}
-                  name={`fatherStatus${input.id}`}
+                  name={`fatherStatus`}
                   className='travel-input'
                   rules={[
                     { required: true, message: t("Father Status is required") },
@@ -111,7 +111,7 @@ const WorkEducationTraining = ({ radioStateUsContact }) => {
             <div className='travel-info-form-row' >
                 <Form.Item
                   label={t("Mother Surnames")}
-                  name={`MotherSurname${input.id}`}
+                  name={`MotherSurname`}
                   className='travel-input'
                   rules={[
                     {
@@ -125,7 +125,7 @@ const WorkEducationTraining = ({ radioStateUsContact }) => {
                 </Form.Item>
                 <Form.Item
                   label={t("Mother Given Names")}
-                  name={`MotherGivenName${input.id}`}
+                  name={`MotherGivenName`}
                   className='travel-input'
                   rules={[
                     {
@@ -141,7 +141,7 @@ const WorkEducationTraining = ({ radioStateUsContact }) => {
               <div className='travel-info-form-row' >
                 <Form.Item
                   label={t(" Mother Date OF Birth")}
-                  name={`MotherDOB${input.id}`}
+                  name={`MotherDOB`}
                   className='travel-input'
                   rules={[
                     {
@@ -154,7 +154,7 @@ const WorkEducationTraining = ({ radioStateUsContact }) => {
                 </Form.Item>
                 <Form.Item
                   label={t("Mother Status")}
-                  name={`motherStatus${input.id}`}
+                  name={`motherStatus`}
                   className='travel-input'
                   rules={[
                     { required: true, message: t("Mother Status is required") },
@@ -182,7 +182,7 @@ const WorkEducationTraining = ({ radioStateUsContact }) => {
             <div className='travel-info-form-row' >
                 <Form.Item
                   label={t("Immediate Relatives Surnames")}
-                  name={`immediateRelatives${input.id}`}
+                  name={`immediateRelatives`}
                   className='travel-input'
                   rules={[
                     {
@@ -198,7 +198,7 @@ const WorkEducationTraining = ({ radioStateUsContact }) => {
                 </Form.Item>
                 <Form.Item
                   label={t("Immediate Relatives Given Names")}
-                  name={`immediateRelativesGivenName${input.id}`}
+                  name={`immediateRelativesGivenName`}
                   className='travel-input'
                   rules={[
                     {
@@ -216,7 +216,7 @@ const WorkEducationTraining = ({ radioStateUsContact }) => {
               <div className='travel-info-form-row' >
                 <Form.Item
                   label={t("Relationship To you")}
-                  name={`relationship${input.id}`}
+                  name={`relationship`}
                   className='travel-input'
                   rules={[
                     {
@@ -238,7 +238,7 @@ const WorkEducationTraining = ({ radioStateUsContact }) => {
                 </Form.Item>
                 <Form.Item
                   label={t("Relative Status")}
-                  name={`relativeStatus${input.id}`}
+                  name={`relativeStatus`}
                   className='travel-input'
                   rules={[
                     {
@@ -269,7 +269,7 @@ const WorkEducationTraining = ({ radioStateUsContact }) => {
             <div className='travel-info-form-row' >
                 <Form.Item
                   label={t("Spouse Surnames")}
-                  name={`spouseSurname${input.id}`}
+                  name={`spouseSurname`}
                   className='travel-input'
                   rules={[
                     {
@@ -283,7 +283,7 @@ const WorkEducationTraining = ({ radioStateUsContact }) => {
                 </Form.Item>
                 <Form.Item
                   label={t("Spouse Given Names")}
-                  name={`spouseGivenName${input.id}`}
+                  name={`spouseGivenName`}
                   className='travel-input'
                   rules={[
                     {
@@ -299,7 +299,7 @@ const WorkEducationTraining = ({ radioStateUsContact }) => {
               <div className='travel-info-form-row' >
                 <Form.Item
                   label={t("Spouse date of birth")}
-                  name={`spouseDOB${input.id}`}
+                  name={`spouseDOB`}
                   className='travel-input'
                   rules={[
                     {
@@ -312,7 +312,7 @@ const WorkEducationTraining = ({ radioStateUsContact }) => {
                 </Form.Item>
                 <Form.Item
                   label={t("Spouse Country/region of origin (Nationality)")}
-                  name={`spouseCountry${input.id}`}
+                  name={`spouseCountry`}
                   className='travel-input'
                   rules={[
                     {
@@ -341,7 +341,7 @@ const WorkEducationTraining = ({ radioStateUsContact }) => {
               <div className='travel-info-form-row' >
                 <Form.Item
                   label={t("Spouse City")}
-                  name={`spouseCity${input.id}`}
+                  name={`spouseCity`}
                   className='travel-input'
                   rules={[
                     {
@@ -355,7 +355,7 @@ const WorkEducationTraining = ({ radioStateUsContact }) => {
                 </Form.Item>
                 <Form.Item
                   label={t("Spouse Address")}
-                  name={`spouseAddress${input.id}`}
+                  name={`spouseAddress`}
                   className='travel-input'
                   rules={[
                     {

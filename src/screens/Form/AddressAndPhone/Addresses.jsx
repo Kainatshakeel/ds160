@@ -467,9 +467,9 @@ const Addresses = ({ radioStatePrevious }) => {
                 label="Country/Region" 
                 name="mailingCountryRegion"
                 style={{ flex: 1 }}
-                rules={[{ required: true, message: "Country/Region is required" }]}
+                rules={[{  message: "Country/Region is required" }]}
               >
-                <Select defaultValue="PAKISTAN">
+                <Select defaultValue="">
                   <Option value="PAKISTAN">PAKISTAN</Option>
                   {/* Add more options as needed */}
                 </Select>

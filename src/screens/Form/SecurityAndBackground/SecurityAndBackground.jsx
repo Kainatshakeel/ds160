@@ -89,7 +89,7 @@ const SecurityAndBackground = ({ radioStateUsContact }) => {
                 </Form.Item>
                 <Form.Item
                   label={t("Present Employer/School Name")}
-                  name={`present/Employee${input.id}`}
+                  name={`present1`}
                   className='travel-input'
                   rules={[
                     {
@@ -106,7 +106,7 @@ const SecurityAndBackground = ({ radioStateUsContact }) => {
               <div className='travel-info-form-row' >
                 <Form.Item
                   label={t("Street Address (line 1)")}
-                  name={`addressOccupation1${input.id}`}
+                  name={`addressOccupation1`}
                   className='travel-input'
                   rules={[
                     {
@@ -118,8 +118,8 @@ const SecurityAndBackground = ({ radioStateUsContact }) => {
                   <Input placeholder={t("Street Address (line 1)")} />
                 </Form.Item>
                 <Form.Item
-                  label={t("Street Address (line 12)")}
-                  name={`addressOccupation2${input.id}`}
+                  label={t("Street Address (line 2)")}
+                  name={`addressOccupation2`}
                   className='travel-input'
                 >
                   <Input placeholder={t("Street Address (line 12)")} />
@@ -128,7 +128,7 @@ const SecurityAndBackground = ({ radioStateUsContact }) => {
               <div className='travel-info-form-row' >
                 <Form.Item
                   label={t("city ")}
-                  name={`cityOccupation${input.id}`}
+                  name={`cityOccupation`}
                   className='travel-input'
                   rules={[
                     {
@@ -158,7 +158,7 @@ const SecurityAndBackground = ({ radioStateUsContact }) => {
               <div className='travel-info-form-row' >
                 <Form.Item
                   label={t("Zip Code")}
-                  name={`zipOccupation${input.id}`}
+                  name={`zipOccupation`}
                   rules={[
                     {
                       required: true,
@@ -182,7 +182,7 @@ const SecurityAndBackground = ({ radioStateUsContact }) => {
               <div className='travel-info-form-row' >
                 <Form.Item
                   label={t("Country/Region")}
-                  name="Country/RegionOccupation"
+                  name="CountryRegionOccupation"
                   className='travel-input'
                   rules={[
                     {
@@ -301,7 +301,7 @@ const SecurityAndBackground = ({ radioStateUsContact }) => {
                 </Form.Item>
                 <Form.Item
                   label={t("Present Employer/School Name")}
-                  name={`present/Employee${input.id}`}
+                  name={`presentEmployee`}
                   className='travel-input'
                   rules={[
                     {
@@ -318,7 +318,7 @@ const SecurityAndBackground = ({ radioStateUsContact }) => {
               <div className='travel-info-form-row' >
                 <Form.Item
                   label={t(" Employer Street Address 1")}
-                  name={`addressEmployer1${input.id}`}
+                  name={`addressEmployer1`}
                   className='travel-input'
                   rules={[
                     {
@@ -331,17 +331,17 @@ const SecurityAndBackground = ({ radioStateUsContact }) => {
                 </Form.Item>
                 <Form.Item
                   label={t(" Employer Street Address 2")}
-                  name={`addressEmployer2${input.id}`}
+                  name={`addressEmployer2`}
                   className='travel-input'
                 >
-                  <Input placeholder={t("Street Address (line 12)")} />
+                  <Input placeholder={t("Street Address (line 2)")} />
                 </Form.Item>
               </div>
               <div className='travel-info-form-row' >
               
                 <Form.Item
                   label={t("city ")}
-                  name={`cityEmployer${input.id}`}
+                  name={`cityEmployer`}
                   className='travel-input'
                   rules={[
                     {
@@ -375,7 +375,7 @@ const SecurityAndBackground = ({ radioStateUsContact }) => {
               <div className='travel-info-form-row' >
                 <Form.Item
                   label={t("Zip Code")}
-                  name={`zipOccupation${input.id}`}
+                  name={`zipOccupation`}
                   className='travel-input'
                  
                 >
@@ -438,7 +438,7 @@ const SecurityAndBackground = ({ radioStateUsContact }) => {
               <div className='travel-info-form-row' >
                 <Form.Item
                   label={t("Country/Region")}
-                  name="Country/RegionPreviouly"
+                  name="CountryRegionPreviouly"
                   className='travel-input'
                   rules={[
                     {
@@ -564,7 +564,7 @@ const SecurityAndBackground = ({ radioStateUsContact }) => {
                 </Form.Item>
                 <Form.Item
                   label={t("Course of Study")}
-                  name={`studyCourse${input.id}`}
+                  name={`studyCourse`}
                   className='travel-input'
                   rules={[
                     {
@@ -581,7 +581,7 @@ const SecurityAndBackground = ({ radioStateUsContact }) => {
               <div className='travel-info-form-row' >
                 <Form.Item
                   label={t(" Institute Street Address 1")}
-                  name={`addressInstitute1${input.id}`}
+                  name={`addressInstitute1`}
                   className='travel-input'
                   rules={[
                     {
@@ -594,7 +594,7 @@ const SecurityAndBackground = ({ radioStateUsContact }) => {
                 </Form.Item>
                 <Form.Item
                   label={t(" Institute Street Address 2")}
-                  name={`addressInstitute2${input.id}`}
+                  name={`addressInstitute2`}
                   className='travel-input'
                 >
                   <Input placeholder={t("Institute Address (line 2)")} />
@@ -604,7 +604,7 @@ const SecurityAndBackground = ({ radioStateUsContact }) => {
               
                 <Form.Item
                   label={t("City ")}
-                  name={`cityInstitute${input.id}`}
+                  name={`cityInstitute`}
                   className='travel-input'
                   rules={[
                     {
@@ -638,7 +638,7 @@ const SecurityAndBackground = ({ radioStateUsContact }) => {
               <div className='travel-info-form-row' >
                 <Form.Item
                   label={t("Zip Code")}
-                  name={`zipInstitute${input.id}`}
+                  name={`zipInstitute`}
                   className='travel-input'
                  
                 >

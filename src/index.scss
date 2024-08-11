@@ -78,6 +78,11 @@ textarea:where(.css-dev-only-do-not-override-1r287do).ant-input {
   height: 70px !important;
 }
 
+.ant-steps .ant-steps-item-custom >.ant-steps-item-container>.ant-steps-item-icon >.ant-steps-icon {
+font-size: 22px;
+font-weight: 500;
+  
+}
 
 @import 'tailwindcss/base';
 @import 'tailwindcss/components';

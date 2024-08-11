@@ -77,3 +77,8 @@ body {
 textarea:where(.css-dev-only-do-not-override-1r287do).ant-input {
   height: 70px !important;
 }
+
+
+@import 'tailwindcss/base';
+@import 'tailwindcss/components';
+@import 'tailwindcss/utilities';

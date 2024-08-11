@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import moment from "moment";
 import { Button, DatePicker, Form, Input, Select } from "antd";
 import { useTranslation } from "react-i18next";
@@ -6,6 +6,9 @@ import "./personalinformation2.scss";
 import { maritalStatusOptions, sexOptions } from "../../../assets/StaticData";
 import usePersonalInfo from "../../../Hooks/usepersonalInfo";
 import PersonalInfo2 from "./PersonalInfo2";
+import { useDispatch, useSelector } from "react-redux";
+import { saveFormData } from "../../../redux/formSlice/FormSlice";
+// import { saveFormData } from "../redux/formSlice/FormSlice";
 
 const { Option } = Select;
 
@@ -19,19 +22,25 @@ const validateAlphabets = (_, value) => {
 
 const PersonalInfo = ({ form }) => {
   const { t } = useTranslation();
+  const dispatch = useDispatch();
+  const formData = useSelector((state) => state.form.formData);
 
+  // State to store selected date
   const {
     isDisabled,
     isDisabledState,
     handleDisableClick,
     handleDisableStateClick,
-    handleDobChange,
-    dob
+    // handleDobChange,
+    dob,
   } = usePersonalInfo(form);
-  
 
-
-
+  const handleDobChange = (date, dateString) => {
+    console.log(date)
+    console.log(dateString)
+    dispatch(saveFormData({ ...formData,  dateString}));
+    console.log(formData?.dateString)
+  }
   return (
     <>
       <div className="personal-info-form-row">
@@ -138,6 +147,21 @@ const PersonalInfo = ({ form }) => {
       </div>
 
       <div className="personal-info-form-row">
+        {/* <Form.Item
+          label={t("DOB")}
+          name="dob"
+          rules={[{ required: true, message: t("DOB is required") }]}
+        >
+          <DatePicker
+            onChange={handleDobChange}
+            // value={dob ? moment(dob) : null}
+            format="YYYY-MM-DD"
+            // disabledDate={(current) =>
+            //   current && current > moment().subtract(0, "years")
+            // }
+            placeholder={t("Select date of birth")}
+          />
+        </Form.Item> */}
         <Form.Item
           label={t("DOB")}
           name="dob"
@@ -145,14 +169,11 @@ const PersonalInfo = ({ form }) => {
         >
           <DatePicker
             // onChange={handleDobChange}
-            value={dob ? moment(dob) : null}
             format="YYYY-MM-DD"
-            disabledDate={(current) =>
-              current && current > moment().subtract(0, "years")
-            }
             placeholder={t("Select date of birth")}
           />
         </Form.Item>
+
         <Form.Item
           label={t("City")}
           name="City"

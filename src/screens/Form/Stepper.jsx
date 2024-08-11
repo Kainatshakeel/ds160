@@ -7,8 +7,8 @@ import { useTranslation } from "react-i18next";
 import { useDispatch, useSelector } from 'react-redux';
 import { saveFormData } from "../../redux/formSlice/FormSlice";
 import PersonalInfo from "./PersonalInformation/PersonalInfo";
-import PreviousUSTravel from "./PreviousUsTravel/PrevioususTravel"; // Correct case
-import AddressAndPhone from "./AddressAndPhone/AddressAndPhone";
+// import PreviousUSTravel from "./PreviousUsTravel/PrevioususTravel"; // Correct case
+// import AddressAndPhone from "./AddressAndPhone/AddressAndPhone";
 import Passport from "./Passport/Passport";
 import USContact from "./USConatct/USContact";
 import Family from "./Family/Family";
@@ -217,28 +217,28 @@ const Stepper = () => {
       [t("Enter the name of the group you are traveling with")]: finalData.travelGroupName,
     });
 
-    addSection(t("Previous Us Travel"), {
-      [t("Have you ever been in the U.S.?")]: finalData.been_in_us,
-      [t("Date Arrived")]: finalData.usVisits.dateArrived,
-      [t("Length of Stay")]: finalData.usVisits.lengthOfStay,
-      [t("Do you or did you ever hold a U.S. Driver’s License?")]: finalData.drivers_license,
-      [t("Driver's License Number")]: finalData.driversLicenses.driversLicenseNumber,
-      [t("State of Driver's License")]: finalData.driversLicenses.stateOfDriversLicense,
-      [t("Have you ever been issued a U.S. Visa?")]: finalData.issued_us_visa,
-      [t("Date Last Visa Was Issued")]: finalData.previousUSVisas.dateLastVisaIssued,
-      [t("Visa Number")]: finalData.previousUSVisas.visaNumber,
-      [t("Has your U.S. Visa ever been lost or stolen?")]: finalData.previousUSVisas.visa_lost_stolen,
-      [t("Enter year visa was lost or stolen")]: finalData.yearVisaLostOrStolen,
-      [t("Explain")]: finalData.explainLostVisa,
-      [t("Has your U.S. Visa ever been cancelled or revoked?")]: finalData.visa_cancelled_revoked,
-       [t("Explain Revoked U.S. Visa Information")]: finalData.explainRevokedVisa,
-       [t("Have you ever been refused a U.S. Visa, or been refused admission to the United States, or withdrawn your application for admission at the port of entry?")]: finalData.refused_us_visa,
-       [t("Explain Refused U.S. Visa Information")]: finalData.explainRefusedVisa,
-    });
+    // addSection(t("Previous Us Travel"), {
+    //   [t("Have you ever been in the U.S.?")]: finalData.been_in_us,
+    //   // [t("Date Arrived")]: finalData.usVisits.dateArrived,
+    //   [t("Length of Stay")]: finalData.usVisits.lengthOfStay,
+    //   [t("Do you or did you ever hold a U.S. Driver’s License?")]: finalData.drivers_license,
+    //   [t("Driver's License Number")]: finalData.driversLicenses.driversLicenseNumber,
+    //   [t("State of Driver's License")]: finalData.driversLicenses.stateOfDriversLicense,
+    //   [t("Have you ever been issued a U.S. Visa?")]: finalData.issued_us_visa,
+    //   [t("Date Last Visa Was Issued")]: finalData.previousUSVisas.dateLastVisaIssued,
+    //   [t("Visa Number")]: finalData.previousUSVisas.visaNumber,
+    //   [t("Has your U.S. Visa ever been lost or stolen?")]: finalData.previousUSVisas.visa_lost_stolen,
+    //   [t("Enter year visa was lost or stolen")]: finalData.yearVisaLostOrStolen,
+    //   [t("Explain")]: finalData.explainLostVisa,
+    //   [t("Has your U.S. Visa ever been cancelled or revoked?")]: finalData.visa_cancelled_revoked,
+    //    [t("Explain Revoked U.S. Visa Information")]: finalData.explainRevokedVisa,
+    //    [t("Have you ever been refused a U.S. Visa, or been refused admission to the United States, or withdrawn your application for admission at the port of entry?")]: finalData.refused_us_visa,
+    //    [t("Explain Refused U.S. Visa Information")]: finalData.explainRefusedVisa,
+    // });
     addSection(t("Adress And Phone"), { 
       [t("Street Address (Line 1)")]: finalData.streetAddress1,
       [t("Street Address (Line 2)")]: finalData.streetAddress2,
-      [t("City")]: finalData.city,
+      // [t("City")]: finalData.city,
       [t("State/Province")]: finalData.stateProvince,
       [t("Postal Zone/ZIP Code")]: finalData.postalCode,
       [t("Country/Region")]: finalData.countryRegion,
@@ -266,38 +266,37 @@ const Stepper = () => {
       addSection(t("U.S. Point of Contact Information"), {
         [t("Surnames")]: finalData.contactPersonName,
         [t("Given Names")]: finalData.contactPersonGivenNames,
-        [t("Do Not Know Person")]: finalData.contactPerson.doNotKnowPerson,
+       
         [t("Organization Name")]: finalData.organizationName,
         [t("Do Not Know Organization")]: finalData.doNotKnowOrganization,
         [t("U.S. Street Address (Line 1)")]: finalData.relationaddress1,
         [t("U.S. Street Address (Line 2)")]: finalData.relationaddress2,
-        [t("City")]: finalData.address.City,
-        [t("State")]: finalData.address.stateProvince,
-        [t("ZIP Code (if known)")]: finalData.address.zipCodeContact,
+        // [t("City")]: finalData.address.City,
+        // [t("State")]: finalData.address.stateProvince,
+        // [t("ZIP Code (if known)")]: finalData.address.zipCodeContact,
         [t("Phone Number")]: finalData.phoneNumberContact,
         [t("Email Address")]: finalData.emailAddressContact,
         [t("Does Not Apply Email")]: finalData.doesNotApplyEmail
       });
       addSection(t("Family Information: Relatives"), {
-        [t("Is your father in the U.S.?")]: finalData.father.fatherLive,
+        
         [t("Surnames")]: finalData.FatherSurname,
-        [t("Do Not Know Surnames")]: finalData.father.doNotKnowSurnames,
+       
         [t("Given Names")]: finalData.FatherGivenName,
-        [t("Do Not Know Given Names")]: finalData.father.doNotKnowGivenNames,
+        
         [t("Date of Birth")]: finalData.FatherDOB,
-        [t("Do Not Know Date of Birth")]: finalData.father.doNotKnowDateOfBirth,
+       
         
         [t("Father's Status")]: finalData.fatherStatus,
 
 
         [t("Is your mother in the U.S.?")]: finalData.motherLive,
         [t("Surnames")]: finalData.MotherSurname,
-  [t("Do Not Know Surnames")]: finalData.mother.doNotKnowSurnames,
-  [t("Given Names")]: finalData.MotherGivenName,
-  [t("Do Not Know Given Names")]: finalData.mother.doNotKnowGivenNames,
-  [t("Date of Birth")]: finalData.MotherDOB,
-  [t("Do Not Know Date of Birth")]: finalData.mother.doNotKnowDateOfBirth,
   
+  [t("Given Names")]: finalData.MotherGivenName,
+
+  [t("Date of Birth")]: finalData.MotherDOB,
+ 
   [t("Mother's Status")]: finalData.motherStatus
   ,
   [t("Q: Do you have immediate relatives, not including parents, in the United States?")]: finalData.immediateRelatives,
@@ -312,43 +311,134 @@ const Stepper = () => {
         [t("Surnames")]: finalData.spouseSurname,
         [t("Given Names")]: finalData.spouseGivenName,
         [t("Date of Birth")]: finalData.spouseDOB,
-        [t("Country/Region of Origin (Nationality)")]: finalData.formerSpouseDetails[0].countryRegionOfOrigin,
+        // [t("Country/Region of Origin (Nationality)")]: finalData.formerSpouseDetails[0].countryRegionOfOrigin,
         [t("City")]: finalData.spouseCity,
         [t("Country/Region")]: finalData.spouseCountry,
-        [t("Do Not Know")]: finalData.formerSpouseDetails[0].placeOfBirth.doNotKnow,
-        [t("Date of Marriage")]: finalData.formerSpouseDetails[0].dateOfMarriage,
-        [t("Date Marriage Ended")]: finalData.formerSpouseDetails[0].dateMarriageEnded,
-        [t("How the Marriage Ended")]: finalData.formerSpouseDetails[0].howMarriageEnded,
-        [t("Country/Region Marriage was Terminated")]: finalData.formerSpouseDetails[0].countryRegionMarriageTerminated
+        // [t("Do Not Know")]: finalData.formerSpouseDetails[0].placeOfBirth.doNotKnow,
+        // [t("Date of Marriage")]: finalData.formerSpouseDetails[0].dateOfMarriage,
+        // [t("Date Marriage Ended")]: finalData.formerSpouseDetails[0].dateMarriageEnded,
+        // [t("How the Marriage Ended")]: finalData.formerSpouseDetails[0].howMarriageEnded,
+        // [t("Country/Region Marriage was Terminated")]: finalData.formerSpouseDetails[0].countryRegionMarriageTerminated
       });
-      addSection(t("Present Employer or School"), {
-        [t("Present Employer or School Name")]: finalData.presentEmployerOrSchool.name,
-        [t("Street Address (Line 1)")]: finalData.presentEmployerOrSchool.address.streetAddress1,
-        [t("Street Address (Line 2)")]: finalData.presentEmployerOrSchool.address.streetAddress2,
-        [t("City")]: finalData.presentEmployerOrSchool.address.city,
-        [t("State/Province")]: finalData.presentEmployerOrSchool.address.stateOrProvince,
-        [t("Postal Zone/ZIP Code")]: finalData.presentEmployerOrSchool.address.postalCode,
-        [t("Country/Region")]: finalData.presentEmployerOrSchool.address.countryRegion,
-        [t("Phone Number")]: finalData.presentEmployerOrSchool.address.phoneNumber,
-        [t("Start Date")]: finalData.presentEmployerOrSchool.startDate,
-        [t("Monthly Income in Local Currency (if employed)")]: finalData.presentEmployerOrSchool.monthlyIncome,
-        [t("Briefly describe your duties")]: finalData.presentEmployerOrSchool.dutiesDescription,
-        [t("Were you previously employed?")]: finalData.previousEmployment.wasPreviouslyEmployed,
-        [t("Previous Employer Name")]: finalData.previousEmployment.previousEmployers[0].name,
-        [t("Street Address (Line 1)")]: finalData.previousEmployment.previousEmployers[0].address.streetAddress1,
-        [t("Street Address (Line 2)")]: finalData.previousEmployment.previousEmployers[0].address.streetAddress2,
-        [t("City")]: finalData.previousEmployment.previousEmployers[0].address.city,
-        [t("State/Province")]: finalData.previousEmployment.previousEmployers[0].address.stateOrProvince,
-        [t("Postal Zone/ZIP Code")]: finalData.previousEmployment.previousEmployers[0].address.postalCode,
-        [t("Country/Region")]: finalData.previousEmployment.previousEmployers[0].address.countryRegion,
-        [t("Phone Number")]: finalData.previousEmployment.previousEmployers[0].address.phoneNumber,
-        [t("Start Date")]: finalData.previousEmployment.previousEmployers[0].startDate,
-        [t("End Date")]: finalData.previousEmployment.previousEmployers[0].endDate,
-        [t("Briefly describe your duties")]: finalData.previousEmployment.previousEmployers[0].dutiesDescription
+      addSection(t("Present Work/Education/Training Information"), {
+        [t("Present Employer or School Name")]: finalData.present,
+        [t("Street Address (Line 1)")]: finalData.addressOccupation1,
+        [t("Street Address (Line 2)")]: finalData.addressOccupation2,
+        [t("City")]: finalData.cityOccupation,
+        [t("State/Province")]: finalData.stateOccupation,
+        [t("Postal Zone/ZIP Code")]: finalData.zipOccupation,
+        
+        [t("Phone Number")]: finalData.phoneNumberOccupation,
+        [t("Country/Region")]: finalData.CountryRegionOccupation,
+        [t("Start Date")]: finalData.startDateOccupation,
+        [t("Monthly Income in Local Currency (if employed)")]: finalData.monthlyIncomeInLocalCurrency,
+        [t("Briefly describe your duties")]: finalData.brieflyDescribe,
+        // [t("Were you previously employed?")]: finalData.previousEmployment.wasPreviouslyEmployed,
+              
+      });
+      addSection(t("Previous Work/Education/Training Information"), {
+        [t("Where you previously employed?")]: finalData.previouslyEmployed,
+        [t("Previous Employer Name")]: finalData.employerName,
+        [t("Street Address (Line 1)")]: finalData.addressEmployer1,
+        [t("Street Address (Line 2)")]: finalData.addressEmployer2,
+        [t("City")]: finalData.cityEmployer,
+        [t("Phone Number")]: finalData.teleNumber,
+        [t("State/Province")]: finalData.statePreviously,
+        [t("Postal Zone/ZIP Code")]: finalData.zipOccupation,
+        [t("Country/Region")]: finalData.CountryRegionPreviouly,
+        [t("Start Date")]: finalData.startDateEmployment,
+        [t("Briefly describe your duties")]: finalData.brieflyDescribePreviously,
+        [t("Have you attended any educational institutions at a secondary level or above?")]: finalData.attendedEducation,
+        [t("Name of Institution")]: finalData.institutionName,
+        [t("Course of Study")]: finalData.studyCourse,
+        [t("Institute Street Address 1")]: finalData.addressInstitute1,
+        [t("Institute Street Address 2")]: finalData.addressInstitute2,
+        [t("City")]: finalData.cityInstitute,
+        [t("TelePhone Number")]: finalData.instituteNumber,
+        [t("Zip Code")]: finalData.zipInstitute,
+        [t("State/Province")]: finalData.statePreviouslyInstitute,
+        [t("Country/Region")]: finalData.countryRegionPreviouslyInstitute,
+        [t("Date of Attendance from")]: finalData.startDateEmployment,
+        [t("Date of Attendance to")]: finalData.endDateEmployment
+
       
       });
-      
-      
+      addSection(t("Additional Work/Education/Training Information"), {
+        [t("Do you belong to a tribe or a clan?")]: finalData.clanTribe,
+        [t("Tribe or Clan Name")]: finalData.clanName,
+        [t("Tribe or Clan Language Name")]: finalData.clanLanguageName,
+        [t("Traveled Country/region")]: finalData.traveledCountry,
+        // [t("Explain your Specialized Skills")]: finalData.clanName,
+  [t("Have you traveled to any countries/regions within the last five years?")]: finalData.traveledCountries,
+  [t("Have you belonged to, contributed to, or worked for any professional, social, or charitable organization?")]: finalData.belongedOrganization,
+  [t("Do you have any specialized skills or training, including firearms, explosives, nuclear, biological, or chemical experience?")]: finalData.specializedSkills,
+  [t("Have you ever served in the military?")]: finalData.militaryService,
+  [t("Have you ever been involved in an armed conflict?")]: finalData.armedConflict,
+  // [t("Country/Region")]: detail.countryOrRegion,
+  // [t("Branch of Service")]: detail.branchOfService,
+
+      });
+      addSection(t("Security and Background: Part 1"), {
+        [t("Do you have a communicable disease of public health significance?")]: finalData.communicableDisease,
+        [t("Explain Communicable Disease")]: finalData.communicableDiseaseEver,
+        [t("Do you have a mental or physical disorder that poses or is likely to pose a threat to the safety or welfare of yourself or others?")]: finalData.physicalDisorder,
+        [t("Explain Physical Disorder")]: finalData.physicalDisorderEver,
+        [t("Are you or have you ever been a drug abuser or addict?")]: finalData.drugAddict,
+        [t("Explain Your Drug Abuser And Addict")]: finalData.drugAddictEver
+      });
+      addSection(t("Security and Background: Part 2"), {
+        [t("Have you ever been arrested or convicted for any offense or crime, even though subject of a pardon, amnesty, or other similar action?")]: finalData.arrestedConvicted,
+        [t("Explain Arrested Convicted")]: finalData.arrestedConvictedOffense,
+        [t("Have you ever violated, or engaged in a conspiracy to violate, any law relating to controlled substances?")]: finalData.violationEngagement,
+        [t("Explain Violation Engagement")]: finalData.violationEngagementConspiracy,
+        [t("Are you coming to the United States to engage in prostitution or unlawful commercialized vice or have you been engaged in prostitution or procuring prostitutes within the past 10 years?")]: finalData.comingToUSA,
+        [t("Explain Engaged in prostitution")]: finalData.comingToUSAEngaged,
+        [t("Have you ever been involved in, or do you seek to engage in, money laundering?")]: finalData.moneyLaundering,
+        [t("Explain Involvement In Money Laundering")]: finalData.moneyLaunderingInvolvement,
+        [t("Have you ever committed or conspired to commit a human trafficking offense in the United States or outside the United States?")]: finalData.humanTrafficking,
+        [t("Explain Human Trafficking")]: finalData.humanTraffickingCommitted,
+        [t("Have you ever knowingly aided, abetted, assisted or colluded with an individual who has committed, or conspired to commit a severe human trafficking offense in the United States or outside the United States?")]: finalData.knowinglyAided,
+        [t("Explain Knowingly Aided Abetted Assisted")]: finalData.knowinglyAidedAbetted,
+        [t("Are you the spouse, son, or daughter of an individual who has committed or conspired to commit a human trafficking offense in the United States or outside the United States and have you within the last five years, knowingly benefited from the trafficking activities?")]: finalData.relationIndividual,
+        [t("Explain Your trafficking offense in the United States or outside")]: finalData.relationIndividual,
+      });
+
+addSection(t("Security and Background: Part 3"), {
+  [t("Do you seek to engage in espionage, sabotage, export control violations, or any other illegal activity while in the United States?")]: finalData.belongedOrganizationEngagement,
+  [t("Explain Knowingly Aided Abetted Assisted")]: finalData.terroristActivitySpouse,
+  [t("Do you seek to engage in terrorist activities while in the United States or have you ever engaged in terrorist activities?")]: finalData.specializedSkillsEngage,
+  [t("Have you ever or do you intend to provide financial assistance or other support to terrorists or terrorist organizations?")]: finalData.militaryServiceEver,
+  [t("Are you a member or representative of a terrorist organization?")]: finalData.armedConflictMember,
+
+  [t("Are you the spouse, son, or daughter of an individual who has engaged in terrorist activity, including providing financial assistance or other support to terrorists or terrorist organizations, in the last five years?")]: finalData.terroristActivity,
+   [t("Have you ever ordered, incited, committed, assisted, or otherwise participated in genocide?")]: finalData.genocide,
+  [t("Explain Knowingly Aided Abetted Assisted")]: finalData.genocideParticipation,
+  [t("Have you ever committed, ordered, incited, assisted, or otherwise participated in torture?")]: finalData.torture,
+  [t("Explain Knowingly Aided Abetted Assisted")]: finalData.tortureParticipation,
+  [t("Have you committed, ordered, incited, assisted, or otherwise participated in extrajudicial killings, political killings, or other acts of violence?")]: finalData.violence,
+  [t("Explain Knowingly Aided Abetted Assisted")]: finalData.violenceParticipation,
+  [t("Have you ever engaged in the recruitment or the use of child soldiers?")]: finalData.recruitment,
+  [t("Explain Knowingly Aided Abetted Assisted")]: finalData.recruitmentSoldiers,
+  [t("Have you, while serving as a government official, been responsible for or directly carried out, at any time, particularly severe violations of religious freedom?")]: finalData.servingGovernmentOfficial,
+  [t("Explain Knowingly Aided Abetted Assisted")]: finalData.servingGovernmentOfficial1,
+  [t("Have you ever been directly involved in the establishment or enforcement of population controls forcing a woman to undergo an abortion against her free choice or a man or a woman to undergo sterilization against his or her free will?")]: finalData.involvedInEstablishment,
+  [t("Explain Knowingly Aided Abetted Assisted")]: finalData.involvedInEstablishmentDirectly,
+  [t("Have you ever been directly involved in the coercive transplantation of human organs or bodily tissue?")]: finalData.coerciveTransplantation,
+  [t("Explain Knowingly Aided Abetted Assisted")]: finalData.coerciveTransplantationDirectly,
+});
+addSection(t("Security and Background: Part 4"), {
+  [t("Have you ever sought to obtain or assist others to obtain a visa, entry into the United States, or any other United States immigration benefit by fraud or willful misrepresentation or other unlawful means?")]: finalData.everSought,
+  [t("Explain Visa Fraud")]: finalData.everSoughtObtain,
+  [t("Have you ever been removed or deported from any country?")]: finalData.removedDeported,
+  [t("Explain Removal or Deportation")]: finalData.removedDeportedFrom
+});
+addSection(t("Security and Background: Part 5"), {
+  [t("Have you ever withheld custody of a U.S. citizen child outside the United States from a person granted legal custody by a U.S. court?")]: finalData.withheldCustody,
+  [t("Explain Withheld Custody")]: finalData.withheldCustodyUs,
+  [t("Have you voted in the United States in violation of any law or regulation?")]: finalData.violatedregulation,
+  [t("Have you ever renounced United States citizenship for the purposes of avoiding taxation?")]: finalData.renounced,
+  [t("Explain Renounced Citizenship")]: finalData.renouncedCitizenship
+});
 
     doc.save("form-data.pdf");
   };

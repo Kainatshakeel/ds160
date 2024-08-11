@@ -387,7 +387,7 @@ const WorkEducationTraining = ({ radioStateUsContact }) => {
               <div className='travel-info-form-row' >
                 <Form.Item
                   label={t("Tribe or Clan Name")}
-                  name={`clanName${input.id}`}
+                  name={`clanName`}
                   className='travel-input'
                   rules={[
                     {
@@ -401,7 +401,7 @@ const WorkEducationTraining = ({ radioStateUsContact }) => {
                 </Form.Item>
                 <Form.Item
                   label={t(" Tribe or Clan Language Name")}
-                  name={`clanLanguageName${input.id}`}
+                  name={`clanLanguageName`}
                   className='travel-input'
                   rules={[
                     {
@@ -424,7 +424,7 @@ const WorkEducationTraining = ({ radioStateUsContact }) => {
               telecodeInputs.map((input, index) => (
                 <Form.Item
                   label={t("Traveled Country/region ")}
-                  name={`traveledCountry${input.id}`}
+                  name={`traveledCountry`}
                   className='travel-input'
                   rules={[
                     {
@@ -450,7 +450,7 @@ const WorkEducationTraining = ({ radioStateUsContact }) => {
               telecodeInputs.map((input, index) => (
                 <Form.Item
                   label={t("Organization Name")}
-                  name={`organizationName${input.id}`}
+                  name={`organizationName`}
                   className='travel-input'
                   rules={[
                     {
@@ -577,7 +577,7 @@ const WorkEducationTraining = ({ radioStateUsContact }) => {
           <div className='travel-info-form-row' >
               <Form.Item
                 label={t(" Explain your Specialized Skills")}
-                name={`specializedSkills${input.id}`}
+                name={`specializedSkills`}
                 className='travel-input'
                 rules={[
                   {

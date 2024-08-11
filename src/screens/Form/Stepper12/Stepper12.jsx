@@ -40,7 +40,7 @@ const Stepper12 = ({ setRadioStateUsWorkSerurity, radioStateUsWorkSecurity  }) =
             <div className='travel-info-form-row' >
                 <Form.Item
                   label={t(" Explain Communicable Disease")}
-                  name={`communicableDiseaseEver${input.id}`}
+                  name={`communicableDiseaseEver`}
                   className='travel-input'
                   rules={[
                     {
@@ -63,7 +63,7 @@ const Stepper12 = ({ setRadioStateUsWorkSerurity, radioStateUsWorkSecurity  }) =
             <div className='travel-info-form-row' >
                 <Form.Item
                   label={t("Explain Physical Disorder")}
-                  name={`physicalDisorderEver${input.id}`}
+                  name={`physicalDisorderEver`}
                   className='travel-input'
                   rules={[
                     {
@@ -85,7 +85,7 @@ const Stepper12 = ({ setRadioStateUsWorkSerurity, radioStateUsWorkSecurity  }) =
             <div className='travel-info-form-row' >
                 <Form.Item
                   label={t(" Explain Your Drug Abuser And Addict")}
-                  name={`drugAddictEver${input.id}`}
+                  name={`drugAddictEver`}
                   className='travel-input'
                   rules={[
                     {
@@ -109,7 +109,7 @@ const Stepper12 = ({ setRadioStateUsWorkSerurity, radioStateUsWorkSecurity  }) =
             <div className='travel-info-form-row' >
                 <Form.Item
                   label={t("Explain Arrested Convicted")}
-                  name={`arrestedConvictedOffense${input.id}`}
+                  name={`arrestedConvictedOffense`}
                   className='travel-input'
                   rules={[
                     {
@@ -132,7 +132,7 @@ const Stepper12 = ({ setRadioStateUsWorkSerurity, radioStateUsWorkSecurity  }) =
               <div className='travel-info-form-row' >
                 <Form.Item
                   label={t(" Explain Violation Engagement")}
-                  name={`violationEngagementConspiracy${input.id}`}
+                  name={`violationEngagementConspiracy`}
                   className='travel-input'
                   rules={[
                     {
@@ -155,7 +155,7 @@ const Stepper12 = ({ setRadioStateUsWorkSerurity, radioStateUsWorkSecurity  }) =
         <div className='travel-info-form-row' >
                 <Form.Item
                   label={t("Explain Engaged in prostitution ")}
-                  name={`comingToUSAEngaged${input.id}`}
+                  name={`comingToUSAEngaged`}
                   className='travel-input'
                   rules={[
                     {
@@ -178,7 +178,7 @@ const Stepper12 = ({ setRadioStateUsWorkSerurity, radioStateUsWorkSecurity  }) =
               telecodeInputs.map((input, index) => (
                 <Form.Item
                   label={t("Explain Involvement In Money Laundering ")}
-                  name={`moneyLaunderingInvolvement${input.id}`}
+                  name={`moneyLaunderingInvolvement`}
                   className='travel-input'
                   rules={[
                     {
@@ -202,7 +202,7 @@ const Stepper12 = ({ setRadioStateUsWorkSerurity, radioStateUsWorkSecurity  }) =
             
               <Form.Item
                 label={t("Explain Human Trafficking")}
-                name={`humanTraffickingCommitted${input.id}`}
+                name={`humanTraffickingCommitted`}
                 className='travel-input'
                 rules={[
                   {
@@ -224,7 +224,7 @@ const Stepper12 = ({ setRadioStateUsWorkSerurity, radioStateUsWorkSecurity  }) =
           <div className='travel-info-form-row' >
               <Form.Item
                 label={t(" Explain Knowingly Aided Abetted Assisted")}
-                name={`knowinglyAidedAbetted${input.id}`}
+                name={`knowinglyAidedAbetted`}
                 className='travel-input'
                 rules={[
                   {
@@ -245,7 +245,7 @@ const Stepper12 = ({ setRadioStateUsWorkSerurity, radioStateUsWorkSecurity  }) =
           <div className='travel-info-form-row' >
               <Form.Item
                 label={t(" Explain Your trafficking offense in the United States or outside")}
-                name={`relationIndividual${input.id}`}
+                name={`relationIndividual`}
                 className='travel-input'
                 rules={[
                   {
@@ -269,7 +269,7 @@ const Stepper12 = ({ setRadioStateUsWorkSerurity, radioStateUsWorkSecurity  }) =
             <div className='travel-info-form-row' >
                 <Form.Item
                   label={t(" Explain Terrorist Activity ")}
-                  name={`terroristActivitySpouse${input.id}`}
+                  name={`terroristActivitySpouse`}
                   className='travel-input'
                   rules={[
                     {
@@ -291,7 +291,7 @@ const Stepper12 = ({ setRadioStateUsWorkSerurity, radioStateUsWorkSecurity  }) =
             <div className='travel-info-form-row' >
                 <Form.Item
                   label={t("Explain Participation in genocide ")}
-                  name={`genocideParticipation${input.id}`}
+                  name={`genocideParticipation`}
                   className='travel-input'
                   rules={[
                     {
@@ -313,7 +313,7 @@ const Stepper12 = ({ setRadioStateUsWorkSerurity, radioStateUsWorkSecurity  }) =
             <div className='travel-info-form-row' >
                 <Form.Item
                   label={t(" Explain Participation in torture ")}
-                  name={`tortureParticipation${input.id}`}
+                  name={`tortureParticipation`}
                   className='travel-input'
                   rules={[
                     {
@@ -337,7 +337,7 @@ const Stepper12 = ({ setRadioStateUsWorkSerurity, radioStateUsWorkSecurity  }) =
             <div className='travel-info-form-row' >
                 <Form.Item
                   label={t("Explain Participation in violence ")}
-                  name={`violenceParticipation${input.id}`}
+                  name={`violenceParticipation`}
                   className='travel-input'
                   rules={[
                     {
@@ -360,7 +360,7 @@ const Stepper12 = ({ setRadioStateUsWorkSerurity, radioStateUsWorkSecurity  }) =
               <div className='travel-info-form-row' >
                 <Form.Item
                   label={t(" Explain Recruitment or the use of child soldiers")}
-                  name={`recruitmentSoldiers${input.id}`}
+                  name={`recruitmentSoldiers`}
                   className='travel-input'
                   rules={[
                     {
@@ -383,7 +383,7 @@ const Stepper12 = ({ setRadioStateUsWorkSerurity, radioStateUsWorkSecurity  }) =
         <div className='travel-info-form-row' >
                 <Form.Item
                   label={t("Explain Serving as a government official ")}
-                  name={`servingGovernmentOfficial${input.id}`}
+                  name={`servingGovernmentOfficial1`}
                   className='travel-input'
                   rules={[
                     {
@@ -406,7 +406,7 @@ const Stepper12 = ({ setRadioStateUsWorkSerurity, radioStateUsWorkSecurity  }) =
               telecodeInputs.map((input, index) => (
                 <Form.Item
                   label={t("Explain involved in the establishment ")}
-                  name={`involvedInEstablishmentDirectly${input.id}`}
+                  name={`involvedInEstablishmentDirectly`}
                   className='travel-input'
                   rules={[
                     {
@@ -429,7 +429,7 @@ const Stepper12 = ({ setRadioStateUsWorkSerurity, radioStateUsWorkSecurity  }) =
             
               <Form.Item
                 label={t("Explain coercive transplantation")}
-                name={`coerciveTransplantationDirectly${input.id}`}
+                name={`coerciveTransplantationDirectly`}
                 className='travel-input'
                 rules={[
                   {
@@ -451,7 +451,7 @@ const Stepper12 = ({ setRadioStateUsWorkSerurity, radioStateUsWorkSecurity  }) =
           <div className='travel-info-form-row' >
               <Form.Item
                 label={t(" Explain Ever Sought")}
-                name={`everSoughtObtain${input.id}`}
+                name={`everSoughtObtain`}
                 className='travel-input'
                 rules={[
                   {
@@ -472,7 +472,7 @@ const Stepper12 = ({ setRadioStateUsWorkSerurity, radioStateUsWorkSecurity  }) =
           <div className='travel-info-form-row' >
               <Form.Item
                 label={t(" Explain Removed Or Deported")}
-                name={`removedDeportedFrom${input.id}`}
+                name={`removedDeportedFrom`}
                 className='travel-input'
                 rules={[
                   {
@@ -502,7 +502,7 @@ const Stepper12 = ({ setRadioStateUsWorkSerurity, radioStateUsWorkSecurity  }) =
             <div className='travel-info-form-row' >
                 <Form.Item
                   label={t(" Explain Withheld Custody ")}
-                  name={`withheldCustodyUs${input.id}`}
+                  name={`withheldCustodyUs`}
                   className='travel-input'
                   rules={[
                     {
@@ -524,7 +524,7 @@ const Stepper12 = ({ setRadioStateUsWorkSerurity, radioStateUsWorkSecurity  }) =
             <div className='travel-info-form-row' >
                 <Form.Item
                   label={t("Explain  renounced United States citizenship")}
-                  name={`renouncedCitizenship${input.id}`}
+                  name={`renouncedCitizenship`}
                   className='travel-input'
                   rules={[
                     {

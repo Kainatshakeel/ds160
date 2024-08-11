@@ -1,6 +1,7 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { saveFormData } from "../redux/formSlice/FormSlice";
+import moment from "moment";
 
 const usePersonalInfo = (form) => {
   const dispatch = useDispatch();
@@ -21,20 +22,29 @@ const usePersonalInfo = (form) => {
     dispatch(saveFormData({ ...formData, isDisabledState: !isDisabledState }));
   };
  
+  // const [dob, setDob] = useState(
+  //   formData.dob ? moment(formData.dob) : null
+  // );
 
+  // useEffect(() => {
+  //   // Check if dob exists in local storage
+  //   const storedDob = localStorage.getItem('dob');
+  //   if (storedDob) {
+  //     setDob(moment(JSON.parse(storedDob)));
+  //   }
+  // }, []);
 
-  const [dob, setDob] = useState(formData.dob || "");
-
-  const handleDobChange = ( dateString) => {
-    const serializedDate = JSON.stringify(dateString);
-    setDob(dateString);
-    console.log(serializedDate)
-    dispatch(saveFormData({ ...formData, dob: serializedDate }));
+  const handleDobChange = (date, dateString) => {
+      localStorage.setItem('dob', JSON.stringify(date.toISOString()));
+      dispatch(saveFormData({ ...formData, dob: date.toISOString() }));
+     
   };
+
+
 
   return {
     handleDobChange,
-    dob,
+    // dob,
     isDisabled,
     isDisabledState,
     handleDisableClick,

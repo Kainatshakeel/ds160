@@ -493,7 +493,7 @@ const AddressAndPhone = ({ radioState, setRadioState }) => {
       {radioState.otherPhoneNumbers === "yes" && (
         <div>
           <Form layout="vertical">
-            {phoneNumbers.map((phoneNumber, index) => (
+            {phoneNumbers?.map((phoneNumber, index) => (
               <div className='travel-info-form-row' >
                 <Form.Item
                   name={`additionalPhoneNumber${index}`}

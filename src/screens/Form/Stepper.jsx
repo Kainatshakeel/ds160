@@ -20,6 +20,7 @@ import Stepper11 from "./Stepper11/Stepper11";
 import Stepper12 from "./Stepper12/Stepper12";
 import Addresses from "./AddressAndPhone/Addresses";
 import Previous from "./PreviousUsTravel/Previous";
+import PhotoUpload from "./PhotoUpload/PhotoUpload";
 
 const { Step } = Steps;
 
@@ -40,6 +41,11 @@ const Stepper = () => {
   }, [form, formData]);
 
   const steps = [
+    // {
+    //   title: t("Step "), 
+    //   content: <PhotoUpload form={form} />,
+    // },
+
     {
       title: t("Step "), 
       content: <PersonalInfo form={form} />,

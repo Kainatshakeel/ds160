@@ -217,24 +217,24 @@ const Stepper = () => {
       [t("Enter the name of the group you are traveling with")]: finalData.travelGroupName,
     });
 
-    // addSection(t("Previous Us Travel"), {
-    //   [t("Have you ever been in the U.S.?")]: finalData.been_in_us,
-    //   // [t("Date Arrived")]: finalData.usVisits.dateArrived,
-    //   // [t("Length of Stay")]: finalData.usVisits.lengthOfStay,
-    //   [t("Do you or did you ever hold a U.S. Driver’s License?")]: finalData.drivers_license,
-    //   [t("Driver's License Number")]: finalData.driversLicenses.driversLicenseNumber,
-    //   [t("State of Driver's License")]: finalData.driversLicenses.stateOfDriversLicense,
-    //   [t("Have you ever been issued a U.S. Visa?")]: finalData.issued_us_visa,
-    //   [t("Date Last Visa Was Issued")]: finalData.previousUSVisas.dateLastVisaIssued,
-    //   [t("Visa Number")]: finalData.previousUSVisas.visaNumber,
-    //   [t("Has your U.S. Visa ever been lost or stolen?")]: finalData.previousUSVisas.visa_lost_stolen,
-    //   [t("Enter year visa was lost or stolen")]: finalData.yearVisaLostOrStolen,
-    //   [t("Explain")]: finalData.explainLostVisa,
-    //   [t("Has your U.S. Visa ever been cancelled or revoked?")]: finalData.visa_cancelled_revoked,
-    //    [t("Explain Revoked U.S. Visa Information")]: finalData.explainRevokedVisa,
-    //    [t("Have you ever been refused a U.S. Visa, or been refused admission to the United States, or withdrawn your application for admission at the port of entry?")]: finalData.refused_us_visa,
-    //    [t("Explain Refused U.S. Visa Information")]: finalData.explainRefusedVisa,
-    // });
+    addSection(t("Previous Us Travel"), {
+      [t("Have you ever been in the U.S.?")]: finalData.been_in_us,
+      [t("Date Arrived")]: finalData.usVisits.dateArrived,
+      [t("Length of Stay")]: finalData.usVisits.lengthOfStay,
+      [t("Do you or did you ever hold a U.S. Driver’s License?")]: finalData.drivers_license,
+      [t("Driver's License Number")]: finalData.driversLicenses.driversLicenseNumber,
+      [t("State of Driver's License")]: finalData.driversLicenses.stateOfDriversLicense,
+      [t("Have you ever been issued a U.S. Visa?")]: finalData.issued_us_visa,
+      [t("Date Last Visa Was Issued")]: finalData.previousUSVisas.dateLastVisaIssued,
+      [t("Visa Number")]: finalData.previousUSVisas.visaNumber,
+      [t("Has your U.S. Visa ever been lost or stolen?")]: finalData.previousUSVisas.visa_lost_stolen,
+      [t("Enter year visa was lost or stolen")]: finalData.yearVisaLostOrStolen,
+      [t("Explain")]: finalData.explainLostVisa,
+      [t("Has your U.S. Visa ever been cancelled or revoked?")]: finalData.visa_cancelled_revoked,
+       [t("Explain Revoked U.S. Visa Information")]: finalData.explainRevokedVisa,
+       [t("Have you ever been refused a U.S. Visa, or been refused admission to the United States, or withdrawn your application for admission at the port of entry?")]: finalData.refused_us_visa,
+       [t("Explain Refused U.S. Visa Information")]: finalData.explainRefusedVisa,
+    });
     addSection(t("Adress And Phone"), { 
       [t("Street Address (Line 1)")]: finalData.streetAddress1,
       [t("Street Address (Line 2)")]: finalData.streetAddress2,

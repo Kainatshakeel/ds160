@@ -9,8 +9,8 @@ const formSlice = createSlice({
   initialState,
   reducers: {
     saveFormData: (state, action) => {
-      // state.formData = { ...state.formData, ...action.payload };
-      state.formData = action.payload;
+      state.formData = { ...state.formData, ...action.payload };
+      // state.formData = action.payload;
     },
     clearFormData: (state) => {
       state.formData = initialState.formData;

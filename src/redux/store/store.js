@@ -35,6 +35,7 @@ import { persistReducer, persistStore } from 'redux-persist';
 import storage from 'redux-persist/lib/storage';
 import languageReducer from '../reduxSlice/languageSlice';
 import formReducer from '../formSlice/FormSlice';
+import uploadReducer from '../uploadImage/UploadImage';
 
 const persistConfig = {
   key: 'root',
@@ -45,6 +46,7 @@ const persistConfig = {
 const rootReducer = {
   lang: persistReducer(persistConfig, languageReducer),
   form: persistReducer(persistConfig, formReducer),
+  upload: uploadReducer,
 };
 
 const store = configureStore({

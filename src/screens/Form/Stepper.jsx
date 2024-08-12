@@ -439,6 +439,15 @@ addSection(t("Security and Background: Part 5"), {
   [t("Have you ever renounced United States citizenship for the purposes of avoiding taxation?")]: finalData.renounced,
   [t("Explain Renounced Citizenship")]: finalData.renouncedCitizenship
 });
+addSection(t("Upload Image"), () => {
+  if (finalData.uploadedImage) {
+    doc.setFontSize(14);
+    const previousY = doc.autoTable.previous ? doc.autoTable.previous.finalY : 0;
+    doc.text(t("Uploaded Image"), 10, previousY + 20 || 30);
+    doc.addImage(finalData.uploadedImage, 'JPEG', 10, previousY + 30 || 40, 180, 160);
+  }
+});
+
 
     doc.save("form-data.pdf");
   };

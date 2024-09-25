@@ -78,7 +78,8 @@ $card-bg: #fff;
     }
 
     .post-content {
-      .post-author, .post-description {
+      .post-author,
+      .post-description {
         font-size: 0.9em;
       }
 
@@ -99,12 +100,44 @@ $card-bg: #fff;
   }
 
   .blog-card {
+    max-width: 400px !important;
+    width: 100% !important;
     .ant-card-meta-title {
       font-size: 1em;
     }
 
     .post-content {
-      .post-author, .post-description {
+      .post-author,
+      .post-description {
+        font-size: 0.8em;
+      }
+
+      .post-image {
+        max-height: 100px;
+      }
+
+      .read-more-button {
+        font-size: 0.8em;
+      }
+    }
+  }
+}
+
+@media (max-width: 400px) {
+  .blog-container {
+    padding: 5px;
+  }
+
+  .blog-card {
+    max-width: 300px !important;
+    width: 100% !important;
+    .ant-card-meta-title {
+      font-size: 1em;
+    }
+
+    .post-content {
+      .post-author,
+      .post-description {
         font-size: 0.8em;
       }
 

@@ -86,6 +86,14 @@ $box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
 }
 
 @media (max-width: 900px) {
+  .main-navbar {
+    background-color: $navbar-bg;
+    box-shadow: $box-shadow;
+    height: 90px;
+    padding-left: 30px;
+    padding-right: 30px;
+  }
+
   .navbar-nav {
     display: none;
   }
@@ -101,6 +109,13 @@ $box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
 }
 
 @media (max-width: 768px) {
+  .main-navbar {
+    background-color: $navbar-bg;
+    box-shadow: $box-shadow;
+    height: 90px;
+    padding-left: 30px;
+    padding-right: 30px;
+  }
   .home-container {
     padding: 10px;
   }
@@ -214,6 +229,13 @@ $box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
 }
 
 @media (max-width: 425px) {
+  .main-navbar {
+    background-color: $navbar-bg;
+    box-shadow: $box-shadow;
+    height: 90px;
+    padding-left: 10px;
+    padding-right: 10px;
+  }
   .home-container {
     padding: 8px;
   }
@@ -331,8 +353,8 @@ $box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
 
 @media (max-width: 360px) {
   .navbar-left {
-    flex-direction: column;
-    align-items: flex-start;
+    flex-direction: row;
+    align-items: center;
   }
 
   .menu-icon {
@@ -345,9 +367,11 @@ $box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
   }
 
   .navbar-action {
-    flex-direction: column;
-    align-items: flex-end;
-    width: 100%;
+    flex-direction: row;
+    align-items: center;
+    // justify-content: center;
+    // border: 1px solid black;
+    width: 70%;
     .language-select {
       width: auto;
       margin-bottom: 10px;

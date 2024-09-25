@@ -68,7 +68,7 @@ export default function Headers() {
     // dispatch(dispatchlanguage(value));/
     i18n.changeLanguage(value);
     localStorage.setItem("selectedLanguage", value);
-    navigate( { state: { language: value } });
+    navigate({ state: { language: value } });
   };
 
   return (
@@ -85,7 +85,7 @@ export default function Headers() {
               src={images.mainlogowhite}
               alt="Website Logo"
               className="logo"
-              style={{ width: "80px", height: "65px", marginTop: "40px" }}
+              style={{ width: "80px", height: "65px" }}
             />
           </div>
         </div>
@@ -126,12 +126,17 @@ export default function Headers() {
           </nav>
         )}
         <div className="navbar-action">
-
           <Select
             className="language-select"
             value={language}
-            style={{ width: 140, height:"40px" , marginTop:"5px" }}
-            suffixIcon={<img src={languageFlags[language]} alt="Language" style={{ width: '30px',marginTop:"px" }} />}
+            style={{ width: 140, height: "40px", marginTop: "5px" }}
+            suffixIcon={
+              <img
+                src={languageFlags[language]}
+                alt="Language"
+                style={{ width: "30px", marginTop: "px" }}
+              />
+            }
             onChange={handleLanguageChange}
           >
             <Option value="en">English</Option>
@@ -169,7 +174,13 @@ export default function Headers() {
             className="language-select"
             value={language}
             style={{ width: "100%", marginBottom: "15px" }}
-            suffixIcon={<img src={languageFlags[language]} alt="Language" style={{ width: '24px', height: '24px' }} />}
+            suffixIcon={
+              <img
+                src={languageFlags[language]}
+                alt="Language"
+                style={{ width: "24px", height: "24px" }}
+              />
+            }
             onChange={handleLanguageChange}
           >
             <Option value="en">English</Option>
